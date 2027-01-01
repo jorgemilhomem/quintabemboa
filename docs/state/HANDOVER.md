@@ -16,11 +16,12 @@
 
 - Cloudflare Workers com assets estáticos (`wrangler.jsonc`, `src/index.js`, `public/`). `npm run check` passa (dry-run de deploy).
 - Fluxo agentic em `docs/agents/workflow.md`.
+- Skills de UI copiadas do Numbelievable (anti-AI-slop e animação): `frontend-unslop`, `emil-design-eng`, `creative-ui-direction`, `ui-pr-verification-gate`. Skill de segurança pública copiada do Originals: `public-appsec-guard`.
 
 ## Em aberto
 
 - Conteúdo real do site (páginas, reservas, contactos).
-- Skills do projeto.
+- Conteúdo: referências, funcionalidades e mockups (aguarda respostas do Jorge).
 
 - Comprar quintabemboa.pt.
 - Definir o primeiro âmbito do site.
