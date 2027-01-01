@@ -19,3 +19,9 @@ export const profiles = [
 ];
 
 export const place = { lat: 41.0970281, lng: -7.6636377 };
+
+/** Contactos públicos (rodapé, páginas legais e dados estruturados). */
+export const contact = {
+  email: 'quintabemboa1@gmail.com',
+  phones: ['+351 969 696 203', '+351 967 497 259'],
+};

@@ -1,9 +1,9 @@
 // Templates partilhados por todas as línguas. Sem estilos nem scripts inline (CSP estrita).
 import * as media from './media.js';
-import company, { place, profiles } from './company.js';
+import company, { contact, place, profiles } from './company.js';
 
-const PHONES = ['+351 969 696 203', '+351 967 497 259'];
-const EMAIL = 'quintabemboa1@gmail.com';
+const PHONES = contact.phones;
+const EMAIL = contact.email;
 const WHATSAPP = 'https://wa.me/351969696203';
 const MAPS_LINK = `https://www.google.com/maps/place/Quinta+BemBoa/@${place.lat},${place.lng},17z`;
 const MAPS_EMBED = `https://www.google.com/maps?q=${place.lat},${place.lng}&z=15&output=embed`;
@@ -12,16 +12,16 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 const phones = (t) => PHONES.map((p) => `<a class="tel" href="tel:${p.replace(/ /g, '')}">${p}</a> <span class="rate">${t.ui.mobileCall}</span>`).join(' · ');
 
-/** Linha da sociedade no rodapé. */
-function companyLine(ctx) {
+/** Dados de registo da sociedade (sede, conservatória, matrícula, capital). Null = marcador ou asterisco. */
+function registoLine(ctx) {
   const { t, provisional } = ctx;
   const pt = t.lang === 'pt';
   const complete = company.sede && company.conservatoria && company.matricula && company.capital;
-  if (!complete && !provisional) return t.footer.company;
+  if (!complete && !provisional) return t.footer.registo;
   const value = (key, label) => company[key] ?? `<mark class="marker">[${label}]</mark>`;
   return pt
-    ? `Maçã BemBoa, Lda · NIPC 509983650<br>Sede: ${value('sede', 'SEDE')}<br>Conservatória do Registo Comercial de ${value('conservatoria', 'CONSERVATÓRIA')}, n.º ${value('matricula', 'MATRÍCULA')}<br>Capital social ${value('capital', 'CAPITAL')}`
-    : `Maçã BemBoa, Lda · Tax ID (NIPC) 509983650<br>Registered office: ${value('sede', 'OFFICE')}<br>Commercial Registry of ${value('conservatoria', 'REGISTRY')}, no. ${value('matricula', 'REG. NO.')}<br>Share capital ${value('capital', 'CAPITAL')}`;
+    ? `Sede: ${value('sede', 'SEDE')} · Conservatória do Registo Comercial de ${value('conservatoria', 'CONSERVATÓRIA')}, n.º ${value('matricula', 'MATRÍCULA')} · Capital social ${value('capital', 'CAPITAL')}`
+    : `Registered office: ${value('sede', 'OFFICE')} · Commercial Registry of ${value('conservatoria', 'REGISTRY')}, no. ${value('matricula', 'REG. NO.')} · Share capital ${value('capital', 'CAPITAL')}`;
 }
 
 function header(ctx, page) {
@@ -47,18 +47,47 @@ function header(ctx, page) {
 }
 
 function footer(ctx, page) {
-  const { t, other } = ctx;
+  const { t, other, provisional } = ctx;
   const p = t.paths;
   const f = t.footer;
   const alt = other.paths[page] ?? other.paths.home;
   const otherLink = `<a href="${alt}" hreflang="${other.htmlLang}" lang="${other.htmlLang}">${t.other.name}</a>`;
   const langs = t.lang === 'pt' ? `Português · ${otherLink}` : `${otherLink} · English`;
-  return `<footer id="contactos"><div class="wrap cols">
- <div><strong class="foot-name">Quinta BemBoa</strong><br>${f.address}<br>${companyLine(ctx)}</div>
- <div>${f.regime}<br><a class="complaints" href="https://www.livroreclamacoes.pt" rel="noopener">${f.complaints}</a><br><a href="https://www.cniacc.pt" rel="noopener">${f.disputes}</a><br>${ctx.provisional
-    ? `<a href="${p.privacy}">${t.soon.privacy}</a>`
-    : `<a href="${p.privacy}">${f.privacy}</a> · <a href="${p.cookies}">${f.cookies}</a> · <a href="${p.terms}">${f.terms}</a><br><a href="${p.winter}">${t.winter.link}</a>`}</div>
- <div><a href="mailto:${EMAIL}">${EMAIL}</a><br>${PHONES.map((x) => `<a href="tel:${x.replace(/ /g, '')}">${x}</a>`).join('<br>')}<br><span class="rate">${t.ui.mobileCall}</span><br>${langs}${ctx.provisional && !t.facts.items.some((x) => x.includes('*')) ? '' : `<br>${t.ui.tbc}`}</div>
+  const phoneItems = PHONES.map((x) => `<li><a href="tel:${x.replace(/ /g, '')}">${x}</a> <span class="rate">${t.ui.mobileCall}</span></li>`).join('');
+  const legal = [
+    `<a href="${p.legalNotice}">${f.legalNotice}</a>`,
+    `<a href="${p.privacy}">${f.privacy}</a>`,
+    `<a href="${p.cookies}">${f.cookies}</a>`,
+    ...(provisional ? [] : [`<a href="${p.terms}">${f.terms}</a>`]),
+    `<a href="https://www.cniacc.pt" rel="noopener">${f.cniacc}</a>`,
+    `<a href="https://www.consumidor.gov.pt" rel="noopener">${f.consumer}</a>`,
+  ];
+  return `<footer id="contactos"><div class="wrap">
+ <div class="cols">
+  <div class="fcol">
+   <strong class="foot-name">Quinta BemBoa</strong>
+   <p>${f.address}</p>
+   <p>${f.regime}</p>
+   ${provisional ? '' : `<p><a href="${p.winter}">${t.winter.link}</a></p>`}
+  </div>
+  <div class="fcol">
+   <p class="foot-h">${f.contacts}</p>
+   <ul class="foot-list">
+    <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
+    ${phoneItems}
+   </ul>
+   <p class="foot-langs">${langs}</p>
+  </div>
+  <div class="fcol">
+   <p class="foot-h">${f.legal}</p>
+   <ul class="foot-list">${legal.map((x) => `<li>${x}</li>`).join('\n    ')}</ul>
+  </div>
+ </div>
+ <div class="complaints-box">
+  <a class="complaints" href="https://www.livroreclamacoes.pt" rel="noopener">${f.complaints}</a>
+  <span>${f.complaintsPhysical}</span>
+ </div>
+ <p class="foot-bottom">© 2027 Maçã BemBoa, Lda · NIPC 509983650 · ${registoLine(ctx)}<br><span class="tbc">${t.ui.tbc}</span></p>
 </div></footer>`;
 }
 
@@ -356,12 +385,14 @@ ${cta(ctx, { href: '#pedido' })}`;
 }
 
 export function legalPage(ctx, key, source = key) {
-  const { t } = ctx;
+  const { t, provisional } = ctx;
   const l = t.legal[source];
+  // Blocos <!--full-->…<!--/full--> só existem no site completo (o provisório não tem termos de reserva).
+  const html = provisional ? l.html.replace(/<!--full-->[\s\S]*?<!--\/full-->/g, '') : l.html.replace(/<!--\/?full-->/g, '');
   const body = `<article class="wrap legal">
  <h1>${l.h1}</h1>
  <p class="notice">${t.ui.draft}</p>
- ${l.html}
+ ${html}
 </article>`;
   return layout(ctx, { page: key, title: l.title, description: l.description, body });
 }
