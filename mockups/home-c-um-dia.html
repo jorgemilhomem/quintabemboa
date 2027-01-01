@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinta BemBoa · Um dia na quinta</title>
+<meta name="description" content="Agroturismo em Armamar, entre pomares de maçã e cereja. Casa inteira com 5 quartos para 10 pessoas, a cerca de 17 minutos de carro do rio Douro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#8fd3ff;--ink:#080604;--edge:clamp(20px,4.4vw,64px);--head:64px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{font:400 18px/1.5 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+img,video,svg{display:block}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:var(--bg);padding:12px}
+
+.top{position:fixed;inset:0 0 auto 0;z-index:30;height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);background:var(--bg)}
+.brand{display:flex;align-items:center;min-height:44px}
+.brand img{height:52px;width:auto}
+.dark-bg .brand img{filter:invert(1)}
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px}
+.top nav a:not(.btn):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:17px;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink)}
+.top nav .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sol no céu: desce com a hora */
+.sun{position:fixed;left:0;top:0;width:var(--sz);height:var(--sz);--sz:clamp(130px,17vw,250px);border-radius:50%;background:var(--sunc,#fff6b8);box-shadow:0 0 70px 24px var(--sunh,rgba(255,246,184,.75));pointer-events:none;z-index:0;will-change:transform,opacity}
+html:not(.js) .sun,html:not(.js) video[data-poster]{display:none}
+figure noscript img{width:100%;height:100%;object-fit:cover}
+main{position:relative;z-index:1}
+
+section{position:relative;padding:clamp(88px,13vh,160px) 0}
+html:not(.js) section{background:var(--c);--ink:var(--i);--bg:var(--c);color:var(--i)}
+.pad{padding:0 var(--edge)}
+h1,h2{font-weight:800;line-height:.88;letter-spacing:-.035em;font-variation-settings:"opsz" 96,"wdth" var(--w,100);text-wrap:balance}
+h2{font-size:clamp(56px,9.4vw,152px);font-weight:var(--g,800)}
+.when{display:block;font-size:17px;line-height:1.3;font-weight:700;letter-spacing:0;font-variation-settings:"opsz" 14,"wdth" 100;margin-bottom:18px}
+p{max-width:46ch;text-wrap:pretty}
+.big{font-size:clamp(20px,1.9vw,27px);line-height:1.35}
+figure{position:relative;overflow:hidden}
+figure>video,figure>img{width:100%;height:100%;object-fit:cover}
+
+.hero{min-height:100vh;min-height:100svh;padding:calc(var(--head) + 8px) 0 0;display:flex;flex-direction:column}
+.hero .intro{display:grid;grid-template-columns:auto minmax(300px,440px);justify-content:space-between;align-items:end;gap:24px 48px;padding-bottom:28px}
+.hero h1{font-size:min(13.4vw,23vh)}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .intro p{margin-bottom:20px;font-size:clamp(18px,1.6vw,23px);line-height:1.35}
+.hero figure{flex:1;min-height:320px}
+.hero figure>video{position:absolute;inset:0;object-position:50% 62%}
+.facts{display:flex;flex-wrap:wrap;gap:6px 32px;padding:22px var(--edge) 0;font-weight:500}
+.hero{padding-bottom:0}
+
+.pool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;align-items:center}
+.pool>.txt{padding-left:var(--edge)}
+.pool p{margin-top:28px}
+.shots{position:relative;padding-bottom:64px}
+.pool .photo{aspect-ratio:16/10;border-radius:999px 0 0 999px}
+.pool .photo img{object-position:38% 50%}
+.pool .inset{position:absolute;left:4%;bottom:0;width:min(30%,260px);aspect-ratio:1;border-radius:50%;border:10px solid var(--bg)}
+.orchard h2{max-width:10ch}
+.orchard .pics{display:grid;grid-template-columns:repeat(12,1fr);margin-top:48px;align-items:end}
+.orchard .a{grid-column:1/9;grid-row:1;aspect-ratio:16/10}
+.orchard .b{grid-column:8/13;grid-row:1;aspect-ratio:1;border-radius:50%;width:84%;justify-self:center;margin-bottom:-72px;border:10px solid var(--bg)}
+.orchard .txt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-top:96px}
+.region{margin-top:72px}
+.region h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.02em;max-width:24ch;margin-bottom:24px}
+.region li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,6fr);gap:8px 24px;padding:22px 0;border-top:2px solid var(--ink);list-style:none;align-items:baseline}
+.region b{font-size:clamp(28px,3.4vw,52px);line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 85}
+
+.nums{display:flex;flex-wrap:wrap;gap:8px 56px;margin:48px 0 32px;align-items:flex-end}
+.nums div{display:flex;align-items:baseline;gap:12px;font-weight:700;font-size:20px}
+.nums strong{font-size:clamp(96px,13vw,210px);line-height:.8;letter-spacing:-.05em;font-variation-settings:"opsz" 96,"wdth" 78;font-variant-numeric:tabular-nums}
+.house .txt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px var(--edge) 16px;scroll-padding:0 var(--edge);scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.strip figure{flex:0 0 min(78vw,520px);aspect-ratio:4/3;scroll-snap-align:start;border-radius:260px 260px 8px 8px}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:var(--bg);color:var(--ink);padding:4px 12px;border-radius:99px;font-size:14px;font-weight:700}
+
+.porch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:24px;padding-left:var(--edge);padding-right:var(--edge);align-items:start}
+.porch h2{font-size:clamp(56px,7.6vw,124px)}
+.porch .txt{align-self:center}
+.porch p{margin-top:28px;max-width:30ch}
+.porch .walk{aspect-ratio:9/14;border-radius:999px 999px 8px 8px}
+.porch .seat{aspect-ratio:480/706;margin-top:30%;border-radius:8px}
+.table{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 48px;padding-left:var(--edge);padding-right:var(--edge);align-items:end}
+.table .txt{align-self:center}
+.table p{margin-top:28px}
+.table .awning{grid-column:2;grid-row:1/3;align-self:center;aspect-ratio:18/25;border-radius:999px 999px 8px 8px}
+.table .photo{aspect-ratio:16/9;border-radius:8px}
+.fire .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.fire figure{aspect-ratio:4/5;max-height:88vh;width:100%}
+.fire figure:nth-child(2){margin-top:96px}
+.fire p{margin-top:28px}
+
+.dusk{padding-bottom:0}
+.dusk .txt{padding-bottom:24px}
+.dusk p{margin-top:28px}
+.dusk figure{aspect-ratio:16/9;-webkit-mask:linear-gradient(transparent,#000 26%,#000 84%,transparent);mask:linear-gradient(transparent,#000 26%,#000 84%,transparent)}
+.dusk figure>img{object-position:38% 70%}
+
+.night{min-height:100vh;min-height:100svh;padding:clamp(120px,20vh,220px) 0 64px;text-align:center;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-1;-webkit-mask:linear-gradient(transparent,#000 22%,#000 70%,transparent);mask:linear-gradient(transparent,#000 22%,#000 70%,transparent)}
+.sky img,.sky canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.night h2{font-size:clamp(68px,13vw,210px)}
+.price{margin:48px auto 0;font-size:clamp(34px,4.4vw,64px);font-weight:300;line-height:1;letter-spacing:-.03em;max-width:none;font-variation-settings:"opsz" 96,"wdth" 80}
+.night p{margin-left:auto;margin-right:auto}
+.night .cond{margin-top:16px}
+.night .row{justify-content:center;margin-top:40px}
+.night .row .btn{min-height:64px;padding:0 40px;font-size:20px}
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-top:32px}
+.phones span{display:block;font-size:14px}
+.phones a{display:inline-flex;align-items:center;min-height:44px;font-size:20px;font-weight:700}
+
+footer{position:relative;z-index:1;padding:56px var(--edge) 180px;border-top:1px solid color-mix(in srgb,var(--ink) 24%,transparent);font-size:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+html:not(.js) footer{background:#04060d;color:#fffdf8}
+footer strong{font-size:22px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.skip:focus{display:inline-flex;align-items:center;min-height:44px}
+
+/* relógio do sol */
+.dial{position:fixed;z-index:25;right:24px;bottom:24px;width:420px;height:104px;display:grid;grid-template-columns:128px 1fr 44px;align-items:center;gap:8px;padding:0 10px 0 22px;border-radius:52px;background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+html:not(.js) .dial{display:none}
+.clock{font-weight:800;font-size:38px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 85}
+.clock small{display:block;font-size:13px;font-weight:600;letter-spacing:0;margin-top:4px;white-space:nowrap}
+.arc{position:relative;height:88px;cursor:grab;touch-action:none;border-radius:16px}
+.arc:active{cursor:grabbing}
+.arc svg{width:100%;height:100%;overflow:visible}
+.knob{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink);pointer-events:none}
+.knob.moon{box-shadow:inset 9px -5px 0 0 var(--ink),0 0 0 2px var(--ink);background:var(--bg);border-width:0}
+.pause{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.pause .pl,.pause[aria-pressed=true] .pa{display:none}.pause[aria-pressed=true] .pl{display:block}
+
+@media (max-width:860px){
+ :root{--head:60px}
+ body{font-size:17px}
+ .brand img{height:46px}
+ .top nav a:not(.btn){display:none}
+ section{padding:80px 0}
+ .hero{padding:calc(var(--head) + 16px) 0 0}
+ .hero .intro{grid-template-columns:1fr;gap:16px;padding-bottom:20px}
+ .hero h1{font-size:18.4vw}
+ .hero .intro p{margin-bottom:16px}
+ .hero .row .btn{flex:1 1 140px;padding:0 16px}
+ .hero figure{min-height:300px;flex:1 0 300px}
+ .sun{--sz:108px;box-shadow:0 0 40px 12px var(--sunh)}
+ .pool{grid-template-columns:1fr;gap:40px}
+ .pool>.txt{padding:0 var(--edge)}
+ .shots{padding-left:var(--edge);padding-bottom:72px}
+ .pool .photo{aspect-ratio:4/4.2;border-radius:170px 0 0 170px}
+ .pool .photo img{object-position:30% 50%}
+ .pool .inset{left:auto;right:var(--edge);width:46%;border-width:6px}
+ .orchard .a{grid-column:1/13;aspect-ratio:4/4.4}
+ .orchard .b{grid-column:6/13;grid-row:1;width:100%;margin-bottom:-64px;border-width:6px}
+ .orchard .txt{margin-top:96px}
+ .region li{grid-template-columns:1fr;gap:6px}
+ .nums{gap:24px 32px}
+ .nums strong{font-size:96px}
+ .nums div{display:block;font-size:15px}
+ .nums strong{display:block;margin-bottom:8px}
+ .porch,.table{grid-template-columns:1fr;gap:40px}
+ .porch .seat{display:none}
+ .porch .walk{border-radius:175px 175px 8px 8px}
+ .table .awning{grid-column:1;grid-row:auto;border-radius:175px 175px 8px 8px}
+ .table .photo{aspect-ratio:4/3}
+ .fire .duo{grid-template-columns:1fr;padding:0 var(--edge)}
+ .fire figure:nth-child(1){width:86%}
+ .fire figure:nth-child(2){margin-top:0;width:86%;justify-self:end}
+ .dusk figure{aspect-ratio:3/4}
+ footer{grid-template-columns:1fr;padding-bottom:140px}
+ .dial{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;height:84px;grid-template-columns:100px 1fr 44px;padding:0 6px 0 18px;border-radius:42px}
+ .clock{font-size:30px}.clock small{font-size:12px}
+ .arc{height:72px}
+}
+@media (max-height:520px) and (orientation:landscape){.hero .intro{grid-template-columns:1fr 1fr}.hero h1{font-size:18vh}.dial{transform:scale(.8);transform-origin:100% 100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.pause{visibility:hidden}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#reservar">Saltar para a reserva</a>
+<header class="top">
+ <a class="brand" href="home-c-um-dia.html"><img src="img/quinta-bemboa-logo.svg" alt="Quinta BemBoa" width="73" height="52"></a>
+ <nav aria-label="Principal"><a href="alojamento.html">Alojamento</a><a href="#pomar">A quinta</a><a href="#contactos">Contactos</a><a class="btn" href="reserva.html">Pedir reserva</a></nav>
+</header>
+<div class="sun" aria-hidden="true"></div>
+<main>
+
+<section class="hero" data-h="12" data-name="meio-dia" style="--c:#8fd3ff;--i:#080604">
+ <div class="intro pad">
+  <h1><span>Um dia</span><span>na quinta</span></h1>
+  <div>
+   <p>Uma quinta entre pomares de maçã, a 17 minutos do rio Douro.</p>
+   <div class="row"><a class="btn" href="reserva.html">Pedir reserva</a><a class="btn line" href="alojamento.html">Ver alojamento</a></div>
+  </div>
+ </div>
+ <figure><video muted loop playsinline preload="none" poster="media/c/casa-piscina.jpg" data-src="media/c/casa-piscina.mp4" aria-label="A casa e a piscina ao meio-dia, com espreguiçadeiras"></video></figure>
+</section>
+<div class="facts"><span>Armamar · Douro</span><span>Casa inteira</span><span>5 quartos</span><span>Até 10 pessoas</span><span>Agroturismo, RNET n.º 7580</span></div>
+
+<section class="pool" data-h="14" data-name="piscina" style="--c:#a6ecee;--i:#080604">
+ <div class="txt"><h2 style="--w:100"><span class="when">14h, na piscina</span>Água e sol</h2>
+  <p class="big">Espreguiçadeiras à volta, as encostas ao fundo. A piscina não é aquecida: é para os dias de calor.</p></div>
+ <div class="shots">
+  <figure class="photo"><img loading="lazy" src="media/c/piscina-foto.webp" alt="A piscina com a escada, espreguiçadeiras e as encostas ao fundo"></figure>
+  <figure class="inset"><video muted loop playsinline preload="none" data-poster="media/c/piscina.jpg" data-src="media/c/piscina.mp4" aria-label="A água da piscina e a escada, de perto"></video><noscript><img src="media/c/piscina.jpg" alt="A água da piscina e a escada, de perto"></noscript></figure>
+ </div>
+</section>
+
+<section class="orchard" id="pomar" data-h="15.5" data-name="no pomar" style="--c:#dbec86;--i:#080604">
+ <div class="pad">
+  <h2 style="--w:94"><span class="when">15h30, entre as árvores</span>Maçã e cereja à volta</h2>
+  <div class="pics">
+   <figure class="a"><img loading="lazy" src="media/c/pomar.webp" alt="Fila de macieiras com maçã, num dia de sol"></figure>
+   <figure class="b"><img loading="lazy" src="media/c/maca.webp" alt="Maçãs amarelas na árvore"></figure>
+  </div>
+  <div class="txt"><p class="big">A casa fica nas terras altas de Armamar, rodeada de macieiras e cerejeiras. Das varandas veem-se os pomares e as encostas.</p></div>
+  <div class="region">
+   <h3>Para fazer na região, com operadores externos*</h3>
+   <ul>
+    <li><b>Apanha da maçã</b><span>Agosto e setembro</span><span>Apanhe maçã em pomares da região, com um operador externo*.</span></li>
+    <li><b>Provas de cereja</b><span>Na época da cereja*</span><span>Prove cereja da região em pomares perto da quinta. As datas dependem dos produtores*.</span></li>
+    <li><b>Provas de vinho</b><span>Na região</span><span>Visite quintas de vinho perto de Armamar, em provas organizadas por operadores externos*.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="house" data-h="17" data-name="em casa" style="--c:#ffd262;--i:#080604">
+ <div class="pad">
+  <h2 style="--w:90"><span class="when">17h, dentro de casa</span>A casa é toda sua</h2>
+  <div class="nums"><div><strong>5</strong> quartos com casa de banho própria</div><div><strong>6</strong> casas de banho</div><div><strong>10</strong> pessoas, no máximo</div></div>
+  <div class="txt"><p class="big">Cinco camas de casal e uma cozinha completa. Ar condicionado, pavimento radiante e boa internet.</p><a class="btn" href="alojamento.html">Ver alojamento</a></div>
+ </div>
+ <div class="strip" tabindex="0" role="group" aria-label="Fotografias dos cinco quartos, deslize para o lado">
+  <figure><img loading="lazy" src="media/c/quarto-1.webp" alt="Quarto com cama de casal e roupeiro"><figcaption>1 de 5</figcaption></figure>
+  <figure><img loading="lazy" src="media/c/quarto-2.webp" alt="Quarto com cama de casal, candeeiros e secretária"><figcaption>2 de 5</figcaption></figure>
+  <figure><img loading="lazy" src="media/c/quarto-3.webp" alt="Quarto com cama de casal e porta para o exterior"><figcaption>3 de 5</figcaption></figure>
+  <figure><img loading="lazy" src="media/c/quarto-4.webp" alt="Quarto com cama, poltrona e janela alta"><figcaption>4 de 5</figcaption></figure>
+  <figure><img loading="lazy" src="media/c/quarto-5.webp" alt="Quarto com cama de casal e poltrona"><figcaption>5 de 5</figcaption></figure>
+ </div>
+</section>
+
+<section class="porch" data-h="18.5" data-name="no alpendre" style="--c:#ff9f52;--i:#080604">
+ <div class="txt">
+  <h2 style="--w:86"><span class="when">18h30, fim de tarde</span>A pedra fica dourada</h2>
+  <p class="big">Dê a volta à casa de granito até ao alpendre, e sente-se a ver o sol baixar.</p>
+ </div>
+ <figure class="walk"><video muted loop playsinline preload="none" data-poster="media/c/chegada.jpg" data-src="media/c/chegada.mp4" aria-label="Caminhada junto à casa de pedra até ao alpendre, ao fim da tarde"></video><noscript><img src="media/c/chegada.jpg" alt="Caminhada junto à casa de pedra até ao alpendre, ao fim da tarde"></noscript></figure>
+ <figure class="seat"><video muted loop playsinline preload="none" data-poster="media/c/varanda.jpg" data-src="media/c/varanda.mp4" aria-label="O alpendre com cadeiras de verga e o jardim ao fundo"></video><noscript><img src="media/c/varanda.jpg" alt="O alpendre com cadeiras de verga e o jardim ao fundo"></noscript></figure>
+</section>
+
+<section class="table" data-h="20" data-name="à mesa" style="--c:#ee7048;--i:#080604">
+ <div class="txt"><h2 style="--w:82"><span class="when">20h, junto à piscina</span>Jante cá fora</h2>
+  <p class="big">Uma mesa comprida debaixo do toldo, ao lado da churrasqueira de granito.</p></div>
+ <figure class="awning"><video muted loop playsinline preload="none" data-poster="media/c/toldo.jpg" data-src="media/c/toldo.mp4" aria-label="A mesa e as cadeiras debaixo do toldo"></video><noscript><img src="media/c/toldo.jpg" alt="A mesa e as cadeiras debaixo do toldo"></noscript></figure>
+ <figure class="photo"><img loading="lazy" src="media/c/mesa-foto.webp" alt="Churrasqueira de granito acesa e mesa à sombra, com a piscina ao lado"></figure>
+</section>
+
+<section class="fire" data-h="21" data-name="ao lume" style="--c:#48100c;--i:#fffdf8">
+ <div class="pad"><h2 style="--w:80"><span class="when">21h, ao lume</span>Primeiro o lume, depois a grelha</h2>
+  <p class="big">Acenda a churrasqueira e deixe as brasas fazerem-se. Não há pressa.</p></div>
+ <div class="duo">
+  <figure><video muted loop playsinline preload="none" data-poster="media/c/lume.jpg" data-src="media/c/lume.mp4" aria-label="O lume a pegar na churrasqueira de granito"></video><noscript><img src="media/c/lume.jpg" alt="O lume a pegar na churrasqueira de granito"></noscript></figure>
+  <figure><video muted loop playsinline preload="none" data-poster="media/c/brasas.jpg" data-src="media/c/brasas.mp4" aria-label="Carne a grelhar sobre as brasas"></video><noscript><img src="media/c/brasas.jpg" alt="Carne a grelhar sobre as brasas"></noscript></figure>
+ </div>
+</section>
+
+<section class="dusk" data-h="21.75" data-name="pôr do sol" style="--c:#161630;--i:#fffdf8">
+ <div class="pad txt"><h2 style="--w:78;--g:600"><span class="when">Quando o sol se põe</span>As luzes acendem-se em frente</h2>
+  <p class="big">A última linha de cor fica sobre as encostas. Cá fora, ainda se está bem.</p></div>
+ <figure><img loading="lazy" src="media/c/poente.webp" alt="Linha laranja do pôr do sol sobre as encostas, com luzes ao longe e o jardim iluminado"></figure>
+</section>
+
+<section class="night" id="reservar" data-h="23" data-name="estrelas" style="--c:#05070f;--i:#fffdf8">
+ <div class="sky" aria-hidden="true"><img loading="lazy" src="media/c/estrelas.webp" alt=""><canvas></canvas></div>
+ <div class="pad">
+  <h2 style="--w:76;--g:500"><span class="when">23h, céu limpo</span>Quando quer vir?</h2>
+  <p class="price">500 € por noite, a casa toda</p>
+  <p class="cond">Mínimo de 2 noites, 3 em julho e agosto. Preço indicativo, sem impostos nem extras*.</p>
+  <p class="cond">Envie um pedido sem compromisso, sem pagamento. Respondemos por email ou WhatsApp.</p>
+  <div class="row"><a class="btn" href="reserva.html">Pedir reserva</a><a class="btn line" href="https://wa.me/351969696203">WhatsApp</a></div>
+  <div class="phones" id="contactos">
+   <div><a href="tel:+351969696203">+351 969 696 203</a><span>(chamada para rede móvel nacional)</span></div>
+   <div><a href="tel:+351967497259">+351 967 497 259</a><span>(chamada para rede móvel nacional)</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div><strong>Quinta BemBoa</strong><br>Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu<br>Maçã BemBoa, Lda · NIPC 509983650<br>Sede e capital social*</div>
+ <div>Turismo no Espaço Rural, Agroturismo · RNET n.º 7580<br><a href="https://www.livroreclamacoes.pt">Livro de Reclamações Eletrónico</a><br>Litígios de consumo: entidade de arbitragem*<br>Privacidade · Cookies · Termos de reserva*</div>
+ <div><a href="mailto:quintabemboa1@gmail.com">quintabemboa1@gmail.com</a><br>Português<br>* A confirmar</div>
+</footer>
+
+<div class="dial">
+ <div class="clock" aria-hidden="true"><span id="t">12:00</span><small id="n">meio-dia</small></div>
+ <div class="arc" role="slider" tabindex="0" aria-label="Hora do dia" aria-valuemin="12" aria-valuemax="23" aria-valuenow="12" aria-valuetext="12:00, meio-dia">
+  <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
+   <path d="M0 56H300" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".45"/>
+   <path id="path" stroke-width="2" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="knob"></div>
+ </div>
+ <button class="pause" type="button" aria-pressed="false" aria-label="Pausar vídeos"><svg class="pa" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="pl" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+</div>
+
+<script>
+(function(){
+var root=document.documentElement,secs=[].slice.call(document.querySelectorAll('section[data-h]')),
+ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
+ hours=secs.map(function(s){return +s.dataset.h}),
+ cols=secs.map(function(s){var c=s.style.getPropertyValue('--c').trim();return [1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}),
+ sun=document.querySelector('.sun'),arc=document.querySelector('.arc'),knob=arc.querySelector('.knob'),
+ T=document.getElementById('t'),N=document.getElementById('n'),
+ H0=12,H1=23,anchors=[],vw=0,vh=0,aw=0,ah=0,hour=12;
+
+/* curva: o sol desce até se pôr (21h30), depois sobe a lua */
+function cy(h){var s=21.5;if(h<=s){var p=(h-H0)/(s-H0);return 16+40*p*p}var q=(h-s)/(H1-s);return 56+(q<.35?14*Math.sin(q/.35*Math.PI/2):14-52*(q-.35)/.65)}
+var d='';for(var i=0;i<=60;i++){var h=H0+(H1-H0)*i/60;d+=(i?'L':'M')+(i*5)+' '+cy(h).toFixed(1)}
+document.getElementById('path').setAttribute('d',d);
+
+function lum(c){var a=c.map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function measure(){
+ vw=root.clientWidth;vh=innerHeight;aw=arc.clientWidth;ah=arc.clientHeight;
+ var max=root.scrollHeight-vh;
+ anchors=secs.map(function(s,i){return i?clamp(s.getBoundingClientRect().top+scrollY-vh*.22,0,max):0});
+ render();
+}
+function state(y){
+ var i=0;while(i<anchors.length-2&&y>=anchors[i+1])i++;
+ var t=clamp((y-anchors[i])/((anchors[i+1]-anchors[i])||1),0,1);
+ return {i:i,t:t,h:hours[i]+(hours[i+1]-hours[i])*t};
+}
+function yOf(h){
+ var i=0;while(i<hours.length-2&&h>hours[i+1])i++;
+ return anchors[i]+(anchors[i+1]-anchors[i])*clamp((h-hours[i])/(hours[i+1]-hours[i]),0,1);
+}
+var lastDark=null;
+function render(){
+ var s=state(scrollY),i=s.i,k=clamp((s.t-.5)/.45,0,1);k=k*k*(3-2*k);
+ var c=cols[i].map(function(v,j){return Math.round(v+(cols[i+1][j]-v)*k)}),L=lum(c),dark=(1.05/(L+.05))>((L+.05)/.052);
+ root.style.setProperty('--bg','rgb('+c+')');
+ root.style.setProperty('--ink',dark?'#fffdf8':'#080604');
+ if(dark!==lastDark){document.body.classList.toggle('dark-bg',dark);lastDark=dark}
+ hour=s.h;
+ var m=Math.round(hour*12)*5,txt=Math.floor(m/60)+':'+('0'+m%60).slice(-2),
+   name=secs[s.t<.6?i:i+1].dataset.name;
+ T.textContent=txt;N.textContent=name;
+ arc.setAttribute('aria-valuenow',hour.toFixed(2));arc.setAttribute('aria-valuetext',txt+', '+name);
+ var f=(hour-H0)/(H1-H0);
+ knob.style.transform='translate('+(f*aw)+'px,'+(cy(hour)/80*ah)+'px)';
+ knob.classList.toggle('moon',hour>21.6);
+ /* sol grande no céu */
+ var p=reduce?0:clamp((hour-12)/9,0,1),mobile=vw<=860,sz=sun.offsetWidth,
+   x=(mobile?vw-sz*.72:vw*.56)+p*(mobile?sz*.1:vw*.24),
+   y=(mobile?vh*.085:vh*.11)+Math.pow(p,1.6)*vh*.86;
+ sun.style.transform='translate('+x+'px,'+y+'px)';
+ sun.style.opacity=(reduce?clamp((14-hour)/2,0,1):clamp((21-hour)/.8,0,1))*(mobile&&hour<12.6?.9:1);
+ var g=Math.round(246-p*p*150),b=Math.round(184-p*150);
+ sun.style.setProperty('--sunc','rgb(255,'+g+','+b+')');sun.style.setProperty('--sunh','rgba(255,'+g+','+b+',.65)');
+}
+var tick=false;
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;render()})}},{passive:true});
+addEventListener('resize',measure);
+if('ResizeObserver' in window)new ResizeObserver(measure).observe(document.body);else addEventListener('load',measure);
+
+/* arrastar, clicar e teclado */
+var rect,startX,moved,drag=false;
+function go(h,smooth){scrollTo({top:yOf(clamp(h,H0,H1)),behavior:smooth&&!reduce?'smooth':'instant'})}
+function at(x){return H0+clamp((x-rect.left)/rect.width,0,1)*(H1-H0)}
+arc.addEventListener('pointerdown',function(e){if(e.button)return;rect=arc.getBoundingClientRect();startX=e.clientX;moved=false;drag=true;arc.setPointerCapture(e.pointerId);e.preventDefault()});
+arc.addEventListener('pointermove',function(e){if(!drag)return;if(Math.abs(e.clientX-startX)>4)moved=true;if(moved)go(at(e.clientX))});
+arc.addEventListener('pointerup',function(e){if(!drag)return;drag=false;if(!moved){var h=at(e.clientX),best=hours.reduce(function(a,b){return Math.abs(b-h)<Math.abs(a-h)?b:a});go(best,true)}});
+arc.addEventListener('pointercancel',function(){drag=false});
+arc.addEventListener('keydown',function(e){
+ var i=0;hours.forEach(function(h,j){if(h<=hour+.05)i=j});
+ var to={ArrowRight:hour+.5,ArrowUp:hour+.5,ArrowLeft:hour-.5,ArrowDown:hour-.5,Home:H0,End:H1,PageUp:hours[Math.min(i+1,hours.length-1)],PageDown:hours[Math.max(i-1,0)]}[e.key];
+ if(to===undefined)return;e.preventDefault();go(to)});
+
+/* vídeos: só perto do ecrã */
+var vids=[].slice.call(document.querySelectorAll('video')),paused=false,seen=new Set(),btn=document.querySelector('.pause');
+function sync(v){if(!paused&&seen.has(v)){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p)p.catch(function(){})}else v.pause()}
+var near=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&v.dataset.poster){v.poster=v.dataset.poster;near.unobserve(v)}})},{rootMargin:'600px 0px'});
+var on=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target);sync(e.target)})},{threshold:.15});
+vids.forEach(function(v){v.muted=true;near.observe(v)});
+if(!reduce&&!(navigator.connection&&navigator.connection.saveData)){
+ var start=function(){vids.forEach(function(v){on.observe(v)})};
+ document.readyState==='complete'?start():addEventListener('load',start);
+}else btn.style.visibility='hidden';
+btn.addEventListener('click',function(){paused=!paused;btn.setAttribute('aria-pressed',paused);btn.setAttribute('aria-label',paused?'Retomar vídeos':'Pausar vídeos');vids.forEach(sync)});
+
+/* estrelas: posições reais, tiradas da fotografia; acendem das mais fortes para as mais fracas */
+var P=[[0.8505,0.9475,238],[0.9765,0.6948,237],[0.7485,0.8052,236],[0.355,0.96,235],[0.6855,0.8799,235],[0.1145,0.1744,235],[0.957,0.1228,235],[0.267,0.7918,235],[0.3975,0.7011,235],[0.1465,0.3941,235],[0.9075,0.613,234],[0.9025,0.371,234],[0.6905,0.9466,234],[0.3225,0.1415,234],[0.1605,0.8007,234],[0.2415,0.702,234],[0.3765,0.3488,234],[0.5405,0.8915,234],[0.9405,0.2037,234],[0.204,0.0649,233],[0.6305,0.839,233],[0.102,0.3452,233],[0.1635,0.7651,233],[0.696,0.3265,233],[0.768,0.8443,233],[0.851,0.2749,233],[0.1235,0.1077,233],[0.192,0.9146,233],[0.182,0.8425,232],[0.098,0.2705,232],[0.161,0.2598,232],[0.4275,0.7785,232],[0.811,0.5018,232],[0.144,0.2375,231],[0.7805,0.0205,231],[0.4055,0.8167,231],[0.8685,0.0694,231],[0.4255,0.2589,231],[0.6345,0.0783,231],[0.606,0.097,231],[0.6025,0.1877,230],[0.7175,0.0916,230],[0.5195,0.0765,230],[0.537,0.25,230],[0.028,0.9173,230],[0.4235,0.3932,230],[0.773,0.8372,230],[0.4705,0.3532,230],[0.64,0.2028,230],[0.5265,0.8381,230],[0.354,0.9262,229],[0.5325,0.395,229],[0.107,0.5178,229],[0.8925,0.4831,229],[0.543,0.823,229],[0.6685,0.1388,229],[0.4035,0.0472,228],[0.7325,0.2269,228],[0.475,0.8763,227],[0.3145,0.0214,227],[0.597,0.3665,227],[0.639,0.8043,226],[0.5965,0.6468,226],[0.6385,0.2126,226],[0.494,0.1459,226],[0.5705,0.6601,225],[0.583,0.9698,225],[0.6165,0.5516,225],[0.224,0.2206,225],[0.228,0.9769,224],[0.6505,0.3995,224],[0.397,0.5436,224],[0.659,0.3683,223],[0.5445,0.4831,223],[0.4825,0.4333,223],[0.8445,0.7464,223],[0.4665,0.3763,222],[0.559,0.4635,222],[0.5735,0.5801,222],[0.223,0.4208,222],[0.5015,0.7447,222],[0.5855,0.4368,222],[0.799,0.5338,221],[0.355,0.3692,221],[0.554,0.5036,220],[0.4805,0.1379,220],[0.977,0.8986,220],[0.767,0.5899,219],[0.62,0.2527,219],[0.718,0.0294,219],[0.641,0.7714,218],[0.1245,0.2607,217],[0.972,0.1486,217],[0.5135,0.1263,217],[0.411,0.2322,215],[0.1025,0.6797,215],[0.4285,0.1984,215],[0.299,0.3701,215],[0.984,0.2749,214],[0.254,0.7633,214],[0.6715,0.8879,214],[0.4145,0.258,213],[0.469,0.8826,213],[0.608,0.8016,212],[0.8655,0.3167,212],[0.391,0.0649,212],[0.0065,0.7269,212],[0.7095,0.2206,211],[0.1265,0.9947,210],[0.5605,0.0391,210],[0.475,0.0934,210],[0.447,0.9048,210],[0.3225,0.2198,210],[0.707,0.968,209],[0.6,0.5525,209],[0.6655,0.387,209],[0.7075,0.4724,209],[0.5715,0.137,209],[0.4755,0.1237,209],[0.853,0.8861,209],[0.0635,0.6228,209],[0.568,0.9012,208],[0.953,0.3149,207],[0.155,0.9288,207],[0.077,0.298,207],[0.438,0.0276,207],[0.4845,0.9751,207],[0.536,0.1219,207],[0.7235,0.7162,206],[0.774,0.7269,205],[0.8095,0.1824,205],[0.8415,0.1762,205],[0.322,0.3861,205],[0.493,0.7749,205],[0.543,0.8407,205],[0.7995,0.9057,204],[0.436,0.6859,204],[0.548,0.161,203],[0.288,0.2936,203],[0.3785,0.089,203],[0.275,0.3443,203],[0.1705,0.589,203],[0.4675,0.177,203],[0.668,0.7678,203],[0.8395,0.9715,202],[0.0695,0.1041,202],[0.2025,0.7767,201],[0.7005,0.9644,200],[0.7405,0.6077,200],[0.767,0.6833,199],[0.9475,0.2109,199],[0.5625,0.2002,199],[0.262,0.6637,199],[0.536,0.1477,198],[0.592,0.5427,198],[0.462,0.7705,197],[0.5045,0.6112,197],[0.6105,0.7438,197],[0.793,0.9555,197],[0.385,0.3648,197],[0.038,0.3274,196],[0.303,0.2989,196],[0.608,0.4778,196],[0.427,0.3123,195],[0.887,0.2349,195],[0.345,0.5738,195],[0.7735,0.6957,194],[0.2745,0.9786,194],[0.859,0.5614,193],[0.487,0.0703,193],[0.0525,0.9956,193],[0.605,0.3941,193],[0.505,0.0214,193],[0.8535,0.5819,193],[0.95,0.8336,193],[0.3465,0.0712,193],[0.4795,0.9146,193],[0.825,0.6477,193],[0.4455,0.7206,192],[0.854,0.4199,192],[0.929,0.4982,192],[0.6425,0.1281,191],[0.574,0.1023,191],[0.6875,0.0249,191],[0.502,0.1121,191],[0.47,0.8141,191],[0.02,0.9555,190],[0.487,0.0089,190],[0.2015,0.4564,190],[0.555,0.1762,190],[0.498,0.5907,190],[0.3545,0.5596,189],[0.3975,0.4288,189],[0.5585,0.3959,188],[0.814,0.3247,188],[0.3935,0.8639,188],[0.474,0.4342,188],[0.6745,0.6833,188],[0.028,0.3879,188],[0.2945,0.4555,187],[0.359,0.5285,187],[0.874,0.4511,187],[0.2135,0.5552,187],[0.7135,0.1192,186],[0.918,0.5952,186],[0.524,0.5027,186],[0.7575,0.7553,186],[0.693,0.3835,186],[0.464,0.0,185],[0.4525,0.8754,185],[0.215,0.839,185],[0.4245,0.9119,185],[0.69,0.4457,185],[0.6375,0.3559,185],[0.3685,0.6957,184],[0.712,0.4964,184],[0.4835,0.1877,184],[0.2475,0.3941,184],[0.3665,0.3665,183],[0.4325,0.8959,183],[0.4345,0.6237,183],[0.2475,0.492,182],[0.545,0.1948,182],[0.5825,0.1966,182],[0.8075,0.7874,181],[0.1795,0.1094,181],[0.0615,0.823,181],[0.6415,0.9564,181],[0.241,0.3105,181],[0.726,0.7945,181],[0.7855,0.7037,181],[0.455,0.8319,181],[0.4675,0.7153,181],[0.269,0.7678,181],[0.8845,0.0792,181],[0.9455,0.8559,181],[0.0405,0.613,180],[0.6715,0.7233,180],[0.8565,0.145,180],[0.674,0.4822,180],[0.6745,0.9199,180],[0.4915,0.4875,179],[0.7225,0.7687,179],[0.561,0.411,179],[0.0115,0.8585,179],[0.5165,0.9893,179],[0.4835,0.3363,179],[0.943,0.9199,178],[0.294,0.4769,178],[0.009,0.9973,178],[0.5075,0.4012,178],[0.556,0.5703,178],[0.4425,0.3621,178],[0.792,0.2375,178],[0.9135,0.1299,177],[0.264,0.4609,177],[0.5625,0.2295,176],[0.186,0.6228,176],[0.2805,0.0961,176],[0.182,0.1877,176],[0.268,0.9351,175],[0.421,0.1797,175],[0.066,0.5472,175],[0.0615,0.9466,175],[0.116,0.7829,175],[0.513,0.855,174],[0.5385,0.4297,174],[0.495,0.0472,174],[0.4765,0.8123,174],[0.32,0.6904,173],[0.8205,0.1628,173],[0.8195,0.7233,173],[0.637,0.7429,173],[0.6665,0.6539,173],[0.5485,0.8603,173],[0.1865,0.3381,173],[0.5765,0.742,173],[0.458,0.9644,172],[0.405,0.6735,172],[0.385,0.4306,172],[0.52,0.8114,172],[0.2995,0.7553,172],[0.7245,0.6699,171],[0.0115,0.6077,171],[0.1095,0.6948,171],[0.265,0.339,170],[0.2295,0.0409,170],[0.521,0.0142,170],[0.909,0.6281,170],[0.9655,0.1317,170],[0.088,0.1619,170],[0.3115,0.0676,170],[0.796,0.4591,170],[0.5645,0.9947,169],[0.534,0.7544,169],[0.2465,0.6601,169],[0.496,0.024,168],[0.2855,0.2429,168],[0.071,0.1575,168],[0.752,0.1423,168],[0.797,0.9155,168],[0.789,0.7829,168],[0.9695,0.3158,168],[0.5705,0.6157,168],[0.732,0.8265,167],[0.3575,0.5463,167],[0.5095,0.6352,167],[0.528,0.7731,167],[0.177,0.8772,167],[0.533,0.6432,166],[0.8335,0.7509,166],[0.3555,0.2456,165],[0.6645,0.669,165],[0.0405,0.492,165],[0.487,0.7802,165],[0.3505,0.7011,164],[0.089,0.4706,164],[0.6765,0.5142,164],[0.3845,0.9004,164],[0.9185,0.3888,164],[0.9025,0.3799,164],[0.8585,0.4039,163],[0.3525,0.7865,163],[0.582,0.2109,163],[0.4715,0.9546,163],[0.83,0.3603,163],[0.4985,0.8737,163],[0.676,0.9635,163],[0.637,0.9262,163],[0.305,0.484,163],[0.5955,0.8505,162],[0.4355,0.6112,162],[0.224,0.0116,162],[0.7235,0.2109,162],[0.8815,0.3835,162],[0.525,0.2482,161],[0.8945,0.6148,161],[0.299,0.3407,161],[0.466,0.5943,161],[0.6685,0.6343,161],[0.994,0.0703,160],[0.245,0.5667,160],[0.331,0.6753,160],[0.2015,0.6254,160],[0.3565,0.0133,160],[0.3665,0.6237,159],[0.6595,0.8817,159],[0.6655,0.1041,159],[0.6065,0.8817,159],[0.7045,0.6539,159],[0.7385,0.226,159],[0.6535,0.6984,159],[0.4935,0.355,158],[0.11,0.7918,157],[0.298,0.0116,157],[0.4655,0.7518,157],[0.048,0.1984,157],[0.933,0.2518,157],[0.7665,0.8861,157],[0.726,0.9004,157],[0.801,0.2002,157],[0.26,0.4502,157],[0.071,0.4884,157],[0.5115,0.0036,156],[0.277,0.8043,156],[0.588,0.9262,156],[0.783,0.3141,155],[0.97,0.8141,155],[0.532,0.266,155],[0.04,0.2286,155],[0.157,0.1326,155],[0.3695,0.516,155],[0.4245,0.5641,154],[0.4615,0.8541,154],[0.921,0.3577,154],[0.972,0.7607,154],[0.5925,0.3835,154],[0.6615,0.5543,154],[0.6465,0.8176,154],[0.652,0.2883,154],[0.7435,0.3185,154],[0.1215,0.911,154],[0.896,0.548,154],[0.4485,0.7509,153],[0.122,0.2073,153],[0.346,0.6379,153],[0.4115,0.2126,152],[0.688,0.927,152],[0.2295,0.5249,152],[0.6535,0.8746,152],[0.5545,0.4253,152],[0.863,0.1797,151],[0.8375,0.105,151],[0.5255,0.2375,151],[0.7045,0.1121,151],[0.558,0.0285,151],[0.569,0.3043,151],[0.437,0.5071,151],[0.048,0.2705,151],[0.8085,0.3719,151],[0.9665,0.0356,151],[0.1045,0.4066,150],[0.5105,0.6877,150],[0.3115,0.5552,150],[0.67,0.3399,150],[0.344,0.9778,150],[0.186,0.25,150],[0.5645,0.4626,150],[0.8185,0.1432,150],[0.3665,0.3416,150],[0.5625,0.008,150],[0.621,0.7945,149],[0.6055,0.1628,149],[0.6185,0.4537,149],[0.5515,0.0169,149],[0.129,0.3123,149],[0.4135,0.5302,148],[0.58,0.484,148],[0.8015,0.2794,148],[0.351,0.3274,148]],night=document.querySelector('.night'),cv=night.querySelector('canvas'),cx=cv.getContext('2d'),W=0,Hh=0,vis=false,raf=0,t0=0;
+function draw(now){
+ raf=0;var r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ if(r.width!==W||r.height!==Hh){W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,Hh);
+ var s=Math.max(W/1600,Hh/899),ox=(W-1600*s)/2,oy=(Hh-899*s)/2;
+ var lit=reduce?1:clamp((vh-r.top)/(vh*.95),0,1),n=Math.round(P.length*lit*lit);
+ cx.fillStyle='#fff';
+ for(var i=0;i<n;i++){var q=P[i],x=ox+q[0]*1600*s,y=oy+q[1]*899*s;if(x<0||x>W)continue;
+  var tw=reduce||paused?1:.72+.28*Math.sin(now/(420+i%7*130)+i*2.4);
+  cx.globalAlpha=Math.min(1,q[2]/170)*tw;cx.beginPath();cx.arc(x,y,.6+Math.pow(q[2]/238,3)*(W<600?.9:1.4),0,7);cx.fill()}
+ if(vis&&!reduce&&!paused)raf=requestAnimationFrame(draw);
+}
+function kick(){if(!raf)raf=requestAnimationFrame(draw)}
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick()}).observe(night);
+addEventListener('scroll',function(){if(vis)kick()},{passive:true});btn.addEventListener('click',kick);
+measure();
+})();
+</script>
+</body>
+</html>
