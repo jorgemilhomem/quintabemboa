@@ -22,6 +22,8 @@ Não substitui um advogado. Detalhe e fontes: `references/legislacao.md`. Textos
 - O Jorge diz que **não servem pequeno-almoço**. Isso não cumpre a Portaria 937/2008. Risco (interpretação): violação do DL 39/2008 art. 46.º f), contraordenação grave (art. 67.º, n.º 3, al. j)), e problema na revisão da classificação.
 - A Portaria não diz como o serviço é prestado. Solução recomendada (interpretação, **confirmar na Câmara de Armamar**, que fixa a classificação): cesto com produtos da região ou da exploração deixado na casa, incluído no preço, oferecido em todas as estadias (art. 18.º, n.º 3).
 - A dispensa do DL 39/2008 art. 39.º só cobre requisitos de classificação, por motivos de património ou projeto inovador; não contar com ela.
+- **Mudar de modalidade não ajuda dentro do turismo no espaço rural**: casas de campo, agroturismo, hotéis rurais e turismo de habitação têm todos pequeno-almoço obrigatório (a exceção das casas de campo é só para almoços e jantares).
+- **Alojamento Local (moradia)** não exige pequeno-almoço no DL 128/2014, mas implica deixar o agroturismo e o RNET 7580, novo registo na Câmara, não usar "agroturismo"/"turismo rural" e é proibido a quem reúna requisitos de empreendimento turístico (art. 2.º, n.º 2). Não recomendado.
 - Até decisão: o site não escreve "sem pequeno-almoço" nem promete um.
 
 ## Factos dados pelo Jorge (2027-01-01)
