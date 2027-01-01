@@ -17,6 +17,10 @@ Claude Code: **Haiku 5.5** (`claude-haiku-5-5`) implementa e desenvolve; **Sonne
 - Português europeu (PT-PT) no conteúdo do site, com EN quando houver versão inglesa.
 - Nunca commitar segredos (chaves, tokens, .env).
 
+## Stack
+
+- Alojamento: **só Cloudflare** (decisão do Jorge, 2027-01-01). Sem Supabase nem Vercel por agora; base de dados só quando for precisa.
+
 ## Produto
 
 - Site institucional e de reservas direto para a quinta, para complementar Booking e Airbnb.
