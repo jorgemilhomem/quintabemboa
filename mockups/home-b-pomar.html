@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinta BemBoa · Direção B, pomar</title>
+<meta name="description" content="Quinta BemBoa, em Armamar. Pomares de maçã e cereja nas terras altas do Douro, a cerca de 17 minutos de carro do rio Douro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+img{display:block;width:100%;height:auto;object-fit:cover}
+a{color:inherit}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 28px;transition:background .4s ease,color .4s ease,padding .4s ease}
+.top.solid{background:var(--bg);color:var(--ink);padding:12px 28px;box-shadow:0 1px 0 var(--line)}
+.top nav{display:flex;gap:28px;font-size:14px;letter-spacing:.04em}
+.top nav a{text-decoration:none;opacity:.86;transition:opacity .25s}
+.top nav a:hover{opacity:1}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-size:22px;letter-spacing:.02em}
+.brand img{width:auto;height:50px;filter:var(--logo-filter)}
+.lang{font-size:13px;letter-spacing:.1em}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;text-decoration:none;font-size:15px;letter-spacing:.02em;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s ease,color .3s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--btn-ghost-ink,var(--ink));border-color:currentColor}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.08;letter-spacing:-.005em}
+h2{font-size:clamp(34px,4.4vw,56px)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:56ch}
+.tag{position:absolute;left:12px;bottom:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.62);color:#fff;padding:5px 9px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:var(--muted)}
+.facts span{white-space:nowrap}
+footer{padding:64px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .cols{display:flex;flex-wrap:wrap;gap:28px 64px;justify-content:space-between}
+@media (max-width:860px){
+ .top nav{display:none}
+ .top{padding:14px 18px}
+ .wrap{padding:0 20px}
+ h2{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+ :root{--bg:#fbfbf6;--ink:#1f2a1c;--muted:#5b6656;--accent:#3d6b3a;--on-accent:#fff;--line:#dfe3d6;--head:'Hanken Grotesk',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;--logo-filter:none}
+ .hero{display:grid;grid-template-columns:5fr 6fr;min-height:100vh;padding-top:96px}
+ .hero .txt{padding:56px 28px 72px max(28px,calc((100vw - 1240px)/2 + 28px));display:flex;flex-direction:column;justify-content:center}
+ .hero h1{font-size:clamp(44px,5.6vw,84px);letter-spacing:-.025em;font-weight:500}
+ .hero .lead{margin-top:28px}
+ .hero .row{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+ .hero .img{position:relative;min-height:560px;overflow:hidden}
+ .hero .img img{position:absolute;inset:0;height:100%;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+ .facts{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+ section{padding:112px 0}
+ .sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+ .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+ .grid3 .cell{position:relative;overflow:hidden;aspect-ratio:4/5}
+ .grid3 .cell img{height:100%}
+ .grid3 .cell .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;color:#fff;background:linear-gradient(0deg,rgba(15,24,14,.7),rgba(15,24,14,0));font-size:16px}
+ .rooms{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border:1px solid var(--line)}
+ .rooms .img{aspect-ratio:16/10;position:relative;overflow:hidden}
+ .rooms .img img{height:100%}
+ .rooms .body{padding:34px}
+ .rooms h3{font-size:30px;margin:8px 0 12px}
+ .exp{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+ .exp div{border-top:3px solid var(--accent);padding-top:22px}
+ .exp h3{font-size:24px;margin:10px 0 8px}
+ .exp p{color:var(--muted);font-size:16px}
+ .cta{background:var(--accent);color:#fff;padding:96px 0}
+ .cta .wrap{display:flex;justify-content:space-between;gap:40px;align-items:center;flex-wrap:wrap}
+ .cta h2{font-size:clamp(34px,4vw,52px);max-width:20ch}
+ .cta p{color:rgba(255,255,255,.82);margin-top:16px;max-width:46ch}
+ .cta .btn{background:#fff;color:var(--accent);border-color:#fff}
+ .cta .phones{font-size:15px;color:rgba(255,255,255,.85);margin-top:10px}
+ .top:not(.solid){color:var(--ink)}
+ .top:not(.solid) .brand img{filter:none}
+ .top.solid{background:rgba(251,251,246,.96)}
+ @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:80px}.hero .img{min-height:360px;order:-1}.hero .txt{padding:36px 20px 56px}section{padding:80px 0}.grid3,.exp,.rooms{grid-template-columns:1fr}.cta .wrap{flex-direction:column;align-items:flex-start}}
+ </style>
+</head>
+<body class="theme-b">
+<header class="top solid">
+ <a class="brand" href="home-a-pedra.html"><img src="../public/brand/quinta-bemboa-logo.svg" alt="Quinta BemBoa"></a>
+ <nav><a href="alojamento.html">Alojamento</a><a href="#experiencias">Experiências</a><a href="#quinta">A quinta</a><a href="#contactos">Contactos</a></nav>
+ <div style="display:flex;align-items:center;gap:22px"><span class="lang">PT · EN</span><a class="btn" href="reserva.html" style="padding:11px 18px">Pedir reserva</a></div>
+</header><section class="hero">
+ <div class="txt"><div class="eyebrow">Armamar · Douro</div>
+  <h1 style="margin-top:18px">Uma quinta entre pomares de maçã, a 17 minutos do Douro.</h1>
+  <p class="lead">Cinco quartos, piscina para os dias quentes, pavimento radiante e ar condicionado em todos os quartos.</p>
+  <div class="row"><a class="btn" href="reserva.html">Pedir reserva</a><a class="btn ghost" href="alojamento.html">Ver alojamento</a></div>
+  <div class="facts"><span>5 quartos</span> · <span>10 hóspedes</span> · <span>Wi-Fi</span> · <span>Pomar de maçã e cereja</span></div>
+ </div>
+ <div class="img"><img src="img/DSC00723.jpg" alt="Maçãs amarelas na árvore, close-up"><div class="tag">Pomar · setembro</div></div>
+</section>
+<section id="quinta"><div class="wrap">
+ <div class="sec-head reveal"><div><div class="eyebrow">A quinta</div><h2 style="margin-top:14px;max-width:16ch">Pomar, pedra e vale.</h2></div>
+ <p class="lead" style="max-width:44ch">Nas terras altas de Armamar, entre pomares de maçã e cereja. Das varandas vê-se o vale do Douro.</p></div>
+ <div class="grid3">
+  <div class="cell reveal"><img src="img/DSC00749.jpg" alt="Varanda de pedra com piscina e vale"><div class="cap">Varanda, com vista para o vale</div></div>
+  <div class="cell reveal"><img src="img/DSC00750.jpg" alt="Churrasqueira de granito e mesa sob toldo"><div class="cap">Refeições ao ar livre</div></div>
+  <div class="cell reveal"><img src="img/DSC00813.jpg" alt="Alpendre de granito com cadeiras de verga"><div class="cap">Alpendre ao fim da tarde</div></div>
+ </div>
+</div></section>
+<section id="alojamento" style="padding-top:0"><div class="wrap">
+ <div class="eyebrow reveal">Alojamento</div>
+ <div class="rooms reveal">
+  <a class="img" href="alojamento.html" style="display:block"><img src="img/DSC00802.jpg" alt="Alpendre com colunas e sofá de verga"><div class="tag">Foto provisória</div></a>
+  <div class="body"><h3>Casa inteira, 5 quartos</h3><p class="lead" style="font-size:16px">Até 10 hóspedes, 6 casas de banho, cozinha completa e pavimento radiante. Estadia mínima de 2 noites (3 em julho e agosto).</p>
+   <div style="margin-top:28px"><a class="btn" href="alojamento.html">Ver alojamento</a></div></div>
+ </div>
+</div></section>
+
+<section id="experiencias" class="reveal"><div class="wrap">
+ <div class="eyebrow">Experiências</div>
+ <h2 style="margin-top:14px;max-width:18ch">Da época da maçã às provas de vinho.</h2>
+ <div class="exp">
+  <div class="reveal"><div class="eyebrow">Agosto e setembro</div><h3>Apanha da maçã</h3><p class="lead" style="font-size:16px">Os pomares da quinta, com as maçãs na árvore. Datas e condições a confirmar.</p></div>
+  <div class="reveal"><div class="eyebrow">Época a confirmar</div><h3>Provas de cereja</h3><p class="lead" style="font-size:16px">Cereja da região, em pomares perto da quinta. Datas a confirmar com os produtores.</p></div>
+  <div class="reveal"><div class="eyebrow">Na região</div><h3>Provas de vinho</h3><p class="lead" style="font-size:16px">Várias quintas de vinho perto de Armamar. Propomos as visitas e tratamos da marcação.</p></div>
+ </div>
+</div></section>
+
+<section class="cta reveal">
+ <div class="wrap">
+  <div class="eyebrow">Reserva</div>
+  <h2>Escolha as datas e peça a reserva.</h2>
+  <p>Vê a disponibilidade no calendário e envie o pedido. Respondemos por email ou WhatsApp.</p>
+  <div class="row"><a class="btn" href="reserva.html">Pedir reserva</a><a class="btn ghost" href="https://wa.me/351969696203">WhatsApp</a></div>
+  <div class="phones">+351 969 696 203 · +351 967 497 259</div>
+ </div>
+</section>
+<footer><div class="wrap cols">
+ <div><strong style="font-family:var(--head);font-size:22px;color:var(--ink);font-weight:500">Quinta BemBoa</strong><br>Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu</div>
+ <div>Alojamento local · Nº de registo (RNAL): <em>a confirmar</em><br>Política de privacidade · Termos de reserva · Cookies</div>
+ <div>quintabemboa1@gmail.com<br>Português · English</div>
+</div></footer>
+
+<script>
+(function(){
+ var els=document.querySelectorAll('.reveal');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+ var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12});
+ els.forEach(function(e){io.observe(e)});
+ var top=document.querySelector('.top');
+ function onS(){ if(top){ top.classList.toggle('solid', window.scrollY>40 && !document.body.classList.contains('solid-off')); } }
+ window.addEventListener('scroll',onS,{passive:true}); onS();
+})();
+</script>
+
+</body>
+</html>
