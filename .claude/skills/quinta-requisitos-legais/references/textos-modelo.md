@@ -52,7 +52,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > - Hóspedes estrangeiros: a lei obriga-nos a comunicar a chegada e a saída às autoridades (SIBA), em 3 dias úteis; dados de identificação recolhidos no check-in; conservação dos boletins por um máximo de 1 ano.
 > - Newsletter: só com o seu consentimento, que pode retirar a qualquer momento.
 > - Segurança do site (registos técnicos, IP): interesse legítimo. Conservação: [..].
-> - Videovigilância exterior em [LOCAIS]: segurança de pessoas e bens; interesse legítimo; conservação [..] dias.
+> - Videovigilância exterior no estacionamento e no portão de entrada: segurança de pessoas e bens; interesse legítimo; conservação [..] dias.
 > **Quem recebe:** Cloudflare (alojamento e segurança), Google (email Gmail), [outros], autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços.
 > **Fora do EEE:** alguns prestadores podem tratar dados nos EUA, com base em [decisão de adequação / cláusulas contratuais-tipo, confirmar].
 > **Os seus direitos:** acesso, retificação, apagamento, limitação, portabilidade, oposição, retirar o consentimento, e reclamar à CNPD (www.cnpd.pt) ou à autoridade do seu país.
@@ -66,7 +66,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > - Non-Portuguese guests: we are legally required to report arrival and departure to the authorities (SIBA) within 3 working days; ID data is collected at check-in; records kept for no more than 1 year.
 > - Newsletter: only with your consent, which you can withdraw at any time.
 > - Site security (technical logs, IP): legitimate interest. Kept [..].
-> - Outdoor CCTV at [PLACES]: safety of people and property; legitimate interest; kept [..] days.
+> - Outdoor CCTV at the parking area and entrance gate: safety of people and property; legitimate interest; kept [..] days.
 > **Recipients:** Cloudflare (hosting and security), Google (Gmail), [others], authorities where required. If you contact us by WhatsApp (Meta) or phone, those services' terms also apply.
 > **Outside the EEA:** some providers may process data in the USA under [adequacy decision / standard contractual clauses, confirm].
 > **Your rights:** access, rectification, erasure, restriction, portability, objection, withdrawal of consent, and complaint to CNPD (www.cnpd.pt) or your local authority.
@@ -90,13 +90,13 @@ Se vierem a existir não essenciais: banner com **Aceitar / Recusar / Escolher**
 > 1. **Quem somos:** [identificação completa]. Agroturismo, RNET n.º 7580.
 > 2. **Reserva:** o formulário é um pedido. A reserva fica feita quando aceitar a nossa confirmação escrita [e pagar o sinal].
 > 3. **Preço:** total com impostos; inclui [pequeno-almoço, limpeza diária, água, eletricidade]; não inclui [taxa turística, carregamento de veículo, ...]. Estadia mínima 2 noites (3 em julho e agosto).
-> 4. **Pagamento e sinal:** sinal de [..] % até [..]; restante [..]. Caução: [..].
+> 4. **Pagamento e sinal:** sinal de [..] % até [..]; restante [..].
 > 5. **Cancelamento por si:** [escalões e reembolso]. Não há direito de livre resolução (DL 24/2014, art. 17.º, n.º 1, al. k)).
 > 6. **Cancelamento por nós:** [reembolso integral e ...].
 > 7. **Chegada e saída:** check-in a partir das [16h]; check-out até às [11h30]. Identificação de todos os hóspedes à chegada.
-> 8. **Regras da casa:** máximo 10 pessoas; crianças [..]; animais [..]; fumar [..]; festas e eventos [..]; silêncio [..].
+> 8. **Regras da casa:** máximo 10 pessoas; crianças: há um berço de viagem; não são aceites animais; fumar [..]; não são permitidas festas, casamentos nem eventos; silêncio [..].
 > 9. **Piscina:** sem nadador-salvador; crianças sempre vigiadas por um adulto; [época].
-> 10. **Videovigilância:** [locais exteriores].
+> 10. **Videovigilância:** estacionamento e portão de entrada.
 > 11. **Período de funcionamento:** [..].
 > 12. **Reclamações e litígios:** [Livro de Reclamações Eletrónico](https://www.livroreclamacoes.pt); CNIACC (www.cniacc.pt). Lei portuguesa, sem prejuízo da proteção imperativa do país de residência do consumidor.
 
@@ -104,13 +104,13 @@ Se vierem a existir não essenciais: banner com **Aceitar / Recusar / Escolher**
 > 1. **Who we are:** [full identification]. Agritourism, RNET no. 7580.
 > 2. **Booking:** the form is a request. The booking is made when you accept our written confirmation [and pay the deposit].
 > 3. **Price:** total incl. taxes; includes [breakfast, daily cleaning, water, electricity]; excludes [tourist tax, vehicle charging, ...]. Minimum stay 2 nights (3 in July and August).
-> 4. **Payment and deposit:** [..]% by [..]; balance [..]. Damage deposit: [..].
+> 4. **Payment and deposit:** [..]% by [..]; balance [..].
 > 5. **Cancellation by you:** [tiers and refunds]. There is no statutory right of withdrawal (Decree-Law 24/2014, art. 17(1)(k)).
 > 6. **Cancellation by us:** [full refund and ...].
 > 7. **Arrival and departure:** check-in from [4 pm]; check-out by [11.30 am]. All guests show ID on arrival.
-> 8. **House rules:** max. 10 people; children [..]; pets [..]; smoking [..]; parties and events [..]; quiet hours [..].
+> 8. **House rules:** max. 10 people; children: one travel cot available; no pets; smoking [..]; no parties, weddings or events; quiet hours [..].
 > 9. **Pool:** no lifeguard; children must be supervised by an adult at all times; [season].
-> 10. **CCTV:** [outdoor locations].
+> 10. **CCTV:** parking area and entrance gate.
 > 11. **Operating period:** [..].
 > 12. **Complaints and disputes:** [Online Complaints Book](https://www.livroreclamacoes.pt); CNIACC (www.cniacc.pt). Portuguese law, without prejudice to mandatory consumer protection in your country of residence.
 

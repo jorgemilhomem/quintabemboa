@@ -32,6 +32,15 @@ Todas as linhas: **data de verificação 2027-01-01** (algumas páginas foram li
 | Idem art. 17.º (só se fosse AL) | Publicidade com nome e n.º de registo, sem sugerir empreendimento turístico. Alterado por DL 76/2024 (7.ª versão) | idem | V-of; não aplicável |
 | Reg. (UE) 2024/1028 | Aplica-se desde 20-05-2026; dirige-se às plataformas em linha; exclui "hotels and similar" e parques de campismo. Não impõe nada ao site próprio. Se o TER conta como "similar a hotel": **NV**. Diploma nacional de execução: **NV** | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1028 | V-of (arts. 2.º, 3.º, 19.º) |
 
+### Pequeno-almoço: confirmação no Diário da República (2027-01-01)
+| Norma | Facto | Fonte | Estado |
+|---|---|---|---|
+| Portaria 937/2008 art. 18.º, n.º 1, e art. 20.º | "é obrigatório o serviço de pequeno-almoço"; incluído no preço diário. A única exceção de refeições (n.º 2) é para almoços e jantares em casas de campo não habitadas | https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2008-128366865 | V-of (texto lido) |
+| Idem art. 12.º e DL 39/2008 art. 39.º | Dispensa de requisitos de classificação (património; projetos inovadores), pela Câmara no agroturismo. Aplicação ao pequeno-almoço: duvidosa | https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34454775 | V-of (texto); aplicação: opinião |
+| DL 39/2008 art. 46.º a), b), d), f) | Publicitar preços de tabela; informar antes de contratar; manter requisitos da classificação; cumprir normas de exploração | idem | V-of |
+| Idem art. 67.º, n.º 3, al. j) | Contraordenação económica grave: violação dos deveres do art. 46.º a) a c), e) e f). Montantes não verificados | idem | V-of |
+| Forma de servir (cesto na casa) | A Portaria não fixa a forma. Confirmar na Câmara | Análise própria | Opinião |
+
 ## 2. Identificação e contactos
 
 | Norma | Exigência | Fonte | Estado |
