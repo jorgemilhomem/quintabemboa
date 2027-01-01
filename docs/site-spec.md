@@ -30,6 +30,7 @@ Mais `404.html`. FR e DE virão depois: os textos ficam num sítio por língua.
 
 - 500 € por noite, casa inteira, fixo todo o ano. Mínimo 2 noites; 3 em julho e agosto. Máximo 10 pessoas.
 - Nada sobre pequeno-almoço. A vista não é o vale do Douro. Piscina não aquecida, nunca no inverno.
+- Texto (decisão do dono, 2027-01-01): a casa lê-se como casa de férias alugada inteira, com hóspedes autónomos que cozinham as suas refeições. Não escrever "agroturismo", "turismo rural", "Turismo no Espaço Rural", "agritourism", "rural tourism" nem "farm stay", nem "alojamento local", "AL", "hotel" ou "resort". A tipologia só aparece no Aviso legal (e no rodapé fica só "RNET n.º 7580"). Sem factos novos além dos já indicados.
 - O que está por confirmar leva um asterisco discreto, como nos mockups.
 - Requisitos legais: `.claude/skills/quinta-requisitos-legais/`. Dados em falta (sede, capital, prazos, sinal, cancelamento)
   ficam como `[MARCADOR]` só nas páginas legais, marcadas como rascunho. Não inventar.
