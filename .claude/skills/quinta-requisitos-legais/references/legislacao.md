@@ -39,6 +39,7 @@ Todas as linhas: **data de verificação 2027-01-01** (algumas páginas foram li
 | Idem art. 12.º e DL 39/2008 art. 39.º | Dispensa de requisitos de classificação (património; projetos inovadores), pela Câmara no agroturismo. Aplicação ao pequeno-almoço: duvidosa | https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34454775 | V-of (texto); aplicação: opinião |
 | DL 39/2008 art. 46.º a), b), d), f) | Publicitar preços de tabela; informar antes de contratar; manter requisitos da classificação; cumprir normas de exploração | idem | V-of |
 | Idem art. 67.º, n.º 3, al. j) | Contraordenação económica grave: violação dos deveres do art. 46.º a) a c), e) e f). Montantes não verificados | idem | V-of |
+| DL 128/2014 arts. 2.º, n.º 2, 3.º, 6.º, 11.º e 17.º | AL moradia: até 9 quartos e 27 utentes; sem referência a pequeno-almoço; exige comunicação prévia com título de utilização válido; proibido usar classificação ou tipologia de empreendimento turístico. Portarias e regulamento municipal de Armamar não verificados | https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-56917875 | V-of (texto); conclusão: opinião |
 | Forma de servir (cesto na casa) | A Portaria não fixa a forma. Confirmar na Câmara | Análise própria | Opinião |
 
 ## 2. Identificação e contactos
