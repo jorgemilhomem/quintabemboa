@@ -24,7 +24,7 @@ Não substitui um advogado. Detalhe e fontes: `references/legislacao.md`. Textos
 - A dispensa do DL 39/2008 art. 39.º só cobre requisitos de classificação, por motivos de património ou projeto inovador; não contar com ela.
 - **Mudar de modalidade não ajuda dentro do turismo no espaço rural**: casas de campo, agroturismo, hotéis rurais e turismo de habitação têm todos pequeno-almoço obrigatório (a exceção das casas de campo é só para almoços e jantares).
 - **Alojamento Local (moradia)** não exige pequeno-almoço no DL 128/2014, mas implica deixar o agroturismo e o RNET 7580, novo registo na Câmara, não usar "agroturismo"/"turismo rural" e é proibido a quem reúna requisitos de empreendimento turístico (art. 2.º, n.º 2). Não recomendado.
-- **Decisão atual do Jorge (2027-01-01, substitui "sem menção"): o site indica pequeno-almoço em autosserviço.** Redação em textos-modelo.md §8.
+- **Decisão atual do Jorge (2027-01-01): por agora o site não escreve nada sobre pequeno-almoço.** O autosserviço fica em consideração (redação guardada em textos-modelo.md §8, **não usar** sem o Jorge decidir).
 - **Condição (interpretação):** a quinta tem mesmo de deixar os produtos na casa, em todas as estadias, sem custo extra, e repô-los durante a estadia. Cozinha equipada sem produtos **não** é pequeno-almoço. Antes disso, não publicar a frase (DL 57/2008 art. 7.º).
 - A lei não define "autosserviço" nem lista os produtos no TER. Devem seguir a tradição portuguesa e, na medida do possível, ser da região ou da exploração (art. 18.º, n.º 3). Sugestão, não exigência: pão, manteiga, compota, leite, café, chá, sumo, fruta, ovos ou queijo.
 
@@ -50,7 +50,7 @@ Não substitui um advogado. Detalhe e fontes: `references/legislacao.md`. Textos
 ### Alojamento e preços [§1, §3]
 - [ ] Classificação correta ("Agroturismo"); não sugerir hotel, resort ou características inexistentes (DL 39/2008 arts. 41.º e 42.º).
 - [ ] Preço **total** em euros com impostos, taxas e encargos (DL 138/90); extras obrigatórios (limpeza, taxa) visíveis antes do pedido.
-- [ ] **Pequeno-almoço**: obrigatório em todo o TER e incluído no preço diário, com arrumação e limpeza, água e eletricidade (Portaria 937/2008 arts. 18.º e 20.º, consolidado no DRE). **Sem exceção** para a casa inteira ou com cozinha. No site: "em autosserviço, incluído no preço"; ver "Pequeno-almoço: situação atual".
+- [ ] **Pequeno-almoço**: obrigatório em todo o TER e incluído no preço diário, com arrumação e limpeza, água e eletricidade (Portaria 937/2008 arts. 18.º e 20.º, consolidado no DRE). **Sem exceção** para a casa inteira ou com cozinha. No site: **nada, por agora** (decisão do Jorge); ver "Pequeno-almoço: situação atual".
 - [ ] Publicar os **preços de tabela** do alojamento e informar condições e preços antes da contratação (DL 39/2008 art. 46.º, als. a) e b)).
 - [ ] Informar regras de funcionamento e período de funcionamento (DL 39/2008).
 - [ ] Informação escrita ao hóspede em PT e outra língua da UE (Portaria 937/2008 art. 17.º).
