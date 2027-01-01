@@ -23,8 +23,8 @@ const addMonths = (s, n) => {
 };
 const monthStart = (s) => `${s.slice(0, 7)}-01`;
 
-const now = new Date();
-const today = iso(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+// "Hoje" é o de Lisboa, como no Worker.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon' }).format(new Date());
 const maxDate = addMonths(today, MAX_MONTHS_AHEAD);
 
 const fmtLong = new Intl.DateTimeFormat(T.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -51,7 +51,7 @@ function canPick(d) {
   if (d < today || d > maxDate) return false;
   if (choosingOut() && d > checkin) {
     const limit = limitAfter(checkin);
-    return !limit || d <= limit;
+    if (!limit || d <= limit) return true; // depois do limite, um dia livre começa nova chegada
   }
   return !isBooked(d);
 }
@@ -152,7 +152,8 @@ function syncInputs() {
 
 function pick(d) {
   if (!canPick(d)) return;
-  if (!choosingOut() || d <= checkin) {
+  const limit = checkin && limitAfter(checkin);
+  if (!choosingOut() || d <= checkin || (limit && d > limit)) {
     if (isBooked(d)) return;
     checkin = d;
     checkout = '';
@@ -222,7 +223,7 @@ inputOut.addEventListener('change', fromInputs);
 /* ---------- disponibilidade ---------- */
 async function loadAvailability() {
   try {
-    const res = await fetch('/api/availability', { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(8000) });
+    const res = await fetch('/api/availability', { headers: { accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(String(res.status));
     const data = await res.json();
     if (!Array.isArray(data.booked)) throw new Error('shape');
@@ -307,6 +308,7 @@ form.addEventListener('submit', async (e) => {
     const out = await res.json().catch(() => ({}));
     if (res.ok && out.ok === true) {
       form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
       checkin = checkout = '';
       syncInputs();
       render();

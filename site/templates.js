@@ -90,7 +90,9 @@ function stickyBar(ctx, page) {
   const { t, provisional } = ctx;
   const first = provisional
     ? `<a class="btn" href="tel:${PHONES[0].replace(/ /g, '')}">${t.sticky.call}</a>`
-    : `<a class="btn" href="${page === 'book' ? '#request' : t.paths.book}">${t.sticky.request}</a>`;
+    : page === 'book'
+      ? `<button class="btn" type="submit" form="request">${t.sticky.request}</button>`
+      : `<a class="btn" href="${t.paths.book}">${t.sticky.request}</a>`;
   return `<div class="sticky-bar">${first}<a class="btn ghost" href="${WHATSAPP}" rel="noopener">WhatsApp</a></div>`;
 }
 

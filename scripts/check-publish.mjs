@@ -18,6 +18,12 @@ for (const file of files.sort()) {
   const text = html.replace(/<(?!\/?script)[^>]*>/g, ' ').replace(/<\/?script[^>]*>/g, ' ');
   const markers = [...new Set(text.match(/\[\s?[A-ZÀ-Ü0-9][A-ZÀ-Ü0-9 .,:/-]*\]/g) ?? [])];
   const stars = (text.match(/\*/g) ?? []).length;
+  // Experiências de terceiros sem operador identificado (bloqueio 9 da skill legal).
+  const operator = /operador(es)? externos?|outside operators?/i.test(text) && !/RNAAT\s*(n|no)\.?º?\s*\d/i.test(text);
+  if (operator) {
+    problems++;
+    console.error(`${relative('.', join(out, file))}: experiências sem operador e n.º RNAAT identificados`);
+  }
   if (markers.length || stars) {
     problems++;
     console.error(`${relative('.', join(out, file))}: ${stars} asterisco(s)${markers.length ? `; marcadores: ${markers.join(' ')}` : ''}`);
