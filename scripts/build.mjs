@@ -197,7 +197,12 @@ for (const [t, other] of [[pt, en], [en, pt]]) {
     video: hasVideo ? video : null, heroImg: heroImage(t), altFor: altFor(t),
   };
   const pages = provisional
-    ? { home: tpl.soonPage(ctx), privacy: tpl.legalPage(ctx, 'privacy', 'soon') }
+    ? {
+        home: tpl.soonPage(ctx),
+        privacy: tpl.legalPage(ctx, 'privacy', 'soon'),
+        cookies: tpl.legalPage(ctx, 'cookies'),
+        legalNotice: tpl.legalPage(ctx, 'legalNotice'),
+      }
     : {
         home: tpl.homePage(ctx),
         stay: tpl.stayPage(ctx),
@@ -206,6 +211,7 @@ for (const [t, other] of [[pt, en], [en, pt]]) {
         privacy: tpl.legalPage(ctx, 'privacy'),
         cookies: tpl.legalPage(ctx, 'cookies'),
         terms: tpl.legalPage(ctx, 'terms'),
+        legalNotice: tpl.legalPage(ctx, 'legalNotice'),
       };
   for (const [key, html] of Object.entries(pages)) {
     await emit(fileFor(t.paths[key]), html);

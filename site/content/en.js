@@ -1,4 +1,4 @@
-import company from '../company.js';
+import company, { contact } from '../company.js';
 
 const PH = (s) => `<mark class="marker">[${s}]</mark>`;
 const CO = (key, label) => company[key] ?? PH(label);
@@ -8,7 +8,7 @@ export default {
   htmlLang: 'en',
   ogLocale: 'en_GB',
   other: { label: 'PT', name: 'Português' },
-  paths: { home: '/en/', stay: '/en/accommodation', winter: '/en/winter', book: '/en/booking', privacy: '/en/privacy', cookies: '/en/cookies', terms: '/en/terms' },
+  paths: { home: '/en/', stay: '/en/accommodation', winter: '/en/winter', book: '/en/booking', privacy: '/en/privacy', cookies: '/en/cookies', terms: '/en/terms', legalNotice: '/en/legal-notice' },
   ui: {
     skip: 'Skip to content',
     menu: 'Menu',
@@ -66,7 +66,7 @@ export default {
     privacy: 'Privacy and cookies',
     mailLabel: 'Email',
   },
-  crumbs: { home: 'Home', stay: 'The house', book: 'Request to book', privacy: 'Privacy', cookies: 'Cookies', terms: 'Booking terms', winter: 'Winter' },
+  crumbs: { home: 'Home', stay: 'The house', book: 'Request to book', privacy: 'Privacy', cookies: 'Cookies', terms: 'Booking terms', winter: 'Winter', legalNotice: 'Legal notice' },
   cta: {
     eyebrow: 'Booking',
     title: 'When would you like to come?',
@@ -74,13 +74,18 @@ export default {
   },
   footer: {
     address: 'Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu, Portugal',
-    company: 'Maçã BemBoa, Lda · Tax ID (NIPC) 509983650<br>Registered office, commercial registry and share capital*',
-    regime: 'Rural tourism, farm stay (Agroturismo) · National Tourism Registry (RNET) no. 7580',
-    complaints: 'Online Complaints Book (Livro de Reclamações)*',
-    disputes: 'Consumer disputes: CNIACC arbitration centre',
-    privacy: 'Privacy',
-    cookies: 'Cookies',
+    regime: 'Rural tourism, farm stay (Agroturismo)<br>National Tourism Registry (RNET) no. 7580',
+    contacts: 'Contact',
+    legal: 'Legal information',
+    legalNotice: 'Legal notice',
+    privacy: 'Privacy policy',
+    cookies: 'Cookie policy',
     terms: 'Booking terms',
+    cniacc: 'Consumer disputes: CNIACC, www.cniacc.pt',
+    consumer: 'Consumer portal, www.consumidor.gov.pt',
+    complaints: 'Online Complaints Book (Livro de Reclamações Eletrónico)*',
+    complaintsPhysical: 'The physical complaints book is available at the house.',
+    registo: 'Registered office, commercial registry and share capital*',
   },
   alt: {
     hero: 'Shaded table beside a granite wall, facing the pool and the hills',
@@ -283,6 +288,33 @@ export default {
 <p>Access, rectification, erasure, restriction, portability, objection and withdrawal of consent. You may complain to the CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) or your local authority.</p>
 <p>Required form fields are needed to reply. There is no automated decision-making.</p>
 <p>Last updated ${PH('DATE')}.</p>`,
+    },
+    legalNotice: {
+      title: 'Legal notice · Quinta BemBoa', description: 'Identification of Maçã BemBoa, Lda, which runs Quinta BemBoa, RNET registration, contacts, complaints book, consumer dispute resolution and copyright.', h1: 'Legal notice',
+      html: `
+<h2>Identification</h2>
+<ul>
+<li><strong>Operating and owning company:</strong> Maçã BemBoa, Lda</li>
+<li><strong>Tax ID (NIPC):</strong> 509983650</li>
+<li><strong>Registered office:</strong> ${CO('sede', 'REGISTERED OFFICE')}</li>
+<li><strong>Commercial Registry:</strong> ${CO('conservatoria', 'REGISTRY')}, no. ${CO('matricula', 'REG. NO.')}</li>
+<li><strong>Share capital:</strong> ${CO('capital', 'CAPITAL')}</li>
+</ul>
+<h2>Tourism establishment</h2>
+<p>Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar, Viseu, Portugal. Rural tourism, farm stay (Agroturismo), National Tourism Registry (RNET) no. 7580.</p>
+<h2>Contact</h2>
+<ul>
+<li>Email: <a href="mailto:${contact.email}">${contact.email}</a></li>
+${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x}</a> (call to the Portuguese national mobile network)</li>`).join('\n')}
+</ul>
+<h2 id="complaints">Complaints book</h2>
+<p>You can submit a complaint in the <a href="https://www.livroreclamacoes.pt" rel="noopener">Online Complaints Book (Livro de Reclamações Eletrónico)</a>*. The physical complaints book is available at the house.</p>
+<h2>Consumer dispute resolution</h2>
+<p>For a consumer dispute you may contact CNIACC, the National Consumer Disputes Information and Arbitration Centre (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). More information at <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
+<h2>Copyright and images</h2>
+<p>The content of this site and the Quinta BemBoa brand are protected by copyright and industrial property rights. Photographs and videos: rights holder and image authors: ${PH('RIGHTS HOLDER AND AUTHORS, TO CONFIRM')}. No reproduction without written permission.</p>
+<p>Personal data: see the <a href="/en/privacy">Privacy policy</a>.<!--full--> Booking conditions: see the <a href="/en/terms">Booking terms</a>.<!--/full--></p>
+<p>Updated ${PH('DATE')}.</p>`,
     },
     cookies: {
       title: 'Cookies and storage · Quinta BemBoa', description: 'The Quinta BemBoa website uses no advertising or analytics cookies. What is used and when the Google map loads.', h1: 'Cookies and storage',

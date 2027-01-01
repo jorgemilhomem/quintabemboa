@@ -1,4 +1,4 @@
-import company from '../company.js';
+import company, { contact } from '../company.js';
 
 const PH = (s) => `<mark class="marker">[${s}]</mark>`;
 const CO = (key, label) => company[key] ?? PH(label);
@@ -8,7 +8,7 @@ export default {
   htmlLang: 'pt-PT',
   ogLocale: 'pt_PT',
   other: { label: 'EN', name: 'English' },
-  paths: { home: '/', stay: '/alojamento', winter: '/inverno', book: '/reserva', privacy: '/privacidade', cookies: '/cookies', terms: '/termos' },
+  paths: { home: '/', stay: '/alojamento', winter: '/inverno', book: '/reserva', privacy: '/privacidade', cookies: '/cookies', terms: '/termos', legalNotice: '/aviso-legal' },
   ui: {
     skip: 'Saltar para o conteúdo',
     menu: 'Menu',
@@ -66,7 +66,7 @@ export default {
     privacy: 'Privacidade e cookies',
     mailLabel: 'Email',
   },
-  crumbs: { home: 'Início', stay: 'A casa', book: 'Pedir reserva', privacy: 'Privacidade', cookies: 'Cookies', terms: 'Termos de reserva', winter: 'Inverno' },
+  crumbs: { home: 'Início', stay: 'A casa', book: 'Pedir reserva', privacy: 'Privacidade', cookies: 'Cookies', terms: 'Termos de reserva', winter: 'Inverno', legalNotice: 'Aviso legal' },
   cta: {
     eyebrow: 'Reserva',
     title: 'Quando quer vir?',
@@ -74,13 +74,18 @@ export default {
   },
   footer: {
     address: 'Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu',
-    company: 'Maçã BemBoa, Lda · NIPC 509983650<br>Sede, conservatória e capital social*',
-    regime: 'Turismo no Espaço Rural, Agroturismo · RNET n.º 7580',
-    complaints: 'Livro de Reclamações Eletrónico*',
-    disputes: 'Litígios de consumo: CNIACC',
-    privacy: 'Privacidade',
-    cookies: 'Cookies',
+    regime: 'Turismo no Espaço Rural, Agroturismo<br>RNET n.º 7580',
+    contacts: 'Contactos',
+    legal: 'Informação legal',
+    legalNotice: 'Aviso legal',
+    privacy: 'Política de privacidade',
+    cookies: 'Política de cookies',
     terms: 'Termos de reserva',
+    cniacc: 'Resolução de litígios: CNIACC, www.cniacc.pt',
+    consumer: 'Portal do Consumidor, www.consumidor.gov.pt',
+    complaints: 'Livro de Reclamações Eletrónico*',
+    complaintsPhysical: 'O livro de reclamações físico está disponível na casa.',
+    registo: 'Sede, conservatória e capital social*',
   },
   alt: {
     hero: 'Mesa à sombra junto a um muro de granito, com a piscina e as encostas em frente',
@@ -283,6 +288,33 @@ export default {
 <p>Acesso, retificação, apagamento, limitação, portabilidade, oposição e retirada do consentimento. Pode reclamar junto da CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) ou da autoridade do seu país.</p>
 <p>Os campos obrigatórios do formulário são necessários para responder. Não há decisões automatizadas.</p>
 <p>Atualizada em ${PH('DATA')}.</p>`,
+    },
+    legalNotice: {
+      title: 'Aviso legal · Quinta BemBoa', description: 'Identificação da Maçã BemBoa, Lda, que explora a Quinta BemBoa, registo RNET, contactos, Livro de Reclamações, resolução de litígios de consumo e direitos de autor.', h1: 'Aviso legal',
+      html: `
+<h2>Identificação</h2>
+<ul>
+<li><strong>Entidade exploradora e proprietária:</strong> Maçã BemBoa, Lda</li>
+<li><strong>NIPC:</strong> 509983650</li>
+<li><strong>Sede:</strong> ${CO('sede', 'SEDE')}</li>
+<li><strong>Conservatória do Registo Comercial:</strong> ${CO('conservatoria', 'CONSERVATÓRIA')}, n.º ${CO('matricula', 'MATRÍCULA')}</li>
+<li><strong>Capital social:</strong> ${CO('capital', 'CAPITAL')}</li>
+</ul>
+<h2>Empreendimento turístico</h2>
+<p>Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar, Viseu. Turismo no Espaço Rural, Agroturismo, RNET n.º 7580 (Registo Nacional de Empreendimentos Turísticos).</p>
+<h2>Contactos</h2>
+<ul>
+<li>Email: <a href="mailto:${contact.email}">${contact.email}</a></li>
+${contact.phones.map((x) => `<li>Telefone: <a href="tel:${x.replace(/ /g, '')}">${x}</a> (chamada para rede móvel nacional)</li>`).join('\n')}
+</ul>
+<h2 id="reclamacoes">Livro de Reclamações</h2>
+<p>Pode apresentar a sua reclamação no <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a>*. O livro de reclamações físico está disponível na casa.</p>
+<h2>Resolução de litígios de consumo</h2>
+<p>Em caso de litígio de consumo, pode recorrer ao CNIACC, Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). Mais informação em <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
+<h2>Direitos de autor e imagens</h2>
+<p>Os conteúdos deste site e a marca Quinta BemBoa estão protegidos por direitos de autor e de propriedade industrial. Fotografias e vídeos: titular e autores das imagens: ${PH('TITULAR E AUTORES, CONFIRMAR')}. Não é permitida a reprodução sem autorização escrita.</p>
+<p>Dados pessoais: ver a <a href="/privacidade">Política de privacidade</a>.<!--full--> Condições de reserva: ver os <a href="/termos">Termos de reserva</a>.<!--/full--></p>
+<p>Atualizado em ${PH('DATA')}.</p>`,
     },
     cookies: {
       title: 'Cookies e armazenamento · Quinta BemBoa', description: 'O site da Quinta BemBoa não usa cookies de publicidade nem de análise. O que é usado e quando o mapa do Google é carregado.', h1: 'Cookies e armazenamento',
