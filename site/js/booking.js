@@ -281,6 +281,7 @@ form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (submit.disabled) return; // já há um envio a decorrer (a barra móvel também submete)
   clearStatus();
   const issue = problem();
   if (issue) {
