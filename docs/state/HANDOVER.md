@@ -12,9 +12,15 @@
 
 - **Alojamento (2027-01-01, decisão do Jorge):** só Cloudflare. Site rápido e de baixo custo. Sem Supabase nem Vercel por agora. A base de dados fica para quando for precisa.
 
+## Base técnica
+
+- Cloudflare Workers com assets estáticos (`wrangler.jsonc`, `src/index.js`, `public/`). `npm run check` passa (dry-run de deploy).
+- Fluxo agentic em `docs/agents/workflow.md`.
+
 ## Em aberto
 
-- Montar a base do projeto para Cloudflare (Workers ou Pages, ainda a escolher).
+- Conteúdo real do site (páginas, reservas, contactos).
+- Skills do projeto.
 
 - Comprar quintabemboa.pt.
 - Definir o primeiro âmbito do site.
