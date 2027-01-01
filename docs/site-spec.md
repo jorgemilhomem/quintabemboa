@@ -46,3 +46,17 @@ Só datas saem do Worker; os URLs nunca.
 `409 {ok:false,error:'unavailable'}`; `429 {ok:false,error:'rate_limited'}`;
 `503 {ok:false,error:'not_configured'|'send_failed'}`. Em 503 a página mostra WhatsApp e email como alternativa,
 com o pedido já preenchido; nunca diz que foi enviado sem ter sido.
+
+## Momento "wow" (pedido do Jorge, 2027-01-01 22:36)
+
+1. **Entrada em vídeo**: o hero da página inicial aceita um vídeo próprio (mudo, em ciclo, `playsinline`), com a
+   fotografia como poster e LCP. O vídeo só carrega depois da página, nunca com `prefers-reduced-motion` ou
+   poupança de dados, e tem botão de pausa. Ficheiros: `assets/video/hero-{720,1080}.{webm,mp4}`
+   (vão ser acrescentados em paralelo; o build tem de funcionar com e sem eles).
+2. **"Um dia na quinta"**: secção na página inicial em que o scroll leva o visitante do pomar (manhã/tarde) ao
+   entardecer na piscina e à noite estrelada (DSC00730 → DSC00813 → DSC00817 → DSC01613 → DSC01737), com
+   transições suaves, só `transform`/`opacity`, sem bibliotecas. Sem JS ou com movimento reduzido vira uma lista simples.
+   Sem horas nem factos inventados nas legendas.
+3. Transições entre páginas com View Transitions (CSS) e revelações discretas.
+
+A média (hero, sequência, galeria) fica declarada num só ficheiro (`site/media.js`) para o Jorge acrescentar mais depois.
