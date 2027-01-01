@@ -40,7 +40,7 @@ function header(ctx, page) {
 </header>`;
   }
   return `${brand}
- <nav id="menu" aria-label="${t.ui.menu}"><a href="${p.stay}"${page === 'stay' ? ' aria-current="page"' : ''}>${n.stay}</a><a href="${p.home}#experiencias">${n.experiences}</a><a href="${p.home}#quinta">${n.farm}</a><a href="#contactos">${n.contact}</a></nav>
+ <nav id="menu" aria-label="${t.ui.menu}"><a href="${p.stay}"${page === 'stay' ? ' aria-current="page"' : ''}>${n.stay}</a><a href="${p.home}#quinta">${n.farm}</a><a href="#contactos">${n.contact}</a></nav>
  <div class="top-actions"><span class="lang">${lang}</span><a class="btn btn-sm" href="${p.book}">${t.ui.book}</a>
   <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false"><span class="sr">${t.ui.menu}</span><span class="bars" aria-hidden="true"></span></button></div>
 </header>`;
@@ -290,13 +290,6 @@ ${factsBlock(ctx)}
  <p class="lead">${t.winter.lead}</p>
  <p class="row"><a class="btn" href="${t.paths.winter}">${t.winter.link}</a></p>
 </div></section>
-<section id="experiencias" class="pad-bottom reveal"><div class="wrap">
- <div class="eyebrow">${h.experiences.eyebrow}</div>
- <h2 class="mid">${h.experiences.title}</h2>
- <div class="exp">
-  ${h.experiences.items.map(([eye, title, text]) => `<div><div class="eyebrow">${eye}</div><h3>${title}</h3><p class="small-lead">${text}</p></div>`).join('\n  ')}
- </div>
-</div></section>
 ${mapBlock(ctx)}
 ${cta(ctx)}`;
   return layout(ctx, { page: 'home', title: h.title, description: h.description, body, bodyClass: 'has-hero' });
@@ -461,6 +454,12 @@ export function soonPage(ctx) {
  <p class="lead">${s.about}</p>
  <div class="soon-gallery">${media.soonGallery.map((name) => `<div class="frame ratio-4x3">${img(name, ctx.altFor(name), { sizes: '(max-width:860px) 100vw, 390px' })}</div>`).join('')}</div>
 </div></section>
+<section class="wrap pad-bottom">
+ <div class="price reveal">
+  <div><div class="eyebrow">${t.stay.priceEyebrow}</div><div class="n">${t.stay.price}</div></div>
+  <div class="price-txt"><p class="small-lead">${t.stay.priceText}</p><p class="small-lead">${t.stay.priceMin}</p></div>
+ </div>
+</section>
 ${factsBlock(ctx)}
 <section class="cta" id="contacto"><div class="wrap">
  <h2>${s.contactTitle}</h2>

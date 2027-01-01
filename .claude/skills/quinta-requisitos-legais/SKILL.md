@@ -20,6 +20,7 @@ Sempre que lhe fizeres uma pergunta sobre um aspeto legal, indica **o diploma e 
 - Entidade exploradora e proprietária no RNET: **Maçã BemBoa, Lda, NIPC 509983650**. Sede, capital social e conservatória **por obter** (não inventar).
 - O RNET indica o email quintabemboa@gmail.com; o oficial é quintabemboa1@gmail.com (Jorge). Atualizar o RNET (alterações comunicadas em 10 dias).
 - O RNET indica que **não** desenvolve atividades de animação turística.
+- Decisão do dono, 2027-01-01: a tipologia ("Turismo no Espaço Rural, Agroturismo") fica só no Aviso legal; no resto do site e na publicidade só "RNET n.º 7580" (DL 39/2008 arts. 41.º-42.º exigem nome ou logótipo na publicidade, não a tipologia; interpretação; a cópia consolidada consultada pode estar desatualizada).
 
 ## Pequeno-almoço: situação atual (2027-01-01)
 - O Jorge diz que **não servem pequeno-almoço**. Isso não cumpre a Portaria 937/2008. Risco (interpretação): violação do DL 39/2008 art. 46.º f), contraordenação grave (art. 67.º, n.º 3, al. j)), e problema na revisão da classificação.

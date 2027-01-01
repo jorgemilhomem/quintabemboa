@@ -1,4 +1,5 @@
 import company, { contact } from '../company.js';
+import { PRICE_PER_NIGHT } from '../../src/shared/rules.js';
 
 const PH = (s) => `<mark class="marker">[${s}]</mark>`;
 const CO = (key, label) => company[key] ?? PH(label);
@@ -12,7 +13,7 @@ export default {
   ui: {
     skip: 'Skip to content',
     menu: 'Menu',
-    nav: { stay: 'The house', experiences: 'Experiences', farm: 'The farm', contact: 'Contact' },
+    nav: { stay: 'The house', farm: 'The farm', contact: 'Contact' },
     book: 'Request to book',
     mobileCall: '(call to the Portuguese national mobile network)',
     tbc: '* To be confirmed',
@@ -28,7 +29,7 @@ export default {
       'A private bathroom for every bedroom (6 in all)', 'Radiant floor heating', 'Air conditioning in every bedroom',
       'Kitchen', 'Internet', 'Parking', 'Electric car charger*', 'One travel crib',
       'Minimum 2 nights; 3 in July and August', 'No pets, parties or events',
-      'A 17-minute drive from the Douro River', 'Agroturismo (farm stay), RNET no. 7580',
+      'A 17-minute drive from the Douro River', 'RNET no. 7580',
     ],
   },
   map: {
@@ -60,7 +61,7 @@ export default {
   soon: {
     title: 'Quinta BemBoa: whole house for 10 near the Douro',
     badge: 'New website coming soon',
-    about: 'A stone house in the uplands of Armamar, surrounded by apple and cherry trees. A farm stay where the whole house is yours: five bedrooms for up to ten people.',
+    about: 'A stone house in the uplands of Armamar, surrounded by apple and cherry trees. The whole house is yours: five bedrooms for up to ten people and a full kitchen to cook at your own pace.',
     contactTitle: 'Get in touch',
     contact: 'For dates and information, message us on WhatsApp or email, or give us a call.',
     privacy: 'Privacy and cookies',
@@ -74,7 +75,7 @@ export default {
   },
   footer: {
     address: 'Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu, Portugal',
-    regime: 'Rural tourism, farm stay (Agroturismo)<br>National Tourism Registry (RNET) no. 7580',
+    regime: 'RNET no. 7580',
     contacts: 'Contact',
     legal: 'Legal information',
     legalNotice: 'Legal notice',
@@ -111,7 +112,7 @@ export default {
   },
   home: {
     title: 'Quinta BemBoa: whole house for 10 near the Douro',
-    description: 'Farm stay in Armamar: a whole house with 5 en-suite bedrooms for up to 10, among orchards, about a 17-minute drive from the Douro River.',
+    description: 'Whole house in Armamar: 5 en-suite bedrooms for up to 10 guests, a full kitchen, among orchards, about a 17-minute drive from the Douro River.',
     eyebrow: 'Armamar · Douro',
     h1: 'A farm among apple orchards, a 17-minute drive from the Douro River.',
     facts: ['5 bedrooms', '10 guests', 'Pool for warm days', 'Radiant floor heating and A/C'],
@@ -145,15 +146,6 @@ export default {
       },
     },
     gallery: { shade: 'In the shade by the pool', orchards: 'Apple orchards', apples: 'Apples in September' },
-    experiences: {
-      eyebrow: 'Experiences',
-      title: 'Things to do nearby, run by outside operators.',
-      items: [
-        ['August and September', 'Apple picking', 'Pick apples in local orchards with an outside operator*.'],
-        ['Cherry season*', 'Cherry tastings', 'Taste local cherries in orchards near the farm. Dates depend on the growers*.'],
-        ['Nearby', 'Wine tastings', 'Visit wine estates near Armamar for tastings run by outside operators*.'],
-      ],
-    },
   },
   stay: {
     title: 'The house: 5 en-suite bedrooms near the Douro',
@@ -183,7 +175,8 @@ export default {
       ['Location', 'Lugar da Silveira, Arícera, Armamar, Portugal. You will want a car. The Douro River is about a 17-minute drive, and Porto Airport about 1 hour 25 minutes*.'],
     ],
     priceEyebrow: 'Per night, flat rate*',
-    price: '€500*',
+    price: `€${PRICE_PER_NIGHT}*`,
+    priceMin: 'Minimum stay 2 nights; 3 nights in July and August.',
     priceText: 'Estimated flat rate for the entire house, per night, the same in every season. The total price, including taxes and extras, is confirmed in writing before you accept.',
     priceCta: 'Check dates and request to book',
     outdoorEyebrow: 'Outdoors',
@@ -205,7 +198,7 @@ export default {
       checkin: 'Arrival', checkout: 'Departure', name: 'Name', namePh: 'Full name', guests: 'Number of guests',
       email: 'Email', emailPh: 'name@example.com', phone: 'Phone or WhatsApp', phonePh: '+44 …',
       country: 'Country', countryPh: 'Country of residence', message: 'Message (optional)',
-      messagePh: 'Arrival time, requests, experiences you are interested in',
+      messagePh: 'Arrival time, requests, questions',
       source: 'How did you find us? (optional)',
       sources: [['', 'Choose'], ['google', 'Google'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['booking', 'Booking.com'], ['airbnb', 'Airbnb or Vrbo'], ['friends', 'Friends or family'], ['other', 'Other']], website: 'Leave empty',
       newsletter: 'Send me Quinta BemBoa news and offers by email. I can unsubscribe at any time.',
@@ -219,7 +212,7 @@ export default {
       pickOut: 'Arriving {in}. Now pick your departure date.',
       stay: 'Arriving {in} · leaving {out}',
       night: 'night', nights: 'nights',
-      estimate: '{count} · {min}-night minimum. Estimate: €{total}* (€500 per night, before taxes and extras).',
+      estimate: `{count} · {min}-night minimum. Estimate: €{total}* (€${PRICE_PER_NIGHT} per night, before taxes and extras).`,
       minWarn: 'The minimum stay for these dates is {min} nights.',
       booked: 'booked', arrival: 'arrival', departure: 'departure', selected: 'in your stay', unavailable: 'unavailable',
       money: { group: ',' },
@@ -330,7 +323,7 @@ ${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x
       html: `
 <p>You can save or print this page.</p>
 <ol>
-<li><strong>Who we are:</strong> Maçã BemBoa, Lda (private limited company), tax ID (NIPC) 509983650, registered office ${CO('sede', 'OFFICE')}, Commercial Registry of ${CO('conservatoria', 'REGISTRY')}, no. ${CO('matricula', 'REG. NO.')}, share capital ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar, Portugal. Agritourism, RNET no. 7580.</li>
+<li><strong>Who we are:</strong> Maçã BemBoa, Lda (private limited company), tax ID (NIPC) 509983650, registered office ${CO('sede', 'OFFICE')}, Commercial Registry of ${CO('conservatoria', 'REGISTRY')}, no. ${CO('matricula', 'REG. NO.')}, share capital ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar, Portugal. RNET no. 7580.</li>
 <li><strong>Booking:</strong> the form is a request. The booking is made only when you accept our written confirmation ${PH('AND PAY THE DEPOSIT')}.</li>
 <li><strong>Price:</strong> the total price including taxes is stated in the confirmation before you accept. It includes ${PH('INCLUDED SERVICES')} and excludes ${PH('EXTRAS AND TAXES')}. Minimum stay 2 nights (3 in July and August).</li>
 <li><strong>Payment and deposit:</strong> ${PH('PERCENTAGE')} by ${PH('DEADLINE')}; balance ${PH('CONDITIONS')}.</li>

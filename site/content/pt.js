@@ -1,4 +1,5 @@
 import company, { contact } from '../company.js';
+import { PRICE_PER_NIGHT } from '../../src/shared/rules.js';
 
 const PH = (s) => `<mark class="marker">[${s}]</mark>`;
 const CO = (key, label) => company[key] ?? PH(label);
@@ -12,7 +13,7 @@ export default {
   ui: {
     skip: 'Saltar para o conteúdo',
     menu: 'Menu',
-    nav: { stay: 'Alojamento', experiences: 'Experiências', farm: 'A quinta', contact: 'Contactos' },
+    nav: { stay: 'Alojamento', farm: 'A quinta', contact: 'Contactos' },
     book: 'Pedir reserva',
     mobileCall: '(chamada para rede móvel nacional)',
     tbc: '* A confirmar',
@@ -28,7 +29,7 @@ export default {
       'Casa de banho própria em cada quarto (6 no total)', 'Pavimento radiante', 'Ar condicionado em todos os quartos',
       'Cozinha', 'Internet', 'Estacionamento', 'Carregador para carro elétrico*', 'Um berço de viagem',
       'Mínimo de 2 noites; 3 em julho e agosto', 'Não aceitamos animais, festas nem eventos',
-      'A 17 minutos de carro do rio Douro', 'Agroturismo, RNET n.º 7580',
+      'A 17 minutos de carro do rio Douro', 'RNET n.º 7580',
     ],
   },
   map: {
@@ -60,7 +61,7 @@ export default {
   soon: {
     title: 'Quinta BemBoa: casa inteira para 10 perto do Douro',
     badge: 'Novo site em breve',
-    about: 'Uma casa de pedra nas terras altas de Armamar, rodeada de macieiras e cerejeiras. Agroturismo com a casa inteira para si: cinco quartos para até dez pessoas.',
+    about: 'Uma casa de pedra nas terras altas de Armamar, rodeada de macieiras e cerejeiras. A casa inteira é sua: cinco quartos para até dez pessoas, e uma cozinha completa, para cozinhar ao seu ritmo.',
     contactTitle: 'Fale connosco',
     contact: 'Para datas e informações, escreva-nos por WhatsApp ou email, ou telefone.',
     privacy: 'Privacidade e cookies',
@@ -74,7 +75,7 @@ export default {
   },
   footer: {
     address: 'Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu',
-    regime: 'Turismo no Espaço Rural, Agroturismo<br>RNET n.º 7580',
+    regime: 'RNET n.º 7580',
     contacts: 'Contactos',
     legal: 'Informação legal',
     legalNotice: 'Aviso legal',
@@ -111,7 +112,7 @@ export default {
   },
   home: {
     title: 'Quinta BemBoa: casa inteira para 10 perto do Douro',
-    description: 'Agroturismo em Armamar: casa inteira com 5 quartos com casa de banho, até 10 pessoas, entre pomares, a cerca de 17 minutos de carro do rio Douro.',
+    description: 'Casa inteira em Armamar: 5 quartos com casa de banho, até 10 pessoas, cozinha completa, entre pomares, a cerca de 17 minutos de carro do rio Douro.',
     eyebrow: 'Armamar · Douro',
     h1: 'Uma quinta entre pomares de maçã, a 17 minutos do rio Douro.',
     facts: ['5 quartos', '10 hóspedes', 'Piscina para os dias de calor', 'Pavimento radiante e ar condicionado'],
@@ -145,15 +146,6 @@ export default {
       },
     },
     gallery: { shade: 'À sombra, junto à piscina', orchards: 'Pomares de maçã', apples: 'Maçã em setembro' },
-    experiences: {
-      eyebrow: 'Experiências',
-      title: 'Para fazer na região, com operadores externos.',
-      items: [
-        ['Agosto e setembro', 'Apanha da maçã', 'Apanhe maçã em pomares da região, com um operador externo*.'],
-        ['Na época da cereja*', 'Provas de cereja', 'Prove cereja da região em pomares perto da quinta. As datas dependem dos produtores*.'],
-        ['Na região', 'Provas de vinho', 'Visite quintas de vinho perto de Armamar, em provas organizadas por operadores externos*.'],
-      ],
-    },
   },
   stay: {
     title: 'A casa: 5 quartos com casa de banho, Armamar',
@@ -183,8 +175,9 @@ export default {
       ['Localização', 'Lugar da Silveira, Arícera, Armamar. Convém vir de carro. O rio Douro fica a cerca de 17 minutos e o aeroporto do Porto a cerca de 1h25*.'],
     ],
     priceEyebrow: 'Por noite, preço fixo*',
-    price: '500 €*',
+    price: `${PRICE_PER_NIGHT} €*`,
     priceText: 'Valor indicativo para a casa inteira, por noite, igual em todas as épocas. O preço total, com impostos e extras, é confirmado por escrito, antes de aceitar.',
+    priceMin: 'Estadia mínima de 2 noites; 3 noites em julho e agosto.',
     priceCta: 'Ver datas e pedir reserva',
     outdoorEyebrow: 'Exterior',
     outdoor: { poolLoungers: 'Piscina e encostas', poolEvening: 'Piscina ao fim da tarde' },
@@ -205,7 +198,7 @@ export default {
       checkin: 'Chegada', checkout: 'Saída', name: 'Nome', namePh: 'Nome completo', guests: 'N.º de hóspedes',
       email: 'Email', emailPh: 'nome@exemplo.com', phone: 'Telefone ou WhatsApp', phonePh: '+351 …',
       country: 'País', countryPh: 'País de residência', message: 'Mensagem (opcional)',
-      messagePh: 'Hora de chegada, pedidos, experiências que lhe interessam',
+      messagePh: 'Hora de chegada, pedidos, dúvidas',
       source: 'Como nos encontrou? (opcional)',
       sources: [['', 'Escolher'], ['google', 'Google'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['booking', 'Booking.com'], ['airbnb', 'Airbnb ou Vrbo'], ['friends', 'Amigos ou família'], ['other', 'Outro']], website: 'Não preencher',
       newsletter: 'Quero receber novidades e ofertas da Quinta BemBoa por email. Posso cancelar a qualquer momento.',
@@ -219,7 +212,7 @@ export default {
       pickOut: 'Chegada a {in}. Escolha agora o dia de saída.',
       stay: 'Chegada a {in} · saída a {out}',
       night: 'noite', nights: 'noites',
-      estimate: '{count} · mínimo de {min} noites. Estimativa: {total} €* (500 € por noite, antes de impostos e extras).',
+      estimate: `{count} · mínimo de {min} noites. Estimativa: {total} €* (${PRICE_PER_NIGHT} € por noite, antes de impostos e extras).`,
       minWarn: 'A estadia mínima para estas datas é de {min} noites.',
       booked: 'ocupado', arrival: 'chegada', departure: 'saída', selected: 'na sua estadia', unavailable: 'indisponível',
       money: { group: '' },
@@ -330,7 +323,7 @@ ${contact.phones.map((x) => `<li>Telefone: <a href="tel:${x.replace(/ /g, '')}">
       html: `
 <p>Pode guardar ou imprimir esta página.</p>
 <ol>
-<li><strong>Quem somos:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}, matriculada na Conservatória do Registo Comercial de ${CO('conservatoria', 'CONSERVATÓRIA')} sob o n.º ${CO('matricula', 'MATRÍCULA')}, capital social ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar. Agroturismo, RNET n.º 7580.</li>
+<li><strong>Quem somos:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}, matriculada na Conservatória do Registo Comercial de ${CO('conservatoria', 'CONSERVATÓRIA')} sob o n.º ${CO('matricula', 'MATRÍCULA')}, capital social ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar. RNET n.º 7580.</li>
 <li><strong>Reserva:</strong> o formulário é um pedido. A reserva só fica feita quando aceitar a nossa confirmação escrita ${PH('E PAGAR O SINAL')}.</li>
 <li><strong>Preço:</strong> o preço total, com impostos, é indicado na confirmação antes de aceitar. Inclui ${PH('SERVIÇOS INCLUÍDOS')}; não inclui ${PH('EXTRAS E TAXAS')}. Estadia mínima de 2 noites (3 em julho e agosto).</li>
 <li><strong>Pagamento e sinal:</strong> sinal de ${PH('PERCENTAGEM')} até ${PH('PRAZO')}; restante ${PH('CONDIÇÕES')}.</li>
