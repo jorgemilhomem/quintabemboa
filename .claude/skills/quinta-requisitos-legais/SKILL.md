@@ -15,8 +15,22 @@ Não substitui um advogado. Detalhe e fontes: `references/legislacao.md`. Textos
 - **Empreendimento turístico: Turismo no Espaço Rural, Agroturismo** (DL 39/2008 + Portaria 937/2008). **Não é Alojamento Local**; o DL 128/2014 proíbe explorar como AL um espaço que seja empreendimento turístico. Nunca escrever "alojamento local" nem "AL".
 - **RNET n.º 7580, confirmado no registo oficial** (2027-01-01, https://rnt.turismodeportugal.pt/RNT/RNET.aspx?nr=7580): "Quinta BemBoa", Agro-turismo, registado a 2018-01-22, 5 quartos, 10 hóspedes, piscina exterior, sem período de encerramento; estado "Classificado em auditoria" (última classificação 2022-12-14).
 - Entidade exploradora e proprietária no RNET: **Maçã BemBoa, Lda, NIPC 509983650**. Sede, capital social e conservatória **por obter** (não inventar).
-- O RNET indica o email quintabemboa@gmail.com; o Jorge usa quintabemboa1@gmail.com. Confirmar qual é o oficial e, se for o segundo, atualizar o RNET (alterações comunicadas em 10 dias).
+- O RNET indica o email quintabemboa@gmail.com; o oficial é quintabemboa1@gmail.com (Jorge). Atualizar o RNET (alterações comunicadas em 10 dias).
 - O RNET indica que **não** desenvolve atividades de animação turística.
+
+## Pequeno-almoço: situação atual (2027-01-01)
+- O Jorge diz que **não servem pequeno-almoço**. Isso não cumpre a Portaria 937/2008. Risco (interpretação): violação do DL 39/2008 art. 46.º f), contraordenação grave (art. 67.º, n.º 3, al. j)), e problema na revisão da classificação.
+- A Portaria não diz como o serviço é prestado. Solução recomendada (interpretação, **confirmar na Câmara de Armamar**, que fixa a classificação): cesto com produtos da região ou da exploração deixado na casa, incluído no preço, oferecido em todas as estadias (art. 18.º, n.º 3).
+- A dispensa do DL 39/2008 art. 39.º só cobre requisitos de classificação, por motivos de património ou projeto inovador; não contar com ela.
+- Até decisão: o site não escreve "sem pequeno-almoço" nem promete um.
+
+## Factos dados pelo Jorge (2027-01-01)
+- Sem animais. Sem festas, casamentos ou eventos. **Um** berço de viagem para crianças.
+- Sem caução: não a mencionar.
+- Livro de Reclamações: existe (confirmar a adesão ao **eletrónico**).
+- 2 câmaras: estacionamento e portão de entrada; nenhuma na piscina.
+- Sem registo de animação turística: **não anunciar provas nem apanha como atividades da quinta**. O agroturismo permite acompanhar a atividade agrícola (DL 39/2008 art. 18.º, n.º 6); uma atividade organizada ou paga exige RNAAT (interpretação).
+- Email oficial: quintabemboa1@gmail.com (com "1"); virá um no domínio próprio. Atualizar o RNET.
 
 ## OBRIGATÓRIO, por sítio do site
 
@@ -32,11 +46,12 @@ Não substitui um advogado. Detalhe e fontes: `references/legislacao.md`. Textos
 ### Alojamento e preços [§1, §3]
 - [ ] Classificação correta ("Agroturismo"); não sugerir hotel, resort ou características inexistentes (DL 39/2008 arts. 41.º e 42.º).
 - [ ] Preço **total** em euros com impostos, taxas e encargos (DL 138/90); extras obrigatórios (limpeza, taxa) visíveis antes do pedido.
-- [ ] **Pequeno-almoço**: é serviço obrigatório e incluído no preço diário, com limpeza, água e eletricidade (Portaria 937/2008 arts. 18.º e 20.º). O site não pode vender "só a casa, sem pequeno-almoço" sem confirmação jurídica.
+- [ ] **Pequeno-almoço**: obrigatório em todo o TER e incluído no preço diário, com arrumação e limpeza, água e eletricidade (Portaria 937/2008 arts. 18.º e 20.º, consolidado no DRE). **Sem exceção** para a casa inteira ou com cozinha. Ver "Pequeno-almoço: situação atual".
+- [ ] Publicar os **preços de tabela** do alojamento e informar condições e preços antes da contratação (DL 39/2008 art. 46.º, als. a) e b)).
 - [ ] Informar regras de funcionamento e período de funcionamento (DL 39/2008).
 - [ ] Informação escrita ao hóspede em PT e outra língua da UE (Portaria 937/2008 art. 17.º).
 - [ ] Só afirmar o que é verdade e comprovável (DL 57/2008 art. 7.º).
-- [ ] Câmaras exteriores (o Airbnb anuncia-as): avisar no site e na privacidade, com aviso no local.
+- [ ] Câmaras exteriores (estacionamento e portão): avisar no site e na privacidade, com aviso no local.
 
 ### Formulário de pedido [§3, §5]
 - [ ] Dizer que é um **pedido, sem reserva, sem pagamento e sem compromisso**; o contrato só nasce com confirmação escrita e aceitação.
@@ -96,7 +111,7 @@ Não substitui um advogado. Detalhe e fontes: `references/legislacao.md`. Textos
 Enquanto algum estiver aberto, **não publicar nem apontar o domínio** para páginas com conteúdo comercial.
 1. **Dados da sociedade** (CSC 171.º): [SEDE], [CONSERVATÓRIA], [MATRÍCULA], [CAPITAL] (e capital próprio se aplicável). Firma e NIPC já confirmados no RNET.
 2. **RNET n.º 7580** no rodapé e junto da oferta de alojamento. Já confirmado; é regra do projeto (a obrigação legal de o mostrar no site próprio, fora das plataformas, não foi confirmada).
-3. **Contactos**: [EMAIL] oficial alinhado com o RNET; confirmar os telefones (o +351 967 497 259 dos textos-modelo não aparece completo nas fontes abertas).
+3. **Contactos**: email quintabemboa1@gmail.com atualizado no RNET; confirmar os telefones (o +351 967 497 259 dos textos-modelo não aparece completo nas fontes abertas).
 4. **Privacidade, cookies e termos** preenchidos, sem `[MARCADORES]`, e validados pelo Jorge ou advogado.
 5. **Livro de Reclamações Eletrónico**: adesão ativa e ligação visível e destacada a https://www.livroreclamacoes.pt. RAL (CNIACC) no rodapé e termos.
 6. **Preços** aprovados, totais, com decisão sobre pequeno-almoço, extras, taxa, sinal, cancelamento e estadia mínima.
@@ -105,18 +120,14 @@ Enquanto algum estiver aberto, **não publicar nem apontar o domínio** para pá
 9. **Experiências**: RNAAT, ou retiradas, ou apresentadas como serviços de terceiros identificados.
 
 ## Pedir ao Jorge
-1. Código da certidão permanente da Maçã BemBoa, Lda: sede, conservatória, n.º de matrícula e capital social.
-2. Qual é o email oficial: quintabemboa1@gmail.com ou quintabemboa@gmail.com (o do RNET)?
-3. Pequeno-almoço: é servido e incluído? Vende-se a casa inteira?
-4. Preços por época, sinal, cancelamento, limpeza, caução, check-in/out, crianças, animais, festas, fumar, carregador.
-5. Livro de reclamações (físico e eletrónico) já existe? Adere a algum centro de arbitragem?
-6. Há taxa turística em Armamar? (confirmar na Câmara; nenhum regulamento encontrado na pesquisa).
-7. RNAAT? Quem organiza apanha e provas? Seguros?
-8. Câmaras: onde, gravam, quanto tempo guardam?
-9. Email para pedidos e RGPD; quem tem acesso; sincronização iCal de que plataformas.
-10. Direitos sobre fotos, vídeos e logótipo; autorização de pessoas.
-11. Nº de trabalhadores e volume de negócios (isenção de acessibilidade).
-12. Revisão da classificação: a última é de 2022-12-14; a revisão periódica de 5 anos poderá cair em dezembro de 2027 (confirmar na Câmara de Armamar).
+1. Decisão sobre o pequeno-almoço.
+2. Código da certidão permanente (ou sede, conservatória, matrícula e capital social), exigidos no rodapé.
+3. Preços por época, sinal, regras de cancelamento, limpeza, check-in/out, fumar.
+4. Adesão ao Livro de Reclamações **Eletrónico**; centro de arbitragem.
+5. Câmaras: gravam? quanto tempo guardam? há aviso no local?
+6. Direitos sobre fotos, vídeos e logótipo; autorização de pessoas.
+7. Taxa turística (confirmar na Câmara); nº de trabalhadores e volume de negócios (acessibilidade).
+8. Revisão da classificação: a última é de 2022-12-14; a periódica poderá cair em dezembro de 2027.
 
 ## Marcadores por preencher
 `[SEDE]` `[CONSERVATÓRIA]` `[MATRÍCULA]` `[CAPITAL]` `[EMAIL]` `[PRAZOS LEGAIS]` `[PRAZO]` (resposta ao pedido) `[DATA]`; preços, sinal, caução, cancelamento, check-in/out, regras da casa, período de funcionamento; `[LOCAIS]` e dias de videovigilância; lista de cookies/armazenamento; fornecedores e mecanismo de transferência; `[OPERADOR]` e n.º RNAAT; autor/licença de cada imagem.
