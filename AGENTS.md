@@ -1,4 +1,4 @@
-# Quinta Bem Boa — entry point (canonical for every harness)
+# Quinta BemBoa — entry point (canonical for every harness)
 
 ## Modelos
 

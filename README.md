@@ -1,6 +1,6 @@
-# Quinta Bem Boa
+# Quinta BemBoa
 
-Site da Quinta Bem Boa, quinta de turismo rural (agroturismo). Hoje a quinta está no Booking, Airbnb e outras plataformas, mas não tem site próprio.
+Site da Quinta BemBoa, quinta de turismo rural (agroturismo). Hoje a quinta está no Booking, Airbnb e outras plataformas, mas não tem site próprio.
 
 Domínios: quintabemboa.com (comprado); quintabemboa.pt (por comprar).
 
