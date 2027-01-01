@@ -18,6 +18,10 @@
 - Fluxo agentic em `docs/agents/workflow.md`.
 - Skills de UI copiadas do Numbelievable (anti-AI-slop e animação): `frontend-unslop`, `emil-design-eng`, `creative-ui-direction`, `ui-pr-verification-gate`. Skill de segurança pública copiada do Originals: `public-appsec-guard`.
 
+## Requisitos legais (2027-01-01)
+
+- Auditoria na skill `quinta-requisitos-legais`: ler antes de criar ou publicar qualquer página. RNET n.º 7580 (agroturismo), Maçã BemBoa, Lda, NIPC 509983650.
+
 ## Em aberto
 
 - Conteúdo real do site (páginas, reservas, contactos).
