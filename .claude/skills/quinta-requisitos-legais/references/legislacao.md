@@ -44,6 +44,14 @@ Todas as linhas: **data de verificação 2027-01-01** (algumas páginas foram li
 | Higiene alimentar e alergénios | Regras da UE para quem fornece alimentos (Reg. 852/2004 e 1169/2011): confirmar o que se aplica | não aberto | NV |
 | Forma de servir (cesto na casa) | A Portaria não fixa a forma. Confirmar na Câmara | Análise própria | Opinião |
 
+### Artigos confirmados para as perguntas ao Jorge (2027-01-01)
+| Tema | Norma | Fonte | Estado |
+|---|---|---|---|
+| Dados da sociedade no site | CSC art. 171.º, n.os 1 e 2 (o código da certidão não é exigido; os dados sim) | https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1986-34443975 | V-of |
+| Gravações de videovigilância | Lei 58/2019 art. 19.º remete para a Lei 34/2013 art. 31.º: 30 dias, destruição em 48 h (n.º 2); aviso no local (n.º 5) | https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3118&tabela=leis ; https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-67191239 | V-of (art. 19.º por resumo) |
+| Sinal | CC art. 442.º; nenhum montante nem política de cancelamento fixados por lei para este alojamento | https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075 | V-of (art. 442.º) |
+| Imagem e autor | CC art. 79.º, n.º 1; CDADC art. 41.º, n.º 2 (autorização escrita) | mesma fonte do CC ; https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=484&tabela=leis | V-of |
+
 ## 2. Identificação e contactos
 
 | Norma | Exigência | Fonte | Estado |

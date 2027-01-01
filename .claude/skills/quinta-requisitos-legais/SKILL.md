@@ -10,6 +10,9 @@ Auditoria: **2027-01-01** (2.ª passagem no mesmo dia; ver legislacao.md §7). R
 Cada item abaixo remete para a secção de `references/legislacao.md` (§1 a §7) com a fonte, o estado de verificação e a data.
 Não substitui um advogado. Detalhe e fontes: `references/legislacao.md`. Textos PT/EN: `references/textos-modelo.md`.
 
+## Regra para perguntas ao Jorge (pedido do Jorge, 2027-01-01)
+Sempre que lhe fizeres uma pergunta sobre um aspeto legal, indica **o diploma e o artigo** que a justificam, com ligação a uma fonte aberta e confirmada. Se a lei não o exigir, diz isso claramente.
+
 ## Regime apurado
 
 - **Empreendimento turístico: Turismo no Espaço Rural, Agroturismo** (DL 39/2008 + Portaria 937/2008). **Não é Alojamento Local**; o DL 128/2014 proíbe explorar como AL um espaço que seja empreendimento turístico. Nunca escrever "alojamento local" nem "AL".
