@@ -23,6 +23,13 @@
 - 2027-01-01: auditoria legal revista (2.ª passagem) e bloqueios de publicação atualizados. Validação final: Jorge ou advogado.
 - Auditoria na skill `quinta-requisitos-legais`: ler antes de criar ou publicar qualquer página. RNET n.º 7580 (agroturismo), Maçã BemBoa, Lda, NIPC 509983650.
 
+## Site (2027-01-01)
+
+- Direção A implementada: PT e EN, reserva por email, disponibilidade iCal, página de inverno, SEO, mapa após clique, vídeo de entrada.
+- Página provisória preparada; só se publica quando o Jorge enviar a certidão permanente (`site/company.js`).
+- Nada publicado. Falta: dados da sociedade, textos legais por preencher, email no domínio (`docs/operacao-reservas.md`), links iCal.
+- Por decidir antes de publicar: mostrar o preço de tabela na página provisória.
+
 ## Em aberto
 
 - Conteúdo real do site (páginas, reservas, contactos).

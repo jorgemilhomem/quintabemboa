@@ -1,0 +1,11 @@
+// Página provisória "em breve": só ficheiros estáticos, sem Worker e ainda sem rotas.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quintabemboa-provisional",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public-provisional", "not_found_handling": "404-page" },
+  "build": {
+    "command": "node scripts/build.mjs --provisional",
+    "watch_dir": ["site", "assets", "scripts"]
+  }
+}

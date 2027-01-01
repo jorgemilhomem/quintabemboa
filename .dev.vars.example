@@ -1,0 +1,17 @@
+# Copiar para .dev.vars (ignorado pelo Git). Nunca pôr valores reais neste ficheiro.
+# Em produção são secrets do Worker (ver docs/operacao-reservas.md).
+
+# Calendários iCal (https), separados por espaços ou vírgulas. Vazio = sem calendário.
+ICAL_URLS=
+
+# Quem recebe os pedidos (endereço verificado na Cloudflare). Vazio = 503 not_configured.
+OWNER_EMAIL=
+# Remetente, num domínio ativado no Email Sending (ex.: reservas@quintabemboa.com).
+MAIL_FROM=
+
+# "1" envia autorresposta ao hóspede (exige Workers Paid).
+AUTOREPLY=
+# Opcionais: Reply-To da autorresposta (omissão: OWNER_EMAIL) e prazo de resposta.
+PUBLIC_REPLY_TO=
+REPLY_TIME_PT=
+REPLY_TIME_EN=

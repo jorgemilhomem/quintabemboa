@@ -4,11 +4,20 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "build": "node scripts/build.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "wrangler deploy --dry-run --outdir dist"
+    "check": "wrangler deploy --dry-run --outdir dist",
+    "check:publish": "npm run build && node scripts/check-publish.mjs",
+    "build:provisional": "node scripts/build.mjs --provisional",
+    "dev:provisional": "wrangler dev -c wrangler.provisional.jsonc",
+    "check:publish:provisional": "npm run build:provisional && node scripts/check-publish.mjs --provisional",
+    "test": "node --test"
   },
   "devDependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.3",
+    "@fontsource/inter": "^6.0.3",
+    "sharp": "^0.35.6",
     "wrangler": "^4.0.0"
   }
 }
