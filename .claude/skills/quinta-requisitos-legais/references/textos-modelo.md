@@ -39,7 +39,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > EN: We received your request for [DATES]. **This message does not confirm a booking.** We will reply within [TIME].
 
 **Mensagem de confirmação (antes de o hóspede aceitar)**
-> PT: Quem presta: [FIRMA, NIPC, morada, contactos]. Alojamento: [descrição, n.º de pessoas]. Datas: [..]. Preço total com impostos: [..] €, inclui [pequeno-almoço em autosserviço, limpeza, ...]; não inclui [..]. Pagamento: [..]. Cancelamento: [..]. Por se tratar de alojamento com datas marcadas, **não há direito de livre resolução de 14 dias** (art. 17.º, n.º 1, al. k), do DL 24/2014). Aplicam-se as condições de cancelamento acima. Termos: [ligação/anexo]. Para aceitar, responda "Aceito".
+> PT: Quem presta: [FIRMA, NIPC, morada, contactos]. Alojamento: [descrição, n.º de pessoas]. Datas: [..]. Preço total com impostos: [..] €, inclui [limpeza, ...]; não inclui [..]. Pagamento: [..]. Cancelamento: [..]. Por se tratar de alojamento com datas marcadas, **não há direito de livre resolução de 14 dias** (art. 17.º, n.º 1, al. k), do DL 24/2014). Aplicam-se as condições de cancelamento acima. Termos: [ligação/anexo]. Para aceitar, responda "Aceito".
 > EN: Provider: [..]. Accommodation: [..]. Dates: [..]. Total price incl. taxes: €[..], includes [..]; excludes [..]. Payment: [..]. Cancellation: [..]. As this is accommodation for specific dates, **there is no 14-day right of withdrawal** (art. 17(1)(k) of Decree-Law 24/2014). The cancellation terms above apply. Terms: [link]. To accept, reply "I accept".
 
 ## 3. Política de privacidade
@@ -89,7 +89,7 @@ Se vierem a existir não essenciais: banner com **Aceitar / Recusar / Escolher**
 **PT**
 > 1. **Quem somos:** [identificação completa]. Agroturismo, RNET n.º 7580.
 > 2. **Reserva:** o formulário é um pedido. A reserva fica feita quando aceitar a nossa confirmação escrita [e pagar o sinal].
-> 3. **Preço:** total com impostos; inclui [pequeno-almoço em autosserviço, limpeza diária, água, eletricidade]; não inclui [taxa turística, carregamento de veículo, ...]. Estadia mínima 2 noites (3 em julho e agosto).
+> 3. **Preço:** total com impostos; inclui [limpeza diária, água, eletricidade]; não inclui [taxa turística, carregamento de veículo, ...]. Estadia mínima 2 noites (3 em julho e agosto).
 > 4. **Pagamento e sinal:** sinal de [..] % até [..]; restante [..].
 > 5. **Cancelamento por si:** [escalões e reembolso]. Não há direito de livre resolução (DL 24/2014, art. 17.º, n.º 1, al. k)).
 > 6. **Cancelamento por nós:** [reembolso integral e ...].
@@ -103,7 +103,7 @@ Se vierem a existir não essenciais: banner com **Aceitar / Recusar / Escolher**
 **EN**
 > 1. **Who we are:** [full identification]. Agritourism, RNET no. 7580.
 > 2. **Booking:** the form is a request. The booking is made when you accept our written confirmation [and pay the deposit].
-> 3. **Price:** total incl. taxes; includes [self-service breakfast, daily cleaning, water, electricity]; excludes [tourist tax, vehicle charging, ...]. Minimum stay 2 nights (3 in July and August).
+> 3. **Price:** total incl. taxes; includes [daily cleaning, water, electricity]; excludes [tourist tax, vehicle charging, ...]. Minimum stay 2 nights (3 in July and August).
 > 4. **Payment and deposit:** [..]% by [..]; balance [..].
 > 5. **Cancellation by you:** [tiers and refunds]. There is no statutory right of withdrawal (Decree-Law 24/2014, art. 17(1)(k)).
 > 6. **Cancellation by us:** [full refund and ...].
@@ -139,7 +139,7 @@ Só usar "© Maçã BemBoa, Lda." se a sociedade for de facto titular ou licenci
 
 ## 8. Pequeno-almoço
 
-Só publicar quando os produtos forem de facto deixados na casa.
+**Em espera: não usar sem decisão do Jorge.** E só quando os produtos forem de facto deixados na casa.
 
 **PT** "Pequeno-almoço em autosserviço, incluído no preço. Deixamos os produtos na casa para o preparar ao seu ritmo."
 **EN** "Self-service breakfast, included in the price. We stock the house with everything you need, so you can prepare it in your own time."
