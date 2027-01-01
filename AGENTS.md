@@ -21,6 +21,10 @@ Claude Code: **Haiku 5.5** (`claude-haiku-5-5`) implementa e desenvolve; **Sonne
 
 - Alojamento: **só Cloudflare** (decisão do Jorge, 2027-01-01). Sem Supabase nem Vercel por agora; base de dados só quando for precisa.
 
+## Requisitos legais
+
+- Antes de criar ou publicar qualquer página, ler a skill [quinta-requisitos-legais](.claude/skills/quinta-requisitos-legais/SKILL.md); os bloqueios lá listados impedem a publicação.
+
 ## Produto
 
 - Site institucional e de reservas direto para a quinta, para complementar Booking e Airbnb.

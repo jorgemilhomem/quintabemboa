@@ -9,7 +9,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > Maçã BemBoa, Lda. · Sede: [SEDE] · Matriculada na Conservatória do Registo Comercial de [CONSERVATÓRIA] sob o n.º [MATRÍCULA] · NIPC 509983650 · Capital social [CAPITAL] €
 > Lugar da Silveira, Arícera, 5110-051 Armamar, Viseu
 > +351 969 696 203 · +351 967 497 259 (chamada para rede móvel nacional) · quintabemboa1@gmail.com
-> [Livro de Reclamações Eletrónico] · Política de privacidade · Cookies · Termos de reserva
+> [Livro de Reclamações Eletrónico](https://www.livroreclamacoes.pt) · Política de privacidade · Cookies · Termos de reserva
 > Litígios de consumo: CNIACC, www.cniacc.pt
 
 **EN**
@@ -17,7 +17,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > Maçã BemBoa, Lda. (private limited company) · Registered office: [OFFICE] · Commercial Registry of [REGISTRY], no. [REG. NO.] · Tax ID (NIPC) 509983650 · Share capital €[CAPITAL]
 > Lugar da Silveira, Arícera, 5110-051 Armamar, Viseu, Portugal
 > +351 969 696 203 · +351 967 497 259 (call to the Portuguese national mobile network) · quintabemboa1@gmail.com
-> [Online Complaints Book] · Privacy · Cookies · Booking terms
+> [Online Complaints Book](https://www.livroreclamacoes.pt) · Privacy · Cookies · Booking terms
 > Consumer disputes: CNIACC (arbitration centre), www.cniacc.pt
 
 ## 2. Formulário de pedido
@@ -49,7 +49,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > **Que dados e para quê**
 > - Pedido de reserva (nome, email, telefone, país, datas, n.º de hóspedes, mensagem): responder e preparar o contrato. Fundamento: diligências pré-contratuais (art. 6.º, n.º 1, al. b) RGPD). Conservação: [12] meses se não houver reserva.
 > - Reserva e estadia: executar o contrato e cumprir obrigações fiscais e legais (als. b) e c)). Conservação: [PRAZOS LEGAIS].
-> - Hóspedes estrangeiros: a lei obriga-nos a comunicar a chegada e a saída às autoridades (SIBA), em 3 dias úteis; dados de identificação recolhidos no check-in; conservação dos boletins por 1 ano.
+> - Hóspedes estrangeiros: a lei obriga-nos a comunicar a chegada e a saída às autoridades (SIBA), em 3 dias úteis; dados de identificação recolhidos no check-in; conservação dos boletins por um máximo de 1 ano.
 > - Newsletter: só com o seu consentimento, que pode retirar a qualquer momento.
 > - Segurança do site (registos técnicos, IP): interesse legítimo. Conservação: [..].
 > - Videovigilância exterior em [LOCAIS]: segurança de pessoas e bens; interesse legítimo; conservação [..] dias.
@@ -63,7 +63,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > **What and why**
 > - Booking request (name, email, phone, country, dates, guests, message): to reply and prepare a contract (Art. 6(1)(b) GDPR). Kept [12] months if no booking follows.
 > - Booking and stay: to perform the contract and meet tax and legal duties (Art. 6(1)(b) and (c)). Kept [LEGAL PERIODS].
-> - Non-Portuguese guests: we are legally required to report arrival and departure to the authorities (SIBA) within 3 working days; ID data is collected at check-in; records kept 1 year.
+> - Non-Portuguese guests: we are legally required to report arrival and departure to the authorities (SIBA) within 3 working days; ID data is collected at check-in; records kept for no more than 1 year.
 > - Newsletter: only with your consent, which you can withdraw at any time.
 > - Site security (technical logs, IP): legitimate interest. Kept [..].
 > - Outdoor CCTV at [PLACES]: safety of people and property; legitimate interest; kept [..] days.
@@ -98,7 +98,7 @@ Se vierem a existir não essenciais: banner com **Aceitar / Recusar / Escolher**
 > 9. **Piscina:** sem nadador-salvador; crianças sempre vigiadas por um adulto; [época].
 > 10. **Videovigilância:** [locais exteriores].
 > 11. **Período de funcionamento:** [..].
-> 12. **Reclamações e litígios:** [Livro de Reclamações Eletrónico]; CNIACC (www.cniacc.pt). Lei portuguesa, sem prejuízo da proteção imperativa do país de residência do consumidor.
+> 12. **Reclamações e litígios:** [Livro de Reclamações Eletrónico](https://www.livroreclamacoes.pt); CNIACC (www.cniacc.pt). Lei portuguesa, sem prejuízo da proteção imperativa do país de residência do consumidor.
 
 **EN**
 > 1. **Who we are:** [full identification]. Agritourism, RNET no. 7580.
@@ -112,7 +112,7 @@ Se vierem a existir não essenciais: banner com **Aceitar / Recusar / Escolher**
 > 9. **Pool:** no lifeguard; children must be supervised by an adult at all times; [season].
 > 10. **CCTV:** [outdoor locations].
 > 11. **Operating period:** [..].
-> 12. **Complaints and disputes:** [Online Complaints Book]; CNIACC (www.cniacc.pt). Portuguese law, without prejudice to mandatory consumer protection in your country of residence.
+> 12. **Complaints and disputes:** [Online Complaints Book](https://www.livroreclamacoes.pt); CNIACC (www.cniacc.pt). Portuguese law, without prejudice to mandatory consumer protection in your country of residence.
 
 ## 6. RAL
 
@@ -129,3 +129,10 @@ Se vierem a existir não essenciais: banner com **Aceitar / Recusar / Escolher**
 
 **PT** "Atividade organizada por [OPERADOR], RNAAT n.º [..], sede em [..]. Sujeita a época e disponibilidade."
 **EN** "Activity run by [OPERATOR], tourist activity registration (RNAAT) no. [..], based in [..]. Subject to season and availability."
+
+## 8. Fotografias
+
+Usar só com direitos confirmados (ver SKILL.md).
+**PT** "Fotografias: © Maçã BemBoa, Lda. [e autores indicados junto de cada imagem]. Reprodução proibida sem autorização."
+**EN** "Photographs: © Maçã BemBoa, Lda. [and the authors credited next to each image]. No reproduction without permission."
+Só usar "© Maçã BemBoa, Lda." se a sociedade for de facto titular ou licenciada (confirmar com o fotógrafo).

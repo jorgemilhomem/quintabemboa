@@ -20,6 +20,7 @@
 
 ## Requisitos legais (2027-01-01)
 
+- 2027-01-01: auditoria legal revista (2.ª passagem) e bloqueios de publicação atualizados. Validação final: Jorge ou advogado.
 - Auditoria na skill `quinta-requisitos-legais`: ler antes de criar ou publicar qualquer página. RNET n.º 7580 (agroturismo), Maçã BemBoa, Lda, NIPC 509983650.
 
 ## Em aberto
