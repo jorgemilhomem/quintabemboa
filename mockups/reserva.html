@@ -133,7 +133,7 @@ form.rf .chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:v
 <section class="wrap ihead" style="padding-bottom:40px">
  <div class="eyebrow reveal">Reserva</div>
  <h1 class="reveal">Escolha as datas e envie o pedido.</h1>
- <p class="lead reveal">Ainda não é uma reserva confirmada. Recebemos o pedido e respondemos por email ou WhatsApp.</p>
+ <p class="lead reveal">Isto é um pedido, sem reserva, sem pagamento e sem compromisso. O contrato só existe depois da nossa confirmação por escrito.</p>
 </section>
 <section class="wrap" style="padding-bottom:140px">
  <div class="bookgrid">
@@ -151,8 +151,8 @@ form.rf .chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:v
    <div class="two"><label>Email<input type="email" required placeholder="nome@exemplo.com"></label><label>Telefone ou WhatsApp<input type="tel" placeholder="+351 …"></label></div>
    <label>País<input placeholder="País de residência"></label>
    <label>Mensagem (opcional)<textarea placeholder="Pedidos especiais, hora de chegada, experiências"></textarea></label>
-   <label class="chk"><input type="checkbox" required style="width:auto;margin-top:4px"> Li e aceito a política de privacidade e os termos de reserva.</label>
-   <div><button class="btn" type="submit" style="border:0;cursor:pointer">Pedir reserva</button></div>
+   <p class="mock">Os dados do pedido servem só para responder a este pedido. Política de privacidade em preparação.</p>
+   <div><button class="btn" type="submit" style="border:0;cursor:pointer">Enviar pedido</button></div>
    <p class="mock" id="mockmsg" style="display:none">Mockup: o envio ainda não está ligado. Quando estiver, o pedido chega a um email da quinta e o hóspede recebe confirmação automática.</p>
   </form>
  </div>
@@ -188,7 +188,7 @@ form.rf .chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:v
   if(!sel){ s.textContent='Escolha a data de entrada no calendário.'; }
   else if(!end){ s.textContent='Entrada: '+fmt(sel.m,sel.d)+'. Escolha a data de saída.'; }
   else { var n=(end.m*100+end.d)-(sel.m*100+sel.d); var nights=(sel.m===end.m)?end.d-sel.d:(31-sel.d+end.d); var mn=nightsFor(sel.m);
-    s.innerHTML='Entrada '+fmt(sel.m,sel.d)+' · saída '+fmt(end.m,end.d)+'<br>'+nights+' noites · mínimo '+mn+' noites. Exemplo: '+(nights*550)+' € (550 € por noite, por aprovar).';
+    s.innerHTML='Entrada '+fmt(sel.m,sel.d)+' · saída '+fmt(end.m,end.d)+'<br>'+nights+' noites · mínimo '+mn+' noites. Exemplo: '+(nights*550)+' € (550 € por noite, por aprovar, sem impostos nem extras).';
     if(nights<mn){ s.innerHTML += '<br><strong>Estadia abaixo do mínimo.</strong>'; }
   }
  }
@@ -207,12 +207,12 @@ form.rf .chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:v
   <h2>Escolha as datas e peça a reserva.</h2>
   <p>Vê a disponibilidade no calendário e envie o pedido. Respondemos por email ou WhatsApp.</p>
   <div class="row"><a class="btn" href="reserva.html">Pedir reserva</a><a class="btn ghost" href="https://wa.me/351969696203">WhatsApp</a></div>
-  <div class="phones">+351 969 696 203 · +351 967 497 259</div>
+  <div class="phones">+351 969 696 203 (chamada para rede móvel nacional) · +351 967 497 259 (chamada para rede móvel nacional)</div>
  </div>
 </section>
 <footer><div class="wrap cols">
- <div><strong style="font-family:var(--head);font-size:22px;color:var(--ink);font-weight:500">Quinta BemBoa</strong><br>Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu</div>
- <div>Nº de registo: <em>a confirmar</em><br>Política de privacidade · Termos de reserva · Cookies</div>
+ <div><strong style="font-family:var(--head);font-size:22px;color:var(--ink);font-weight:500">Quinta BemBoa</strong><br>Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu<br>Maçã BemBoa, Lda · NIPC 509983650<br>Sede e capital social: a confirmar</div>
+ <div>Turismo no Espaço Rural, Agroturismo · RNET n.º 7580<br>Livro de Reclamações Eletrónico · RAL: entidade a indicar<br>Privacidade · Cookies · Termos de reserva <em>(em preparação)</em></div>
  <div>quintabemboa1@gmail.com<br>Português · English</div>
 </div></footer>
 
