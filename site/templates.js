@@ -12,12 +12,10 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 const phones = (t) => PHONES.map((p) => `<a class="tel" href="tel:${p.replace(/ /g, '')}">${p}</a> <span class="rate">${t.ui.mobileCall}</span>`).join(' · ');
 
-/** Dados de registo da sociedade (sede, conservatória, matrícula, capital). Null = marcador ou asterisco. */
+/** Dados de registo da sociedade (sede, conservatória, matrícula, capital). Campo em null = marcador. */
 function registoLine(ctx) {
-  const { t, provisional } = ctx;
+  const { t } = ctx;
   const pt = t.lang === 'pt';
-  const complete = company.sede && company.conservatoria && company.matricula && company.capital;
-  if (!complete && !provisional) return t.footer.registo;
   const value = (key, label) => company[key] ?? `<mark class="marker">[${label}]</mark>`;
   return pt
     ? `Sede: ${value('sede', 'SEDE')} · Conservatória do Registo Comercial de ${value('conservatoria', 'CONSERVATÓRIA')}, n.º ${value('matricula', 'MATRÍCULA')} · Capital social ${value('capital', 'CAPITAL')}`

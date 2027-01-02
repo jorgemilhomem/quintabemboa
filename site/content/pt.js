@@ -101,9 +101,8 @@ export default {
     terms: 'Termos de reserva',
     cniacc: 'Resolução de litígios: CNIACC, www.cniacc.pt',
     consumer: 'Portal do Consumidor, www.consumidor.gov.pt',
-    complaints: 'Livro de Reclamações Eletrónico*',
+    complaints: 'Livro de Reclamações Eletrónico',
     complaintsPhysical: 'O livro de reclamações físico está disponível na casa.',
-    registo: 'Sede, conservatória e capital social*',
     top: 'Topo',
   },
   alt: {
@@ -188,7 +187,7 @@ export default {
       ['Chegada e saída', 'Entrada das 16h às 20h. Saída até às 12h.'],
       ['Estacionamento e internet', 'O estacionamento é gratuito e a internet é rápida.'],
       ['Berço de viagem', 'Temos um berço de viagem.'],
-      ['Livro de Reclamações', 'Disponível na quinta e em formato eletrónico*.'],
+      ['Livro de Reclamações', 'Disponível na quinta e em formato eletrónico.'],
       ['Localização', 'Lugar da Silveira, Arícera, Armamar. Convém vir de carro. O rio Douro fica a cerca de 17 minutos e o aeroporto do Porto a cerca de 1h25*.'],
     ],
     priceEyebrow: 'Por noite, preço fixo, IVA incluído',
@@ -258,46 +257,46 @@ export default {
     soon: {
       title: 'Privacidade e cookies · Quinta BemBoa', description: 'Como a Quinta BemBoa trata os seus dados quando nos contacta, os cookies deste site e o mapa do Google.', h1: 'Privacidade e cookies',
       html: `
-<p><strong>Responsável:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}. Contacto para dados: ${PH('EMAIL DE DADOS')}.</p>
+<p><strong>Responsável:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}. Contacto para dados: <a href="mailto:info@quintabemboa.com">info@quintabemboa.com</a>.</p>
 <h2>Que dados e para quê</h2>
 <ul>
-<li><strong>Contacto</strong> por telefone, WhatsApp ou email: usamos os dados que nos enviar para lhe responder. Fundamento: diligências pré-contratuais a seu pedido (art. 6.º, n.º 1, al. b) do RGPD). Conservação: ${PH('12')} meses se não houver reserva.</li>
-<li><strong>Segurança do site</strong> (registos técnicos, IP): interesse legítimo. Conservação: ${PH('PRAZO DOS REGISTOS')}.</li>
-<li><strong>Videovigilância exterior</strong> no estacionamento e no portão de entrada da quinta: segurança de pessoas e bens; interesse legítimo; conservação ${PH('DIAS')} dias.</li>
+<li><strong>Contacto</strong> por telefone, WhatsApp ou email: usamos os dados que nos enviar para lhe responder. Fundamento: diligências pré-contratuais a seu pedido (art. 6.º, n.º 1, al. b) do RGPD). Conservação: 12 meses se não houver reserva.</li>
+<li><strong>Segurança do site</strong> (registos técnicos, IP): interesse legítimo. Conservação: até 7 dias (registos do Cloudflare Workers).</li>
+<li><strong>Videovigilância exterior</strong> no estacionamento e no portão de entrada da quinta: segurança de pessoas e bens; interesse legítimo; conservação de 30 dias, sendo as imagens destruídas nas 48 horas seguintes ao termo desse prazo.</li>
 </ul>
 <h2 id="cookies">Cookies e armazenamento</h2>
-<p>Este site não usa cookies de publicidade nem de análise, e o seu código não grava cookies nem dados no seu navegador. O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário: ${PH('LISTA: NOME, FORNECEDOR, FINALIDADE, DURAÇÃO')}.</p>
+<p>Este site não usa cookies de publicidade nem de análise, e o seu código não grava cookies nem dados no seu navegador. O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário: o cookie __cf_bm, da Cloudflare, de proteção contra tráfego automatizado, que expira ao fim de 30 minutos de inatividade.</p>
 <h2>Mapa</h2>
 <p>O mapa do Google Maps só é carregado se carregar no botão. Nesse momento a Google (Google Ireland Limited) recebe o seu endereço IP e dados do navegador, pode usar cookies e trata esses dados segundo a sua própria política de privacidade. Se não carregar, nada é pedido à Google.</p>
 <h2>Quem recebe</h2>
-<p>Cloudflare (alojamento e segurança do site), Google (email Gmail) e Resend (envio dos emails do formulário de reserva). Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços. Alguns prestadores podem tratar dados nos EUA, com base em ${PH('DECISÃO DE ADEQUAÇÃO OU CLÁUSULAS CONTRATUAIS-TIPO')}.</p>
+<p>Cloudflare (alojamento e segurança do site), Google (email Gmail) e Resend (Plus Five Five, Inc.; envio dos emails do formulário de reserva). Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços. Alguns prestadores podem tratar dados nos EUA, com base em o Quadro UE-EUA de Privacidade de Dados (decisão de adequação da Comissão Europeia de 10 de julho de 2023) e/ou cláusulas contratuais-tipo.</p>
 <h2>Os seus direitos</h2>
 <p>Acesso, retificação, apagamento, limitação, portabilidade e oposição. Pode reclamar junto da CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) ou da autoridade do seu país.</p>
-<p>Atualizada em ${PH('DATA')}.</p>`,
+<p>Atualizada em 2 de janeiro de 2027.</p>`,
     },
     privacy: {
       title: 'Política de privacidade · Quinta BemBoa', description: 'Que dados pessoais a Quinta BemBoa trata nos pedidos de reserva e na estadia, para quê, durante quanto tempo e quais os seus direitos.', h1: 'Política de privacidade',
       html: `
-<p><strong>Responsável:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}. Contacto para dados: ${PH('EMAIL DE DADOS')}.</p>
+<p><strong>Responsável:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}. Contacto para dados: <a href="mailto:info@quintabemboa.com">info@quintabemboa.com</a>.</p>
 <h2>Que dados e para quê</h2>
 <ul>
-<li><strong>Pedido de reserva</strong> (nome, email, telefone, país, datas, número de hóspedes, mensagem e, se o indicar, como nos encontrou; se chegar por uma ligação de campanha, a origem dessa ligação): responder e preparar o contrato. Fundamento: diligências pré-contratuais (art. 6.º, n.º 1, al. b) do RGPD). Conservação: ${PH('12')} meses se não houver reserva.</li>
-<li><strong>Reserva e estadia:</strong> executar o contrato e cumprir obrigações fiscais e legais (art. 6.º, n.º 1, als. b) e c)). Conservação: ${PH('PRAZOS LEGAIS')}.</li>
+<li><strong>Pedido de reserva</strong> (nome, email, telefone, país, datas, número de hóspedes, mensagem e, se o indicar, como nos encontrou; se chegar por uma ligação de campanha, a origem dessa ligação): responder e preparar o contrato. Fundamento: diligências pré-contratuais (art. 6.º, n.º 1, al. b) do RGPD). Conservação: 12 meses se não houver reserva.</li>
+<li><strong>Reserva e estadia:</strong> executar o contrato e cumprir obrigações fiscais e legais (art. 6.º, n.º 1, als. b) e c)). Conservação: 10 anos, prazo legal de conservação da contabilidade e da faturação (art. 52.º do CIVA).</li>
 <li><strong>Hóspedes estrangeiros:</strong> a lei obriga-nos a comunicar a chegada e a saída às autoridades (SIBA), em 3 dias úteis. Os dados de identificação são recolhidos no check-in e os boletins são conservados por um máximo de 1 ano.</li>
 <li><strong>Newsletter:</strong> só com o seu consentimento, que pode retirar a qualquer momento.</li>
-<li><strong>Segurança do site</strong> (registos técnicos, IP): interesse legítimo. Conservação: ${PH('PRAZO DOS REGISTOS')}.</li>
-<li><strong>Videovigilância exterior</strong> no estacionamento e no portão de entrada: segurança de pessoas e bens; interesse legítimo; conservação ${PH('DIAS')} dias.</li>
+<li><strong>Segurança do site</strong> (registos técnicos, IP): interesse legítimo. Conservação: até 7 dias (registos do Cloudflare Workers).</li>
+<li><strong>Videovigilância exterior</strong> no estacionamento e no portão de entrada: segurança de pessoas e bens; interesse legítimo; conservação de 30 dias, sendo as imagens destruídas nas 48 horas seguintes ao termo desse prazo.</li>
 </ul>
 <h2>Mapa</h2>
 <p>O mapa do Google Maps só é carregado se carregar no botão. Nesse momento a Google (Google Ireland Limited) recebe o seu endereço IP e dados do navegador, pode usar cookies e trata esses dados segundo a sua própria política de privacidade.</p>
 <h2>Quem recebe</h2>
-<p>Cloudflare (alojamento e segurança do site), Google (email Gmail), Resend (envio dos emails do formulário de reserva), ${PH('OUTROS')} e autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou por telefone, aplicam-se também as condições desses serviços.</p>
+<p>Cloudflare (alojamento e segurança do site), Google (email Gmail), Resend (Plus Five Five, Inc.; envio dos emails do formulário de reserva) e autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou por telefone, aplicam-se também as condições desses serviços.</p>
 <h2>Fora do Espaço Económico Europeu</h2>
-<p>Alguns prestadores podem tratar dados nos EUA, com base em ${PH('DECISÃO DE ADEQUAÇÃO OU CLÁUSULAS CONTRATUAIS-TIPO')}.</p>
+<p>Alguns prestadores podem tratar dados nos EUA, com base em o Quadro UE-EUA de Privacidade de Dados (decisão de adequação da Comissão Europeia de 10 de julho de 2023) e/ou cláusulas contratuais-tipo.</p>
 <h2>Os seus direitos</h2>
 <p>Acesso, retificação, apagamento, limitação, portabilidade, oposição e retirada do consentimento. Pode reclamar junto da CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) ou da autoridade do seu país.</p>
 <p>Os campos obrigatórios do formulário são necessários para responder. Não há decisões automatizadas.</p>
-<p>Atualizada em ${PH('DATA')}.</p>`,
+<p>Atualizada em 2 de janeiro de 2027.</p>`,
     },
     legalNotice: {
       title: 'Aviso legal · Quinta BemBoa', description: 'Identificação da Maçã BemBoa, Lda, que explora a Quinta BemBoa, registo RNET, contactos, Livro de Reclamações, resolução de litígios de consumo e direitos de autor.', h1: 'Aviso legal',
@@ -318,22 +317,22 @@ export default {
 ${contact.phones.map((x) => `<li>Telefone: <a href="tel:${x.replace(/ /g, '')}">${x}</a> (chamada para rede móvel nacional)</li>`).join('\n')}
 </ul>
 <h2 id="reclamacoes">Livro de Reclamações</h2>
-<p>Pode apresentar a sua reclamação no <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a>*. O livro de reclamações físico está disponível na casa.</p>
+<p>Pode apresentar a sua reclamação no <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a>. O livro de reclamações físico está disponível na casa.</p>
 <h2>Resolução de litígios de consumo</h2>
 <p>Em caso de litígio de consumo, pode recorrer ao CNIACC, Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). Mais informação em <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
 <h2>Direitos de autor e imagens</h2>
-<p>Os conteúdos deste site e a marca Quinta BemBoa estão protegidos por direitos de autor e de propriedade industrial. Fotografias e vídeos: titular e autores das imagens: ${PH('TITULAR E AUTORES, CONFIRMAR')}. Não é permitida a reprodução sem autorização escrita.</p>
+<p>Os conteúdos deste site e a marca Quinta BemBoa estão protegidos por direitos de autor e de propriedade industrial. Os textos, fotografias, vídeos e o logótipo não podem ser reproduzidos sem autorização escrita.</p>
 <p>Dados pessoais: ver a <a href="/privacidade">Política de privacidade</a>.<!--full--> Condições de reserva: ver os <a href="/termos">Termos de reserva</a>.<!--/full--></p>
-<p>Atualizado em ${PH('DATA')}.</p>`,
+<p>Atualizado em 2 de janeiro de 2027.</p>`,
     },
     cookies: {
       title: 'Cookies e armazenamento · Quinta BemBoa', description: 'O site da Quinta BemBoa não usa cookies de publicidade nem de análise. O que é usado e quando o mapa do Google é carregado.', h1: 'Cookies e armazenamento',
       html: `
 <p>Este site não usa cookies de publicidade nem de análise. O código do site não grava cookies nem dados no armazenamento do seu navegador.</p>
-<p>O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário ao funcionamento e à proteção do site: ${PH('LISTA: NOME, FORNECEDOR, FINALIDADE, DURAÇÃO')}.</p>
+<p>O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário ao funcionamento e à proteção do site: o cookie __cf_bm, da Cloudflare, de proteção contra tráfego automatizado, que expira ao fim de 30 minutos de inatividade.</p>
 <p>O mapa do Google Maps só é carregado se carregar no botão. A partir daí a Google pode usar cookies no seu navegador. Se não carregar, nada é pedido à Google.</p>
 <p>Ao abrir ligações para o WhatsApp ou outros serviços, sai do nosso site.</p>
-<p>Atualizada em ${PH('DATA')}.</p>`,
+<p>Atualizada em 2 de janeiro de 2027.</p>`,
     },
     terms: {
       title: 'Termos de reserva · Quinta BemBoa', description: 'Condições dos pedidos de reserva da Quinta BemBoa: preço, pagamento, cancelamento, chegada, saída e regras da casa.', h1: 'Termos de reserva',
@@ -341,15 +340,15 @@ ${contact.phones.map((x) => `<li>Telefone: <a href="tel:${x.replace(/ /g, '')}">
 <p>Pode guardar ou imprimir esta página.</p>
 <ol>
 <li><strong>Quem somos:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}, matriculada na Conservatória do Registo Comercial de ${CO('conservatoria', 'CONSERVATÓRIA')} sob o n.º ${CO('matricula', 'MATRÍCULA')}, capital social ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar. RNET n.º 7580.</li>
-<li><strong>Reserva:</strong> o formulário é um pedido. A reserva só fica feita quando aceitar a nossa confirmação escrita ${PH('E PAGAR O SINAL')}.</li>
+<li><strong>Reserva:</strong> o formulário é um pedido. A reserva só fica feita quando aceitar a nossa confirmação escrita. Até lá, não existe qualquer compromisso.</li>
 <li><strong>Preço:</strong> ${PRICE_PER_NIGHT} € por noite para a casa inteira, com IVA incluído. Não há taxa de limpeza. Estadia mínima de 2 noites (3 em julho e agosto).</li>
-<li><strong>Pagamento e sinal:</strong> sinal de ${PH('PERCENTAGEM')} até ${PH('PRAZO')}; restante ${PH('CONDIÇÕES')}.</li>
-<li><strong>Cancelamento por si:</strong> ${PH('ESCALÕES E REEMBOLSO')}. Por se tratar de alojamento com datas marcadas, não há direito de livre resolução (art. 17.º, n.º 1, al. k) do DL 24/2014).</li>
-<li><strong>Cancelamento por nós:</strong> ${PH('REEMBOLSO E CONDIÇÕES')}.</li>
+<li><strong>Pagamento e sinal:</strong> as condições de pagamento, incluindo o sinal, se houver, são indicadas por escrito na proposta de reserva, antes de se vincular.</li>
+<li><strong>Cancelamento por si:</strong> as regras de cancelamento e de reembolso são indicadas por escrito na proposta de reserva, antes de se vincular. Por se tratar de alojamento com datas marcadas, não há direito de livre resolução (art. 17.º, n.º 1, al. k) do DL 24/2014).</li>
+<li><strong>Cancelamento por nós:</strong> as condições de cancelamento e de reembolso são indicadas por escrito na proposta de reserva, antes de se vincular.</li>
 <li><strong>Chegada e saída:</strong> entrada a partir das 16h até às 20h; saída até às 12h. Identificação de todos os hóspedes à chegada.</li>
 <li><strong>Regras da casa:</strong> ${RULES.join(' ')}</li>
-<li><strong>Piscina:</strong> não é aquecida; sem nadador-salvador; época: ${PH('ÉPOCA')}.</li>
-<li><strong>Período de funcionamento:</strong> ${PH('PERÍODO')}.</li>
+<li><strong>Piscina:</strong> não é aquecida; sem nadador-salvador.</li>
+<li><strong>Período de funcionamento:</strong> aberto todo o ano.</li>
 <li><strong>Reclamações e litígios:</strong> <a href="https://www.livroreclamacoes.pt">Livro de Reclamações Eletrónico</a>; CNIACC, Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (<a href="https://www.cniacc.pt">www.cniacc.pt</a>). Aplica-se a lei portuguesa, sem prejuízo da proteção imperativa do país de residência do consumidor.</li>
 </ol>`,
     },

@@ -101,9 +101,8 @@ export default {
     terms: 'Booking terms',
     cniacc: 'Consumer disputes: CNIACC, www.cniacc.pt',
     consumer: 'Consumer portal, www.consumidor.gov.pt',
-    complaints: 'Online Complaints Book (Livro de Reclamações Eletrónico)*',
+    complaints: 'Online Complaints Book (Livro de Reclamações Eletrónico)',
     complaintsPhysical: 'The physical complaints book is available at the house.',
-    registo: 'Registered office, commercial registry and share capital*',
     top: 'Top',
   },
   alt: {
@@ -188,7 +187,7 @@ export default {
       ['Check-in and check-out', 'Check-in from 4:00 p.m. to 8:00 p.m. Check-out by 12:00 noon.'],
       ['Parking and internet', 'Free parking and fast internet.'],
       ['Travel crib', 'We have one travel crib.'],
-      ['Complaints Book', 'Available at the property and online*.'],
+      ['Complaints Book', 'Available at the property and online.'],
       ['Location', 'Lugar da Silveira, Arícera, Armamar, Portugal. You will want a car. The Douro River is about a 17-minute drive, and Porto Airport about 1 hour 25 minutes*.'],
     ],
     priceEyebrow: 'Per night, flat rate, VAT included',
@@ -258,46 +257,46 @@ export default {
     soon: {
       title: 'Privacy and cookies · Quinta BemBoa', description: 'How Quinta BemBoa handles your data when you contact us, the cookies on this site and the Google map.', h1: 'Privacy and cookies',
       html: `
-<p><strong>Controller:</strong> Maçã BemBoa, Lda, tax ID (NIPC) 509983650, ${CO('sede', 'REGISTERED OFFICE')}. Data contact: ${PH('DATA EMAIL')}.</p>
+<p><strong>Controller:</strong> Maçã BemBoa, Lda, tax ID (NIPC) 509983650, ${CO('sede', 'REGISTERED OFFICE')}. Data contact: <a href="mailto:info@quintabemboa.com">info@quintabemboa.com</a>.</p>
 <h2>What and why</h2>
 <ul>
-<li><strong>Contacting us</strong> by phone, WhatsApp or email: we use what you send to reply. Legal basis: steps taken at your request before a contract (Art. 6(1)(b) GDPR). Kept ${PH('12')} months if no booking follows.</li>
-<li><strong>Site security</strong> (technical logs, IP): legitimate interest. Kept ${PH('LOG PERIOD')}.</li>
-<li><strong>Outdoor CCTV</strong> at the farm's parking area and entrance gate: safety of people and property; legitimate interest; kept ${PH('DAYS')} days.</li>
+<li><strong>Contacting us</strong> by phone, WhatsApp or email: we use what you send to reply. Legal basis: steps taken at your request before a contract (Art. 6(1)(b) GDPR). Kept 12 months if no booking follows.</li>
+<li><strong>Site security</strong> (technical logs, IP): legitimate interest. Kept up to 7 days (Cloudflare Workers Logs).</li>
+<li><strong>Outdoor CCTV</strong> at the farm's parking area and entrance gate: safety of people and property; legitimate interest; kept for 30 days, with the images destroyed within the following 48 hours.</li>
 </ul>
 <h2 id="cookies">Cookies and storage</h2>
-<p>This site uses no advertising or analytics cookies, and its code writes no cookies or data to your browser. The hosting and security service (Cloudflare) may use what is strictly necessary: ${PH('LIST: NAME, PROVIDER, PURPOSE, DURATION')}.</p>
+<p>This site uses no advertising or analytics cookies, and its code writes no cookies or data to your browser. The hosting and security service (Cloudflare) may use what is strictly necessary: the cookie __cf_bm, from Cloudflare, for protection against automated traffic, which expires after 30 minutes of inactivity.</p>
 <h2>Map</h2>
 <p>Google Maps is only loaded if you press the button. At that point Google (Google Ireland Limited) receives your IP address and browser data, may use cookies and processes that data under its own privacy policy. If you do not press it, nothing is requested from Google.</p>
 <h2>Recipients</h2>
-<p>Cloudflare (hosting and security), Google (Gmail) and Resend (sending the booking form emails). If you contact us by WhatsApp (Meta) or phone, those services' terms also apply. Some providers may process data in the USA under ${PH('ADEQUACY DECISION OR STANDARD CONTRACTUAL CLAUSES')}.</p>
+<p>Cloudflare (hosting and security), Google (Gmail) and Resend (Plus Five Five, Inc.; sending the booking form emails). If you contact us by WhatsApp (Meta) or phone, those services' terms also apply. Some providers may process data in the USA under the EU-U.S. Data Privacy Framework (European Commission adequacy decision of 10 July 2023) and/or standard contractual clauses.</p>
 <h2>Your rights</h2>
 <p>Access, rectification, erasure, restriction, portability and objection. You may complain to the CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) or your local authority.</p>
-<p>Last updated ${PH('DATE')}.</p>`,
+<p>Last updated January 2, 2027.</p>`,
     },
     privacy: {
       title: 'Privacy policy · Quinta BemBoa', description: 'What personal data Quinta BemBoa processes for booking requests and stays, why, for how long, and your rights.', h1: 'Privacy policy',
       html: `
-<p><strong>Controller:</strong> Maçã BemBoa, Lda, tax ID (NIPC) 509983650, ${CO('sede', 'REGISTERED OFFICE')}. Data contact: ${PH('DATA EMAIL')}.</p>
+<p><strong>Controller:</strong> Maçã BemBoa, Lda, tax ID (NIPC) 509983650, ${CO('sede', 'REGISTERED OFFICE')}. Data contact: <a href="mailto:info@quintabemboa.com">info@quintabemboa.com</a>.</p>
 <h2>What and why</h2>
 <ul>
-<li><strong>Booking request</strong> (name, email, phone, country, dates, guests, message and, if you tell us, how you found us; if you arrive from a campaign link, where that link came from): to reply and prepare a contract (Art. 6(1)(b) GDPR). Kept ${PH('12')} months if no booking follows.</li>
-<li><strong>Booking and stay:</strong> to perform the contract and meet tax and legal duties (Art. 6(1)(b) and (c)). Kept ${PH('LEGAL PERIODS')}.</li>
+<li><strong>Booking request</strong> (name, email, phone, country, dates, guests, message and, if you tell us, how you found us; if you arrive from a campaign link, where that link came from): to reply and prepare a contract (Art. 6(1)(b) GDPR). Kept 12 months if no booking follows.</li>
+<li><strong>Booking and stay:</strong> to perform the contract and meet tax and legal duties (Art. 6(1)(b) and (c)). Kept 10 years, the legal period for accounting and invoicing records (Art. 52 of the Portuguese VAT Code, CIVA).</li>
 <li><strong>Non-Portuguese guests:</strong> we are legally required to report arrival and departure to the authorities (SIBA) within 3 working days. ID data is collected at check-in and records are kept for no more than 1 year.</li>
 <li><strong>Newsletter:</strong> only with your consent, which you can withdraw at any time.</li>
-<li><strong>Site security</strong> (technical logs, IP): legitimate interest. Kept ${PH('LOG PERIOD')}.</li>
-<li><strong>Outdoor CCTV</strong> at the parking area and entrance gate: safety of people and property; legitimate interest; kept ${PH('DAYS')} days.</li>
+<li><strong>Site security</strong> (technical logs, IP): legitimate interest. Kept up to 7 days (Cloudflare Workers Logs).</li>
+<li><strong>Outdoor CCTV</strong> at the parking area and entrance gate: safety of people and property; legitimate interest; kept for 30 days, with the images destroyed within the following 48 hours.</li>
 </ul>
 <h2>Map</h2>
 <p>Google Maps is only loaded if you press the button. At that point Google (Google Ireland Limited) receives your IP address and browser data, may use cookies and processes that data under its own privacy policy.</p>
 <h2>Recipients</h2>
-<p>Cloudflare (hosting and security), Google (Gmail), Resend (sending the booking form emails), ${PH('OTHERS')}, and authorities where required. If you contact us by WhatsApp (Meta) or phone, those services' terms also apply.</p>
+<p>Cloudflare (hosting and security), Google (Gmail), Resend (Plus Five Five, Inc.; sending the booking form emails), and authorities where required. If you contact us by WhatsApp (Meta) or phone, those services' terms also apply.</p>
 <h2>Outside the European Economic Area</h2>
-<p>Some providers may process data in the USA under ${PH('ADEQUACY DECISION OR STANDARD CONTRACTUAL CLAUSES')}.</p>
+<p>Some providers may process data in the USA under the EU-U.S. Data Privacy Framework (European Commission adequacy decision of 10 July 2023) and/or standard contractual clauses.</p>
 <h2>Your rights</h2>
 <p>Access, rectification, erasure, restriction, portability, objection and withdrawal of consent. You may complain to the CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) or your local authority.</p>
 <p>Required form fields are needed to reply. There is no automated decision-making.</p>
-<p>Last updated ${PH('DATE')}.</p>`,
+<p>Last updated January 2, 2027.</p>`,
     },
     legalNotice: {
       title: 'Legal notice · Quinta BemBoa', description: 'Identification of Maçã BemBoa, Lda, which runs Quinta BemBoa, RNET registration, contacts, complaints book, consumer dispute resolution and copyright.', h1: 'Legal notice',
@@ -318,22 +317,22 @@ export default {
 ${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x}</a> (call to the Portuguese national mobile network)</li>`).join('\n')}
 </ul>
 <h2 id="complaints">Complaints book</h2>
-<p>You can submit a complaint in the <a href="https://www.livroreclamacoes.pt" rel="noopener">Online Complaints Book (Livro de Reclamações Eletrónico)</a>*. The physical complaints book is available at the house.</p>
+<p>You can submit a complaint in the <a href="https://www.livroreclamacoes.pt" rel="noopener">Online Complaints Book (Livro de Reclamações Eletrónico)</a>. The physical complaints book is available at the house.</p>
 <h2>Consumer dispute resolution</h2>
 <p>For a consumer dispute you may contact CNIACC, the National Consumer Disputes Information and Arbitration Center (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). More information at <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
 <h2>Copyright and images</h2>
-<p>The content of this site and the Quinta BemBoa brand are protected by copyright and industrial property rights. Photographs and videos: rights holder and image authors: ${PH('RIGHTS HOLDER AND AUTHORS, TO CONFIRM')}. No reproduction without written permission.</p>
+<p>The content of this site and the Quinta BemBoa brand are protected by copyright and industrial property rights. The texts, photographs, videos and logo may not be reproduced without written permission.</p>
 <p>Personal data: see the <a href="/en/privacy">Privacy policy</a>.<!--full--> Booking conditions: see the <a href="/en/terms">Booking terms</a>.<!--/full--></p>
-<p>Updated ${PH('DATE')}.</p>`,
+<p>Updated January 2, 2027.</p>`,
     },
     cookies: {
       title: 'Cookies and storage · Quinta BemBoa', description: 'The Quinta BemBoa website uses no advertising or analytics cookies. What is used and when the Google map loads.', h1: 'Cookies and storage',
       html: `
 <p>This site uses no advertising or analytics cookies. The site's code does not write cookies or data to your browser's storage.</p>
-<p>The hosting and security service (Cloudflare) may use what is strictly necessary to run and protect the site: ${PH('LIST: NAME, PROVIDER, PURPOSE, DURATION')}.</p>
+<p>The hosting and security service (Cloudflare) may use what is strictly necessary to run and protect the site: the cookie __cf_bm, from Cloudflare, for protection against automated traffic, which expires after 30 minutes of inactivity.</p>
 <p>Google Maps is only loaded if you press the button. From then on Google may use cookies in your browser. If you do not press it, nothing is requested from Google.</p>
 <p>WhatsApp and other external links take you away from our site.</p>
-<p>Last updated ${PH('DATE')}.</p>`,
+<p>Last updated January 2, 2027.</p>`,
     },
     terms: {
       title: 'Booking terms · Quinta BemBoa', description: 'Terms for Quinta BemBoa booking requests: price, payment, cancellation, arrival, departure and house rules.', h1: 'Booking terms',
@@ -341,16 +340,16 @@ ${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x
 <p>You can save or print this page.</p>
 <ol>
 <li><strong>Who we are:</strong> Maçã BemBoa, Lda (private limited company), tax ID (NIPC) 509983650, registered office ${CO('sede', 'OFFICE')}, Commercial Registry of ${CO('conservatoria', 'REGISTRY')}, no. ${CO('matricula', 'REG. NO.')}, share capital ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar, Portugal. RNET no. 7580.</li>
-<li><strong>Booking:</strong> the form is a request. The booking is made only when you accept our written confirmation ${PH('AND PAY THE DEPOSIT')}.</li>
+<li><strong>Booking:</strong> the form is a request. The booking is made only when you accept our written confirmation. Until then, there is no commitment.</li>
 <li><strong>Price:</strong> €${PRICE_PER_NIGHT} per night for the entire house, VAT included. There is no cleaning fee. Minimum stay 2 nights (3 in July and August).</li>
-<li><strong>Payment and deposit:</strong> ${PH('PERCENTAGE')} by ${PH('DEADLINE')}; balance ${PH('CONDITIONS')}.</li>
-<li><strong>Cancellation by you:</strong> ${PH('TIERS AND REFUNDS')}. As this is accommodation for specific dates, there is no statutory right of withdrawal (Decree-Law 24/2014, art. 17(1)(k)).</li>
-<li><strong>Cancellation by us:</strong> ${PH('REFUND AND CONDITIONS')}.</li>
+<li><strong>Payment and deposit:</strong> the payment terms, including any deposit, are set out in writing in the booking proposal, before you commit.</li>
+<li><strong>Cancellation by you:</strong> the cancellation and refund rules are set out in writing in the booking proposal, before you commit. As this is accommodation for specific dates, there is no statutory right of withdrawal (Decree-Law 24/2014, art. 17(1)(k)).</li>
+<li><strong>Cancellation by us:</strong> the cancellation and refund conditions are set out in writing in the booking proposal, before you commit.</li>
 <li><strong>Arrival and departure:</strong> check-in from 4 PM to 8 PM; check-out by 12 noon. All guests show ID on arrival.</li>
 <li><strong>House rules:</strong> ${RULES.join(' ')}</li>
-<li><strong>Pool:</strong> not heated; no lifeguard; season: ${PH('SEASON')}.</li>
+<li><strong>Pool:</strong> not heated; no lifeguard.</li>
 <li><strong>CCTV:</strong> parking area and entrance gate.</li>
-<li><strong>Operating period:</strong> ${PH('PERIOD')}.</li>
+<li><strong>Operating period:</strong> open all year.</li>
 <li><strong>Complaints and disputes:</strong> <a href="https://www.livroreclamacoes.pt">Online Complaints Book</a>; CNIACC, National Consumer Disputes Information and Arbitration Center (<a href="https://www.cniacc.pt">www.cniacc.pt</a>). Portuguese law applies, without prejudice to mandatory consumer protection in your country of residence.</li>
 </ol>`,
     },
