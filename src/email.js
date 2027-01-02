@@ -26,7 +26,7 @@ export function ownerMessage(env, data, availability) {
       `Saída: ${data.checkout}`,
       `Noites: ${n}`,
       `Pessoas: ${data.guests}`,
-      `Valor indicativo: ${n} x ${PRICE_PER_NIGHT} € = ${n * PRICE_PER_NIGHT} €`,
+      `Valor: ${n} x ${PRICE_PER_NIGHT} € = ${n * PRICE_PER_NIGHT} € (IVA incluído)`,
       `Calendário: ${calendar}`,
       '',
       `Nome: ${data.name}`,
