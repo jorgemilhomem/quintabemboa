@@ -187,7 +187,7 @@ export default {
       ['Check-in and check-out', 'Check-in from 4:00 p.m. to 8:00 p.m. Check-out by 12:00 noon.'],
       ['Parking and internet', 'Free parking and fast internet.'],
       ['Travel crib', 'We have one travel crib.'],
-      ['Complaints Book', 'Available at the property and online.'],
+      ['Complaints Book', 'Available at the property and online*.'],
       ['Location', 'Lugar da Silveira, Arícera, Armamar, Portugal. You will want a car. The Douro River is about a 17-minute drive, and Porto Airport about 1 hour 25 minutes*.'],
     ],
     priceEyebrow: 'Per night, flat rate, VAT included',
