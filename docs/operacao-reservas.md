@@ -27,12 +27,9 @@ O envio é feito pela API do Resend. O Worker guarda a chave de envio como secre
 `info@quintabemboa.com` está em `wrangler.jsonc` (não é secret).
 
 1. **Verificar o domínio no Resend.** Resend > *Domains* > *Add Domain* > `quintabemboa.com`.
-   O Resend mostra os registos DNS a criar (SPF, DKIM). Crie-os no DNS da Cloudflare (DNS >
-   Records) e espere até o estado ser **Verified**.
-
-   Só pode existir **um** registo TXT de SPF no domínio. Se já existir um (começado por
-   `v=spf1`), não crie outro: acrescente o `include:` do Resend ao que já existe. Um segundo
-   registo SPF faz os emails falharem.
+   O Resend mostra os registos DNS a criar. Crie-os no DNS da Cloudflare exatamente como
+   aparecem, incluindo o MX e o TXT do subdomínio `send`. Não é preciso mexer no SPF da raiz do
+   domínio. (Em 2027-01-02 o domínio já foi criado no Resend e os registos postos na Cloudflare.)
 
    Se tiver ativado o Email Sending da Cloudflare, deixe de o usar: pode retirar o domínio desse
    serviço depois de o Resend estar verificado.

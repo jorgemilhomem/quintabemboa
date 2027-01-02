@@ -14,7 +14,7 @@ export async function sendEmail(env, message) {
   try {
     res = await fetch(RESEND_URL, {
       method: 'POST',
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json', 'user-agent': 'quintabemboa-worker/1.0' },
       body: JSON.stringify(message),
       signal: AbortSignal.timeout(10_000),
     });

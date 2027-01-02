@@ -177,6 +177,7 @@ test('envio: POST a api.resend.com com chave, JSON e remetente do dono', async (
   assert.equal(init.method, 'POST');
   assert.equal(init.headers.authorization, `Bearer ${KEY}`);
   assert.equal(init.headers['content-type'], 'application/json');
+  assert.match(init.headers['user-agent'], /quintabemboa/);
   assert.ok(init.signal instanceof AbortSignal);
   assert.equal(body.from, '"Quinta BemBoa (site)" <reservas@quintabemboa.com>');
   assert.deepEqual(body.to, ['dono@example.com']);
