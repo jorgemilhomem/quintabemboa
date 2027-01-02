@@ -10,6 +10,8 @@ Base: os repositórios Originals e Numbelievable. Regra de modelos em [AGENTS.md
 
 Na dúvida, usar o tier acima.
 
+O tier L sem revisor não se aplica ao que o Jorge vai ver (site, mockups, staging, PDFs, documentos): esses seguem sempre a skill [quinta-certificar-entregaveis](../../.claude/skills/quinta-certificar-entregaveis/SKILL.md), com revisor independente.
+
 ## Contrato de PR
 
 - Título: `tipo(âmbito): assunto`.
