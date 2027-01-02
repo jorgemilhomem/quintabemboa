@@ -13,8 +13,9 @@
     "command": "node scripts/build.mjs",
     "watch_dir": ["site", "assets", "src/shared", "scripts"]
   },
-  // Email do pedido de reserva (ver docs/operacao-reservas.md).
-  "send_email": [{ "name": "EMAIL" }],
+  // Email do pedido de reserva, enviado pelo Resend (ver docs/operacao-reservas.md).
+  // RESEND_API_KEY é um secret do Worker; nunca pôr a chave neste ficheiro.
+  "vars": { "OWNER_EMAIL": "info@quintabemboa.com", "MAIL_FROM": "info@quintabemboa.com" },
   "ratelimits": [{ "name": "REQUEST_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "observability": { "enabled": true }
 }

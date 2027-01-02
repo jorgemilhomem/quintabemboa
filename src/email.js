@@ -1,11 +1,30 @@
-// Email pelo binding `send_email` (Cloudflare Email Service).
-// Os dados do hóspede só entram no corpo e no replyTo (já validado), nunca no
-// assunto nem no remetente.
+// Email do pedido de reserva pela API HTTP do Resend (https://resend.com/docs/api-reference/emails/send-email).
+// Os dados do hóspede só entram no corpo e no reply_to (já validado), nunca no
+// assunto nem no remetente. Nunca registar o corpo da resposta, endereços nem a chave.
 import { PRICE_PER_NIGHT, nights } from './shared/rules.js';
 
 const SENDER_NAME = 'Quinta BemBoa';
+const RESEND_URL = 'https://api.resend.com/emails';
 
-export const mailConfigured = (env) => Boolean(env.EMAIL && env.OWNER_EMAIL && env.MAIL_FROM);
+export const mailConfigured = (env) => Boolean(env.RESEND_API_KEY && env.OWNER_EMAIL && env.MAIL_FROM);
+
+// Envia uma mensagem (corpo JSON do Resend). Lança Error com code `resend_<status>` se não for 2xx.
+export async function sendEmail(env, message) {
+  let res;
+  try {
+    res = await fetch(RESEND_URL, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify(message),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    throw Object.assign(new Error('resend_network'), { code: 'resend_network' });
+  }
+  // A resposta não é lida nem registada: pode ecoar endereços.
+  await res.body?.cancel();
+  if (!res.ok) throw Object.assign(new Error('resend_http'), { code: `resend_${res.status}` });
+}
 
 export function ownerMessage(env, data, availability) {
   const n = nights(data.checkin, data.checkout);
@@ -15,9 +34,9 @@ export function ownerMessage(env, data, availability) {
       ? 'Sem conflitos nos calendários (pode ter até 15 minutos de atraso).'
       : 'Verificação INCOMPLETA (um calendário falhou). Confirmar nas plataformas.';
   return {
-    to: env.OWNER_EMAIL,
-    from: { email: env.MAIL_FROM, name: `${SENDER_NAME} (site)` },
-    replyTo: data.email,
+    from: `"${SENDER_NAME} (site)" <${env.MAIL_FROM}>`,
+    to: [env.OWNER_EMAIL],
+    reply_to: data.email,
     subject: `Pedido de reserva: ${data.checkin} a ${data.checkout}, ${data.guests} pessoa(s)`,
     text: [
       'Novo pedido de reserva pelo site. Ainda NÃO é uma reserva.',
@@ -62,9 +81,9 @@ export function autoReplyMessage(env, data) {
         time ? `We will reply within ${time}.` : 'We will reply as soon as possible.',
       ];
   return {
-    to: data.email,
-    from: { email: env.MAIL_FROM, name: SENDER_NAME },
-    replyTo: env.PUBLIC_REPLY_TO || env.OWNER_EMAIL,
+    from: `"${SENDER_NAME}" <${env.MAIL_FROM}>`,
+    to: [data.email],
+    reply_to: env.PUBLIC_REPLY_TO || env.OWNER_EMAIL,
     subject: pt ? 'Recebemos o seu pedido (não é uma confirmação)' : 'We received your request (not a confirmation)',
     text: [...lines, '', SENDER_NAME].join('\n'),
     headers: { 'Auto-Submitted': 'auto-replied' },

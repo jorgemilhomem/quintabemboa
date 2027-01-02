@@ -53,7 +53,7 @@ Rascunhos para revisão do Jorge (e, idealmente, de um advogado). Nada é public
 > - Newsletter: só com o seu consentimento, que pode retirar a qualquer momento.
 > - Segurança do site (registos técnicos, IP): interesse legítimo. Conservação: [..].
 > - Videovigilância exterior no estacionamento e no portão de entrada: segurança de pessoas e bens; interesse legítimo; conservação [..] dias.
-> **Quem recebe:** Cloudflare (alojamento e segurança), Google (email Gmail), [outros], autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços.
+> **Quem recebe:** Cloudflare, Resend (envio dos emails do formulário) (alojamento e segurança), Google (email Gmail), [outros], autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços.
 > **Fora do EEE:** alguns prestadores podem tratar dados nos EUA, com base em [decisão de adequação / cláusulas contratuais-tipo, confirmar].
 > **Os seus direitos:** acesso, retificação, apagamento, limitação, portabilidade, oposição, retirar o consentimento, e reclamar à CNPD (www.cnpd.pt) ou à autoridade do seu país.
 > Os campos assinalados são necessários para responder. Não há decisões automatizadas. Atualizada em [DATA].

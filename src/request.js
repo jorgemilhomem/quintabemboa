@@ -2,7 +2,7 @@
 import { overlaps } from './shared/rules.js';
 import { json } from './http.js';
 import { getAvailability } from './availability.js';
-import { autoReplyMessage, mailConfigured, ownerMessage } from './email.js';
+import { autoReplyMessage, mailConfigured, ownerMessage, sendEmail } from './email.js';
 import { readLimited } from './stream.js';
 import { validateRequest } from './validate.js';
 
@@ -61,7 +61,7 @@ export async function handleRequest(request, env, ctx, now = Date.now()) {
   if (!(await allowed(env, `email:${data.email.toLowerCase()}`))) return limited();
 
   try {
-    await env.EMAIL.send(ownerMessage(env, data, availability));
+    await sendEmail(env, ownerMessage(env, data, availability));
   } catch (err) {
     logMailError('owner', err);
     return json(503, { ok: false, error: 'send_failed' });
@@ -69,7 +69,7 @@ export async function handleRequest(request, env, ctx, now = Date.now()) {
 
   // Opcional e só com limite de pedidos ativo. Uma falha não anula o pedido.
   if (env.AUTOREPLY === '1' && env.REQUEST_LIMITER) {
-    const reply = (async () => env.EMAIL.send(autoReplyMessage(env, data)))().catch((err) =>
+    const reply = (async () => sendEmail(env, autoReplyMessage(env, data)))().catch((err) =>
       logMailError('autoreply', err),
     );
     if (ctx?.waitUntil) ctx.waitUntil(reply);
