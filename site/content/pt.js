@@ -270,7 +270,7 @@ export default {
 <h2>Mapa</h2>
 <p>O mapa do Google Maps só é carregado se carregar no botão. Nesse momento a Google (Google Ireland Limited) recebe o seu endereço IP e dados do navegador, pode usar cookies e trata esses dados segundo a sua própria política de privacidade. Se não carregar, nada é pedido à Google.</p>
 <h2>Quem recebe</h2>
-<p>Cloudflare (alojamento e segurança do site) e Google (email Gmail). Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços. Alguns prestadores podem tratar dados nos EUA, com base em ${PH('DECISÃO DE ADEQUAÇÃO OU CLÁUSULAS CONTRATUAIS-TIPO')}.</p>
+<p>Cloudflare (alojamento e segurança do site), Google (email Gmail) e Resend (envio dos emails do formulário de reserva). Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços. Alguns prestadores podem tratar dados nos EUA, com base em ${PH('DECISÃO DE ADEQUAÇÃO OU CLÁUSULAS CONTRATUAIS-TIPO')}.</p>
 <h2>Os seus direitos</h2>
 <p>Acesso, retificação, apagamento, limitação, portabilidade e oposição. Pode reclamar junto da CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) ou da autoridade do seu país.</p>
 <p>Atualizada em ${PH('DATA')}.</p>`,
@@ -291,7 +291,7 @@ export default {
 <h2>Mapa</h2>
 <p>O mapa do Google Maps só é carregado se carregar no botão. Nesse momento a Google (Google Ireland Limited) recebe o seu endereço IP e dados do navegador, pode usar cookies e trata esses dados segundo a sua própria política de privacidade.</p>
 <h2>Quem recebe</h2>
-<p>Cloudflare (alojamento e segurança do site), Google (email Gmail), ${PH('OUTROS')} e autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou por telefone, aplicam-se também as condições desses serviços.</p>
+<p>Cloudflare (alojamento e segurança do site), Google (email Gmail), Resend (envio dos emails do formulário de reserva), ${PH('OUTROS')} e autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou por telefone, aplicam-se também as condições desses serviços.</p>
 <h2>Fora do Espaço Económico Europeu</h2>
 <p>Alguns prestadores podem tratar dados nos EUA, com base em ${PH('DECISÃO DE ADEQUAÇÃO OU CLÁUSULAS CONTRATUAIS-TIPO')}.</p>
 <h2>Os seus direitos</h2>

@@ -9,50 +9,61 @@ Os nomes dos menus são os de janeiro de 2027 e podem mudar.
 
 - O domínio `quintabemboa.com` tem de usar o DNS da Cloudflare.
 - O Worker `quintabemboa` já tem de estar publicado, ou não há onde guardar os secrets.
+- Uma conta no Resend (https://resend.com), que envia os emails do formulário.
 
 ## 2. Custos
 
-| O quê | Plano Workers Free | Workers Paid |
-|---|---|---|
-| Email para si (endereço verificado) | grátis | grátis |
-| Resposta automática ao hóspede | não é possível | 3000 emails/mês incluídos, depois 0,35 USD por 1000 |
+| O quê | Custo |
+|---|---|
+| Worker no plano Workers Free | chega para o formulário e para a resposta automática |
+| Envio de emails pelo Resend | plano gratuito; confirme os limites e preços em https://resend.com/pricing |
 
-O Workers Paid tem uma mensalidade (cerca de 5 USD; confirmar no painel). Fontes:
-[preços do Email Service](https://developers.cloudflare.com/email-service/platform/pricing/) e
-[limites](https://developers.cloudflare.com/email-service/platform/limits/).
-O Email Sending ainda está em beta.
-
-Pode começar no plano grátis (só recebe os pedidos) e ligar a resposta automática mais tarde.
+A resposta automática ao hóspede já não exige Workers Paid. Não há mensalidade obrigatória para
+estes emails.
 
 ## 3. Email
 
-1. **Ativar o domínio para envio.** Painel Cloudflare > Compute > Email Service > Email Sending >
-   *Onboard Domain* > `quintabemboa.com`. A Cloudflare cria os registos DNS (SPF, DKIM e, se não
-   existir, um DMARC `p=reject`). Se já envia email `@quintabemboa.com` por outro serviço, confirme
-   primeiro que esse serviço tem SPF/DKIM corretos, para os emails não serem rejeitados.
-2. **Verificar o endereço que recebe os pedidos.** Compute > Email Service > Email Routing >
-   Destination Addresses > juntar o endereço (ex.: `quintabemboa1@gmail.com`). Abra o email que
-   chega e carregue em *Verify email address*. Isto não mexe nos registos MX do domínio.
-3. **Guardar os secrets** (na pasta do projeto; cada comando pede o valor):
+O envio é feito pela API do Resend. O Worker guarda a chave de envio como secret; o endereço
+`info@quintabemboa.com` está em `wrangler.jsonc` (não é secret).
+
+1. **Verificar o domínio no Resend.** Resend > *Domains* > *Add Domain* > `quintabemboa.com`.
+   O Resend mostra os registos DNS a criar. Crie-os no DNS da Cloudflare exatamente como
+   aparecem, incluindo o MX e o TXT do subdomínio `send`. Não é preciso mexer no SPF da raiz do
+   domínio. (Em 2027-01-02 o domínio já foi criado no Resend e os registos postos na Cloudflare.)
+
+   Se tiver ativado o Email Sending da Cloudflare, deixe de o usar: pode retirar o domínio desse
+   serviço depois de o Resend estar verificado.
+
+2. **Criar a chave de envio.** Resend > *API Keys* > *Create API Key*. Em *Permission*, escolha
+   **Sending access**; em *Domain*, escolha apenas `quintabemboa.com`. O Resend mostra a chave uma
+   única vez: copie-a para um gestor de palavras-passe.
+
+3. **Guardar a chave como secret do Worker** (na pasta do projeto; o comando pede o valor):
 
    ```sh
-   npx wrangler secret put OWNER_EMAIL   # o endereço verificado no passo 2
-   npx wrangler secret put MAIL_FROM     # ex.: reservas@quintabemboa.com
+   npx wrangler secret put RESEND_API_KEY
    ```
 
    Em alternativa, no painel: Workers & Pages > quintabemboa > Settings > Variables and Secrets,
    sempre com o tipo **Secret**.
 
-   `MAIL_FROM` só envia. Se um hóspede escrever para esse endereço, não recebe nada, a menos que
-   crie um encaminhamento (Email Routing), o que muda os registos MX do domínio. As respostas aos
-   emails do site vão para o hóspede (no seu email) ou para si (na resposta automática).
+   A chave nunca vai para `wrangler.jsonc`, para `.dev.vars.example` nem para outro ficheiro do
+   repositório. Se aparecer num commit, revogue-a no Resend e crie outra.
 
-4. **Testar:** faça um pedido no site com datas livres e confirme que chega (veja também o spam).
-   "Responder" deve escrever ao hóspede.
+4. **Endereços.** `OWNER_EMAIL` e `MAIL_FROM` são `info@quintabemboa.com`, definidos em
+   `wrangler.jsonc` (secção `vars`). Não é preciso verificar nenhum endereço de destino.
+   O `info@` é encaminhado pelo Email Routing da Cloudflare para o Gmail, por isso os pedidos
+   chegam à sua caixa de entrada.
 
-### Resposta automática (opcional, exige Workers Paid)
+   "Responder" a um pedido escreve ao hóspede. A resposta automática aponta para o `info@`, que
+   chega ao Gmail.
 
-Diz ao hóspede que o pedido chegou e que **não é uma confirmação**.
+5. **Testar:** faça um pedido no site com datas livres e confirme que chega ao Gmail (veja também
+   o spam).
+
+### Resposta automática (opcional)
+
+Diz ao hóspede que o pedido chegou e que **não é uma confirmação**. Não exige Workers Paid.
 
 ```sh
 npx wrangler secret put AUTOREPLY        # escrever 1
@@ -61,8 +72,8 @@ npx wrangler secret put REPLY_TIME_PT    # opcional, ex.: 48 horas
 npx wrangler secret put REPLY_TIME_EN    # opcional, ex.: 48 hours
 ```
 
-Sem `PUBLIC_REPLY_TO`, o hóspede vê o `OWNER_EMAIL`. Sem prazos, o texto diz "assim que possível".
-Para a desligar: `npx wrangler secret delete AUTOREPLY`.
+Sem `PUBLIC_REPLY_TO`, o hóspede vê o `info@quintabemboa.com`. Sem prazos, o texto diz "assim que
+possível". Para a desligar: `npx wrangler secret delete AUTOREPLY`.
 
 ## 4. Calendário (iCal)
 
@@ -100,10 +111,12 @@ falhou (link errado ou plataforma em baixo).
 - O formulário tem campo-armadilha, validação e limite de pedidos por endereço IP
   (`ratelimits` em `wrangler.jsonc`). O limite é aproximado. Se aparecer spam, o passo seguinte é o
   Cloudflare Turnstile.
-- O site não guarda os pedidos: só os envia por email, e não escreve dados pessoais nos registos.
-  Apague no email os pedidos sem reserva ao fim do prazo indicado na política de privacidade.
+- O site não guarda os pedidos: só os envia por email (através do Resend), e não escreve dados
+  pessoais nos registos. Apague no email os pedidos sem reserva ao fim do prazo indicado na
+  política de privacidade.
 
 ## 6. Experimentar no computador
 
-Copie `.dev.vars.example` para `.dev.vars` e preencha. Com `npm run dev`, os emails **não** são
-enviados: o Wrangler mostra-os no terminal.
+Copie `.dev.vars.example` para `.dev.vars` e preencha `RESEND_API_KEY` (e `ICAL_URLS`, se quiser).
+Com `npm run dev` e uma chave real em `.dev.vars`, os emails **são enviados** de verdade: use um
+endereço seu no formulário de teste, para não incomodar ninguém.

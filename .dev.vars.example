@@ -4,12 +4,16 @@
 # Calendários iCal (https), separados por espaços ou vírgulas. Vazio = sem calendário.
 ICAL_URLS=
 
-# Quem recebe os pedidos (endereço verificado na Cloudflare). Vazio = 503 not_configured.
-OWNER_EMAIL=
-# Remetente, num domínio ativado no Email Sending (ex.: reservas@quintabemboa.com).
-MAIL_FROM=
+# Chave de envio do Resend (Sending access, limitada a quintabemboa.com).
+# Com esta chave preenchida, `npm run dev` envia emails reais.
+RESEND_API_KEY=
 
-# "1" envia autorresposta ao hóspede (exige Workers Paid).
+# OWNER_EMAIL e MAIL_FROM já vêm de wrangler.jsonc (info@quintabemboa.com).
+# Descomentar só para testar com outros endereços.
+# OWNER_EMAIL=
+# MAIL_FROM=
+
+# "1" envia autorresposta ao hóspede.
 AUTOREPLY=
 # Opcionais: Reply-To da autorresposta (omissão: OWNER_EMAIL) e prazo de resposta.
 PUBLIC_REPLY_TO=

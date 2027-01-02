@@ -270,7 +270,7 @@ export default {
 <h2>Map</h2>
 <p>Google Maps is only loaded if you press the button. At that point Google (Google Ireland Limited) receives your IP address and browser data, may use cookies and processes that data under its own privacy policy. If you do not press it, nothing is requested from Google.</p>
 <h2>Recipients</h2>
-<p>Cloudflare (hosting and security) and Google (Gmail). If you contact us by WhatsApp (Meta) or phone, those services' terms also apply. Some providers may process data in the USA under ${PH('ADEQUACY DECISION OR STANDARD CONTRACTUAL CLAUSES')}.</p>
+<p>Cloudflare (hosting and security), Google (Gmail) and Resend (sending the booking form emails). If you contact us by WhatsApp (Meta) or phone, those services' terms also apply. Some providers may process data in the USA under ${PH('ADEQUACY DECISION OR STANDARD CONTRACTUAL CLAUSES')}.</p>
 <h2>Your rights</h2>
 <p>Access, rectification, erasure, restriction, portability and objection. You may complain to the CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) or your local authority.</p>
 <p>Last updated ${PH('DATE')}.</p>`,
@@ -291,7 +291,7 @@ export default {
 <h2>Map</h2>
 <p>Google Maps is only loaded if you press the button. At that point Google (Google Ireland Limited) receives your IP address and browser data, may use cookies and processes that data under its own privacy policy.</p>
 <h2>Recipients</h2>
-<p>Cloudflare (hosting and security), Google (Gmail), ${PH('OTHERS')}, and authorities where required. If you contact us by WhatsApp (Meta) or phone, those services' terms also apply.</p>
+<p>Cloudflare (hosting and security), Google (Gmail), Resend (sending the booking form emails), ${PH('OTHERS')}, and authorities where required. If you contact us by WhatsApp (Meta) or phone, those services' terms also apply.</p>
 <h2>Outside the European Economic Area</h2>
 <p>Some providers may process data in the USA under ${PH('ADEQUACY DECISION OR STANDARD CONTRACTUAL CLAUSES')}.</p>
 <h2>Your rights</h2>

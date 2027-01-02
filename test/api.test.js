@@ -8,14 +8,33 @@ import { validateRequest } from '../src/validate.js';
 const NOW = Date.parse('2027-01-01T12:00:00Z');
 const ORIGIN = 'https://quintabemboa.com';
 const FEED = 'https://feeds.example/secret-token.ics';
+const RESEND_URL = 'https://api.resend.com/emails';
+const KEY = 're_chave_de_teste';
 const realFetch = globalThis.fetch;
 const realLog = { warn: console.warn, error: console.error };
 let logs;
+let feedMap;
+let resend;
+
+// Por omissão: o Resend aceita tudo; os calendários vêm de feedMap.
+async function route(url, init) {
+  if (url === RESEND_URL) {
+    const body = JSON.parse(init.body);
+    resend.calls.push({ url, init, body });
+    return resend.respond(body);
+  }
+  const body = feedMap[url];
+  if (body === undefined) throw new TypeError(`network ${url}`);
+  return new Response(body);
+}
 
 beforeEach(() => {
   resetAvailabilityCache();
   logs = [];
   console.warn = console.error = (...args) => logs.push(args.join(' '));
+  feedMap = {};
+  resend = { calls: [], respond: () => new Response('{"id":"e1"}', { status: 200 }) };
+  globalThis.fetch = route;
 });
 afterEach(() => {
   globalThis.fetch = realFetch;
@@ -25,11 +44,7 @@ afterEach(() => {
 const ics = (start, end) =>
   `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Hóspede Secreto\r\nDTSTART:${start}\r\nDTEND:${end}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
 const feeds = (map) => {
-  globalThis.fetch = async (url) => {
-    const body = map[url];
-    if (body === undefined) throw new TypeError(`network ${url}`);
-    return new Response(body);
-  };
+  feedMap = map;
 };
 
 const valid = {
@@ -44,10 +59,8 @@ const post = (body, headers = {}) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 function makeEnv(extra = {}) {
-  const sent = [];
   return {
-    sent,
-    EMAIL: { send: async (m) => (sent.push(m), { messageId: 'x' }) },
+    RESEND_API_KEY: KEY,
     REQUEST_LIMITER: { limit: async () => ({ success: true }) },
     OWNER_EMAIL: 'dono@example.com',
     MAIL_FROM: 'reservas@quintabemboa.com',
@@ -138,7 +151,7 @@ test('pedido: origem, tipo, tamanho, JSON e honeypot', async () => {
   assert.deepEqual(await call(env, '{oops'), bad);
   assert.deepEqual(await call(env, 'null'), bad);
   assert.deepEqual(await call(env, { ...valid, website: 'http://spam' }), [400, { ok: false, error: 'invalid', fields: ['website'] }]);
-  assert.equal(env.sent.length, 0);
+  assert.equal(resend.calls.length, 0);
 });
 
 test('pedido: 429', async () => {
@@ -146,42 +159,70 @@ test('pedido: 429', async () => {
   assert.deepEqual(await call(env), [429, { ok: false, error: 'rate_limited' }]);
 });
 
-test('pedido: nada configurado', async () => {
+test('pedido: nada configurado (sem chave, sem dono, sem remetente)', async () => {
   const notConfigured = [503, { ok: false, error: 'not_configured' }];
   assert.deepEqual(await call({}), notConfigured);
+  assert.deepEqual(await call(makeEnv({ RESEND_API_KEY: '' })), notConfigured);
   assert.deepEqual(await call(makeEnv({ OWNER_EMAIL: '' })), notConfigured);
+  assert.deepEqual(await call(makeEnv({ MAIL_FROM: '' })), notConfigured);
+  assert.equal(resend.calls.length, 0);
 });
 
-test('pedido: só para o dono por omissão, reply-to do hóspede', async () => {
+test('envio: POST a api.resend.com com chave, JSON e remetente do dono', async () => {
   const env = makeEnv();
   assert.deepEqual(await call(env), [200, { ok: true }]);
-  assert.equal(env.sent.length, 1);
-  const [mail] = env.sent;
-  assert.equal(mail.to, 'dono@example.com');
-  assert.equal(mail.replyTo, 'maria@example.com');
-  assert.doesNotMatch(mail.subject, /Maria/);
-  assert.match(mail.text, /3 x 500 € = 1500 €/);
-  assert.match(mail.text, /NÃO verificados/);
+  assert.equal(resend.calls.length, 1);
+  const [{ url, init, body }] = resend.calls;
+  assert.equal(url, RESEND_URL);
+  assert.equal(init.method, 'POST');
+  assert.equal(init.headers.authorization, `Bearer ${KEY}`);
+  assert.equal(init.headers['content-type'], 'application/json');
+  assert.match(init.headers['user-agent'], /quintabemboa/);
+  assert.ok(init.signal instanceof AbortSignal);
+  assert.equal(body.from, '"Quinta BemBoa (site)" <reservas@quintabemboa.com>');
+  assert.deepEqual(body.to, ['dono@example.com']);
+  assert.equal(body.reply_to, 'maria@example.com');
+  assert.equal(body.headers, undefined);
+  assert.doesNotMatch(body.subject, /Maria/);
+  assert.match(body.text, /3 x 500 € = 1500 €/);
+  assert.match(body.text, /NÃO verificados/);
 });
 
-test('pedido: autorresposta sem texto do utilizador e diz que não confirma', async () => {
+test('pedido: autorresposta sem texto do utilizador, com Auto-Submitted, e diz que não confirma', async () => {
   const env = makeEnv({ AUTOREPLY: '1' });
   await call(env, { ...valid, lang: 'en' });
-  const reply = env.sent[1];
-  assert.equal(reply.to, 'maria@example.com');
+  assert.equal(resend.calls.length, 2);
+  const reply = resend.calls[1].body;
+  assert.deepEqual(reply.to, ['maria@example.com']);
+  assert.equal(reply.reply_to, 'dono@example.com');
+  assert.equal(reply.from, '"Quinta BemBoa" <reservas@quintabemboa.com>');
+  assert.deepEqual(reply.headers, { 'Auto-Submitted': 'auto-replied' });
   assert.match(reply.text, /does not confirm a booking/);
   assert.doesNotMatch(reply.text, /Maria|chegamos/);
 });
 
-test('pedido: falha da autorresposta não anula; falha do dono dá send_failed sem dados nos registos', async () => {
-  const failing = (failTo) => ({
-    send: async (m) => {
-      if (m.to === failTo) throw Object.assign(new Error(`rejected ${m.to} maria@example.com`), { code: 'E_RECIPIENT_PLAN_RESTRICTED' });
-    },
-  });
-  assert.deepEqual(await call(makeEnv({ AUTOREPLY: '1', EMAIL: failing('maria@example.com') })), [200, { ok: true }]);
-  assert.deepEqual(await call(makeEnv({ EMAIL: failing('dono@example.com') })), [503, { ok: false, error: 'send_failed' }]);
-  assert.match(logs.join(), /E_RECIPIENT_PLAN_RESTRICTED/);
+test('pedido: Resend não-2xx dá 503 send_failed; registos só com o código', async () => {
+  resend.respond = () =>
+    new Response(JSON.stringify({ message: 'maria@example.com rejeitado' }), { status: 403 });
+  assert.deepEqual(await call(makeEnv()), [503, { ok: false, error: 'send_failed' }]);
+  assert.match(logs.join(), /resend_403/);
+  assert.doesNotMatch(logs.join(), /@example|Maria|chegamos|re_chave|Bearer/);
+});
+
+test('pedido: erro de rede no envio dá send_failed com código genérico', async () => {
+  resend.respond = () => {
+    throw new TypeError('ligação a maria@example.com');
+  };
+  assert.deepEqual(await call(makeEnv()), [503, { ok: false, error: 'send_failed' }]);
+  assert.match(logs.join(), /resend_network/);
+  assert.doesNotMatch(logs.join(), /@example|re_chave/);
+});
+
+test('pedido: falha da autorresposta não anula o pedido', async () => {
+  resend.respond = (body) =>
+    body.to[0] === 'maria@example.com' ? new Response('{}', { status: 422 }) : new Response('{}', { status: 200 });
+  assert.deepEqual(await call(makeEnv({ AUTOREPLY: '1' })), [200, { ok: true }]);
+  assert.match(logs.join(), /resend_422/);
   assert.doesNotMatch(logs.join(), /@example/);
 });
 
@@ -189,7 +230,7 @@ test('pedido: datas ocupadas dão 409; dia de saída livre', async () => {
   feeds({ [FEED]: ics('20270312', '20270315') });
   const env = makeEnv({ ICAL_URLS: FEED });
   assert.deepEqual(await call(env), [409, { ok: false, error: 'unavailable' }]);
-  assert.equal(env.sent.length, 0);
+  assert.equal(resend.calls.length, 0);
   assert.deepEqual(await call(env, { ...valid, checkin: '2027-03-09', checkout: '2027-03-12' }), [200, { ok: true }]);
 });
 
@@ -207,8 +248,8 @@ test('origem da visita: aceite e incluída no email ao dono', async () => {
     ...valid, source: 'google', utm_source: 'google', utm_medium: 'organic', utm_campaign: 'gbp',
   });
   assert.equal(status, 200);
-  assert.match(env.sent[0].text, /Como nos encontrou: google/);
-  assert.match(env.sent[0].text, /Origem \(utm\): google \/ organic \/ gbp/);
+  assert.match(resend.calls[0].body.text, /Como nos encontrou: google/);
+  assert.match(resend.calls[0].body.text, /Origem \(utm\): google \/ organic \/ gbp/);
 });
 
 test('origem da visita: opcional e valores estranhos são ignorados sem recusar o pedido', async () => {
@@ -217,7 +258,7 @@ test('origem da visita: opcional e valores estranhos são ignorados sem recusar 
     ...valid, source: 'x'.repeat(500), utm_source: 'http://mau.example', utm_medium: 'a\r\nBcc: x', utm_campaign: 7,
   });
   assert.equal(status, 200);
-  assert.match(env.sent[0].text, /Como nos encontrou: -\n/);
-  assert.match(env.sent[0].text, /Origem \(utm\): - \/ - \/ -/);
-  assert.doesNotMatch(env.sent[0].text, /mau\.example|Bcc/);
+  assert.match(resend.calls[0].body.text, /Como nos encontrou: -\n/);
+  assert.match(resend.calls[0].body.text, /Origem \(utm\): - \/ - \/ -/);
+  assert.doesNotMatch(resend.calls[0].body.text, /mau\.example|Bcc/);
 });
