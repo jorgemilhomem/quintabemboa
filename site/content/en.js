@@ -101,7 +101,7 @@ export default {
     terms: 'Booking terms',
     cniacc: 'Consumer disputes: CNIACC, www.cniacc.pt',
     consumer: 'Consumer portal, www.consumidor.gov.pt',
-    complaints: 'Online Complaints Book (Livro de Reclamações Eletrónico)',
+    complaints: 'Online Complaints Book (Livro de Reclamações Eletrónico)*',
     complaintsPhysical: 'The physical complaints book is available at the house.',
     top: 'Top',
   },
@@ -265,7 +265,7 @@ export default {
 <li><strong>Outdoor CCTV</strong> at the farm's parking area and entrance gate: safety of people and property; legitimate interest; kept for 30 days, with the images destroyed within the following 48 hours.</li>
 </ul>
 <h2 id="cookies">Cookies and storage</h2>
-<p>This site uses no advertising or analytics cookies, and its code writes no cookies or data to your browser. The hosting and security service (Cloudflare) may use what is strictly necessary: the cookie __cf_bm, from Cloudflare, for protection against automated traffic, which expires after 30 minutes of inactivity.</p>
+<p>This site uses no advertising or analytics cookies, and its code writes no cookies or data to your browser. The hosting and security service (Cloudflare) may use what is strictly necessary, for example during a security check.</p>
 <h2>Map</h2>
 <p>Google Maps is only loaded if you press the button. At that point Google (Google Ireland Limited) receives your IP address and browser data, may use cookies and processes that data under its own privacy policy. If you do not press it, nothing is requested from Google.</p>
 <h2>Recipients</h2>
@@ -281,7 +281,7 @@ export default {
 <h2>What and why</h2>
 <ul>
 <li><strong>Booking request</strong> (name, email, phone, country, dates, guests, message and, if you tell us, how you found us; if you arrive from a campaign link, where that link came from): to reply and prepare a contract (Art. 6(1)(b) GDPR). Kept 12 months if no booking follows.</li>
-<li><strong>Booking and stay:</strong> to perform the contract and meet tax and legal duties (Art. 6(1)(b) and (c)). Kept 10 years, the legal period for accounting and invoicing records (Art. 52 of the Portuguese VAT Code, CIVA).</li>
+<li><strong>Booking and stay:</strong> to perform the contract and meet tax and legal duties (Art. 6(1)(b) and (c)). Invoicing data is kept for 10 years (Art. 52 of the Portuguese VAT Code, CIVA); other stay data for up to 12 months after departure.</li>
 <li><strong>Non-Portuguese guests:</strong> we are legally required to report arrival and departure to the authorities (SIBA) within 3 working days. ID data is collected at check-in and records are kept for no more than 1 year.</li>
 <li><strong>Newsletter:</strong> only with your consent, which you can withdraw at any time.</li>
 <li><strong>Site security</strong> (technical logs, IP): legitimate interest. Kept up to 7 days (Cloudflare Workers Logs).</li>
@@ -317,7 +317,7 @@ export default {
 ${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x}</a> (call to the Portuguese national mobile network)</li>`).join('\n')}
 </ul>
 <h2 id="complaints">Complaints book</h2>
-<p>You can submit a complaint in the <a href="https://www.livroreclamacoes.pt" rel="noopener">Online Complaints Book (Livro de Reclamações Eletrónico)</a>. The physical complaints book is available at the house.</p>
+<p>You can submit a complaint in the <a href="https://www.livroreclamacoes.pt" rel="noopener">Online Complaints Book (Livro de Reclamações Eletrónico)</a>*. The physical complaints book is available at the house.</p>
 <h2>Consumer dispute resolution</h2>
 <p>For a consumer dispute you may contact CNIACC, the National Consumer Disputes Information and Arbitration Center (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). More information at <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
 <h2>Copyright and images</h2>
@@ -329,7 +329,7 @@ ${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x
       title: 'Cookies and storage · Quinta BemBoa', description: 'The Quinta BemBoa website uses no advertising or analytics cookies. What is used and when the Google map loads.', h1: 'Cookies and storage',
       html: `
 <p>This site uses no advertising or analytics cookies. The site's code does not write cookies or data to your browser's storage.</p>
-<p>The hosting and security service (Cloudflare) may use what is strictly necessary to run and protect the site: the cookie __cf_bm, from Cloudflare, for protection against automated traffic, which expires after 30 minutes of inactivity.</p>
+<p>The hosting and security service (Cloudflare) may use what is strictly necessary to run and protect the site, for example during a security check.</p>
 <p>Google Maps is only loaded if you press the button. From then on Google may use cookies in your browser. If you do not press it, nothing is requested from Google.</p>
 <p>WhatsApp and other external links take you away from our site.</p>
 <p>Last updated January 2, 2027.</p>`,

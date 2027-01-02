@@ -101,7 +101,7 @@ export default {
     terms: 'Termos de reserva',
     cniacc: 'Resolução de litígios: CNIACC, www.cniacc.pt',
     consumer: 'Portal do Consumidor, www.consumidor.gov.pt',
-    complaints: 'Livro de Reclamações Eletrónico',
+    complaints: 'Livro de Reclamações Eletrónico*',
     complaintsPhysical: 'O livro de reclamações físico está disponível na casa.',
     top: 'Topo',
   },
@@ -187,7 +187,7 @@ export default {
       ['Chegada e saída', 'Entrada das 16h às 20h. Saída até às 12h.'],
       ['Estacionamento e internet', 'O estacionamento é gratuito e a internet é rápida.'],
       ['Berço de viagem', 'Temos um berço de viagem.'],
-      ['Livro de Reclamações', 'Disponível na quinta e em formato eletrónico.'],
+      ['Livro de Reclamações', 'Disponível na quinta e em formato eletrónico*.'],
       ['Localização', 'Lugar da Silveira, Arícera, Armamar. Convém vir de carro. O rio Douro fica a cerca de 17 minutos e o aeroporto do Porto a cerca de 1h25*.'],
     ],
     priceEyebrow: 'Por noite, preço fixo, IVA incluído',
@@ -265,11 +265,11 @@ export default {
 <li><strong>Videovigilância exterior</strong> no estacionamento e no portão de entrada da quinta: segurança de pessoas e bens; interesse legítimo; conservação de 30 dias, sendo as imagens destruídas nas 48 horas seguintes ao termo desse prazo.</li>
 </ul>
 <h2 id="cookies">Cookies e armazenamento</h2>
-<p>Este site não usa cookies de publicidade nem de análise, e o seu código não grava cookies nem dados no seu navegador. O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário: o cookie __cf_bm, da Cloudflare, de proteção contra tráfego automatizado, que expira ao fim de 30 minutos de inatividade.</p>
+<p>Este site não usa cookies de publicidade nem de análise, e o seu código não grava cookies nem dados no seu navegador. O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário, por exemplo numa verificação de segurança.</p>
 <h2>Mapa</h2>
 <p>O mapa do Google Maps só é carregado se carregar no botão. Nesse momento a Google (Google Ireland Limited) recebe o seu endereço IP e dados do navegador, pode usar cookies e trata esses dados segundo a sua própria política de privacidade. Se não carregar, nada é pedido à Google.</p>
 <h2>Quem recebe</h2>
-<p>Cloudflare (alojamento e segurança do site), Google (email Gmail) e Resend (Plus Five Five, Inc.; envio dos emails do formulário de reserva). Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços. Alguns prestadores podem tratar dados nos EUA, com base em o Quadro UE-EUA de Privacidade de Dados (decisão de adequação da Comissão Europeia de 10 de julho de 2023) e/ou cláusulas contratuais-tipo.</p>
+<p>Cloudflare (alojamento e segurança do site), Google (email Gmail) e Resend (Plus Five Five, Inc.; envio dos emails do formulário de reserva). Se nos contactar por WhatsApp (Meta) ou telefone, aplicam-se também as condições desses serviços. Alguns prestadores podem tratar dados nos EUA, com base no Quadro UE-EUA de Privacidade de Dados (decisão de adequação da Comissão Europeia de 10 de julho de 2023) e/ou cláusulas contratuais-tipo.</p>
 <h2>Os seus direitos</h2>
 <p>Acesso, retificação, apagamento, limitação, portabilidade e oposição. Pode reclamar junto da CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) ou da autoridade do seu país.</p>
 <p>Atualizada em 2 de janeiro de 2027.</p>`,
@@ -281,7 +281,7 @@ export default {
 <h2>Que dados e para quê</h2>
 <ul>
 <li><strong>Pedido de reserva</strong> (nome, email, telefone, país, datas, número de hóspedes, mensagem e, se o indicar, como nos encontrou; se chegar por uma ligação de campanha, a origem dessa ligação): responder e preparar o contrato. Fundamento: diligências pré-contratuais (art. 6.º, n.º 1, al. b) do RGPD). Conservação: 12 meses se não houver reserva.</li>
-<li><strong>Reserva e estadia:</strong> executar o contrato e cumprir obrigações fiscais e legais (art. 6.º, n.º 1, als. b) e c)). Conservação: 10 anos, prazo legal de conservação da contabilidade e da faturação (art. 52.º do CIVA).</li>
+<li><strong>Reserva e estadia:</strong> executar o contrato e cumprir obrigações fiscais e legais (art. 6.º, n.º 1, als. b) e c)). Conservação: os dados de faturação durante 10 anos (art. 52.º do CIVA); os restantes dados da estadia até 12 meses depois da saída.</li>
 <li><strong>Hóspedes estrangeiros:</strong> a lei obriga-nos a comunicar a chegada e a saída às autoridades (SIBA), em 3 dias úteis. Os dados de identificação são recolhidos no check-in e os boletins são conservados por um máximo de 1 ano.</li>
 <li><strong>Newsletter:</strong> só com o seu consentimento, que pode retirar a qualquer momento.</li>
 <li><strong>Segurança do site</strong> (registos técnicos, IP): interesse legítimo. Conservação: até 7 dias (registos do Cloudflare Workers).</li>
@@ -292,7 +292,7 @@ export default {
 <h2>Quem recebe</h2>
 <p>Cloudflare (alojamento e segurança do site), Google (email Gmail), Resend (Plus Five Five, Inc.; envio dos emails do formulário de reserva) e autoridades quando a lei o exige. Se nos contactar por WhatsApp (Meta) ou por telefone, aplicam-se também as condições desses serviços.</p>
 <h2>Fora do Espaço Económico Europeu</h2>
-<p>Alguns prestadores podem tratar dados nos EUA, com base em o Quadro UE-EUA de Privacidade de Dados (decisão de adequação da Comissão Europeia de 10 de julho de 2023) e/ou cláusulas contratuais-tipo.</p>
+<p>Alguns prestadores podem tratar dados nos EUA, com base no Quadro UE-EUA de Privacidade de Dados (decisão de adequação da Comissão Europeia de 10 de julho de 2023) e/ou cláusulas contratuais-tipo.</p>
 <h2>Os seus direitos</h2>
 <p>Acesso, retificação, apagamento, limitação, portabilidade, oposição e retirada do consentimento. Pode reclamar junto da CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>) ou da autoridade do seu país.</p>
 <p>Os campos obrigatórios do formulário são necessários para responder. Não há decisões automatizadas.</p>
@@ -317,7 +317,7 @@ export default {
 ${contact.phones.map((x) => `<li>Telefone: <a href="tel:${x.replace(/ /g, '')}">${x}</a> (chamada para rede móvel nacional)</li>`).join('\n')}
 </ul>
 <h2 id="reclamacoes">Livro de Reclamações</h2>
-<p>Pode apresentar a sua reclamação no <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a>. O livro de reclamações físico está disponível na casa.</p>
+<p>Pode apresentar a sua reclamação no <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a>*. O livro de reclamações físico está disponível na casa.</p>
 <h2>Resolução de litígios de consumo</h2>
 <p>Em caso de litígio de consumo, pode recorrer ao CNIACC, Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). Mais informação em <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
 <h2>Direitos de autor e imagens</h2>
@@ -329,7 +329,7 @@ ${contact.phones.map((x) => `<li>Telefone: <a href="tel:${x.replace(/ /g, '')}">
       title: 'Cookies e armazenamento · Quinta BemBoa', description: 'O site da Quinta BemBoa não usa cookies de publicidade nem de análise. O que é usado e quando o mapa do Google é carregado.', h1: 'Cookies e armazenamento',
       html: `
 <p>Este site não usa cookies de publicidade nem de análise. O código do site não grava cookies nem dados no armazenamento do seu navegador.</p>
-<p>O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário ao funcionamento e à proteção do site: o cookie __cf_bm, da Cloudflare, de proteção contra tráfego automatizado, que expira ao fim de 30 minutos de inatividade.</p>
+<p>O serviço de alojamento e segurança (Cloudflare) pode usar o estritamente necessário ao funcionamento e à proteção do site, por exemplo numa verificação de segurança.</p>
 <p>O mapa do Google Maps só é carregado se carregar no botão. A partir daí a Google pode usar cookies no seu navegador. Se não carregar, nada é pedido à Google.</p>
 <p>Ao abrir ligações para o WhatsApp ou outros serviços, sai do nosso site.</p>
 <p>Atualizada em 2 de janeiro de 2027.</p>`,
