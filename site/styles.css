@@ -226,19 +226,40 @@ html:not(.js) .bookgrid{display:none}
 .marker{background:#f4d58a;color:var(--ink);padding:0 3px}
 
 footer{padding:64px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.9}
-footer .cols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px 48px;align-items:start}
 footer p{margin:0}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 8px}
 footer .rate{font-size:13px}
-footer .foot-list{list-style:none;margin:0;padding:0}
-footer .foot-list li{margin:0 0 6px}
-footer .foot-h{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500;margin:0 0 10px}
-footer .foot-langs{margin-top:14px}
-footer .fcol p+p{margin-top:8px}
-.foot-name{font-family:var(--head);font-size:22px;color:var(--ink);font-weight:500}
-.complaints{color:var(--ink);font-weight:500}
-.complaints-box{margin-top:40px;padding:18px 22px;border:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;color:var(--ink)}
-.complaints-box .complaints{text-decoration:underline;text-underline-offset:3px}
-.foot-bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;line-height:1.7}
+footer .foot-brand{display:grid;gap:6px;padding-bottom:36px}
+.foot-name{font-family:var(--head);font-size:22px;color:var(--ink);font-weight:500;line-height:1.2}
+footer .foot-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;align-items:start}
+footer .foot-acc{border-top:1px solid var(--line)}
+footer .foot-acc>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 0;cursor:pointer;list-style:none;color:var(--ink)}
+footer .foot-acc>summary::-webkit-details-marker{display:none}
+footer .foot-acc>summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s var(--ease)}
+footer .foot-acc[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+footer .foot-body{padding:0 0 24px}
+footer .foot-h{font-family:var(--body);font-size:12px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500;margin:0}
+footer .foot-addr{margin-top:12px;line-height:1.7}
+footer .foot-follow{display:grid;justify-items:start;gap:16px;margin-top:40px}
+.foot-social{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;color:var(--ink);text-decoration:none;transition:background-color .25s ease,color .25s ease}
+@media (hover:hover) and (pointer:fine){.foot-social:hover{background:var(--ink);color:var(--bg)}}
+footer .foot-legal{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+footer .foot-legal ul{display:flex;flex-wrap:wrap;gap:12px 26px}
+footer .foot-legal li{margin:0}
+footer .foot-legal a{display:inline-block;padding:4px 0;color:var(--ink)}
+footer .foot-complaints{margin-top:28px}
+footer .foot-complaints a{display:block;padding:16px 20px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:500;text-decoration:none;text-align:center}
+@media (hover:hover) and (pointer:fine){footer .foot-complaints a:hover{background:var(--ink);color:var(--bg)}}
+footer .foot-legal .fine{margin-top:12px}
+footer .foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.foot-bottom{font-size:13px;line-height:1.7;max-width:80ch}
+.foot-top{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 0;white-space:nowrap}
+@media (min-width:861px){
+ footer .foot-acc{border-top:0}
+ footer .foot-acc>summary{display:block;min-height:0;padding:0 0 18px;cursor:default;pointer-events:none}
+ footer .foot-acc>summary::after{display:none}
+}
 
 /* revelações (só com JS) */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -287,9 +308,9 @@ footer .fcol p+p{margin-top:8px}
  .ihead h1{font-size:42px}
  .facts-t th{width:38%}
  .price{padding:24px}
- footer .cols{grid-template-columns:1fr}
+ footer .foot-groups{grid-template-columns:1fr}
+ footer .foot-acc:last-child{border-bottom:1px solid var(--line)}
  footer{padding-bottom:120px}
- .complaints-box{padding:16px 18px}
  .day{padding:80px 0}
  .day-list{padding:0 20px}
  .day-img{aspect-ratio:4/3}

@@ -240,7 +240,7 @@ https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex, nofollow
 `);
 await emit('/robots.txt', isPublic ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
-const alternates = (key) => [['pt-PT', pt], ['en', en], ['x-default', en]]
+const alternates = (key) => [['pt-PT', pt], ['en-US', en], ['x-default', en]]
   .map(([lang, t]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${origin}${t.paths[key]}"/>`).join('');
 await emit('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

@@ -4,10 +4,22 @@ import { PRICE_PER_NIGHT } from '../../src/shared/rules.js';
 const PH = (s) => `<mark class="marker">[${s}]</mark>`;
 const CO = (key, label) => company[key] ?? PH(label);
 
+const RULES = [
+  'Maximum occupancy is 10 people. If unauthorized guests are found, a fee of €150 per night for each additional person is charged.',
+  'No pets, except assistance dogs.',
+  'Smoking is not allowed inside the house.',
+  'No parties or events.',
+  'At check-in you must show a passport or other official photo ID. We do not keep or copy it.',
+  'No outside visitors are allowed during your stay.',
+  'The pool is for guests only. Children may use it only under the supervision of their parents or guardians.',
+  'We may charge for damage or loss caused by negligence.',
+  'There are video surveillance cameras at the entrance and in the parking area. There are none in the pool area.',
+];
+
 export default {
   lang: 'en',
-  htmlLang: 'en',
-  ogLocale: 'en_GB',
+  htmlLang: 'en-US',
+  ogLocale: 'en_US',
   other: { label: 'PT', name: 'Português' },
   paths: { home: '/en/', stay: '/en/accommodation', winter: '/en/winter', book: '/en/booking', privacy: '/en/privacy', cookies: '/en/cookies', terms: '/en/terms', legalNotice: '/en/legal-notice' },
   ui: {
@@ -28,10 +40,11 @@ export default {
       'The whole house, just for your group', 'Up to 10 guests', '5 bedrooms, each with a double bed',
       'A private bathroom for every bedroom (6 in all)', 'Radiant floor heating', 'Air conditioning in every bedroom',
       'Kitchen', 'Internet', 'Parking', 'Electric car charger*', 'One travel crib',
-      'Minimum 2 nights; 3 in July and August', 'No pets, parties or events',
+      'Minimum 2 nights; 3 in July and August', 'No pets except assistance dogs, parties or events',
       'A 17-minute drive from the Douro River', 'RNET no. 7580',
     ],
   },
+  rules: { title: 'House rules', items: RULES },
   map: {
     eyebrow: 'Location',
     title: 'Where we are',
@@ -76,7 +89,11 @@ export default {
   footer: {
     address: 'Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu, Portugal',
     regime: 'RNET no. 7580',
+    house: 'The house',
     contacts: 'Contact',
+    alsoBook: 'Also book on',
+    follow: 'Follow us',
+    instagram: 'Quinta BemBoa on Instagram',
     legal: 'Legal information',
     legalNotice: 'Legal notice',
     privacy: 'Privacy policy',
@@ -87,6 +104,7 @@ export default {
     complaints: 'Online Complaints Book (Livro de Reclamações Eletrónico)*',
     complaintsPhysical: 'The physical complaints book is available at the house.',
     registo: 'Registered office, commercial registry and share capital*',
+    top: 'Top',
   },
   alt: {
     hero: 'Shaded table beside a granite wall, facing the pool and the hills',
@@ -167,17 +185,16 @@ export default {
       ['Heating and cooling', 'Radiant floor heating. Air conditioning in every bedroom.'],
       ['Pool', 'Outdoor pool for warm days. It is not heated.'],
       ['Minimum stay', '2 nights. 3 nights in July and August.'],
-      ['Check-in and checkout', 'Check-in from 4:00 p.m. to 8:00 p.m. Checkout by 12:00 noon.'],
+      ['Check-in and check-out', 'Check-in from 4:00 p.m. to 8:00 p.m. Check-out by 12:00 noon.'],
       ['Parking and internet', 'Free parking and fast internet.'],
-      ['House rules', 'No pets, parties or events. We have one travel crib.'],
-      ['Security cameras', 'There are cameras in the parking area and at the entrance gate. There are none in the pool area.'],
+      ['Travel crib', 'We have one travel crib.'],
       ['Complaints Book', 'Available at the property and online*.'],
       ['Location', 'Lugar da Silveira, Arícera, Armamar, Portugal. You will want a car. The Douro River is about a 17-minute drive, and Porto Airport about 1 hour 25 minutes*.'],
     ],
-    priceEyebrow: 'Per night, flat rate*',
-    price: `€${PRICE_PER_NIGHT}*`,
+    priceEyebrow: 'Per night, flat rate, VAT included',
+    price: `€${PRICE_PER_NIGHT}`,
     priceMin: 'Minimum stay 2 nights; 3 nights in July and August.',
-    priceText: 'Estimated flat rate for the entire house, per night, the same in every season. The total price, including taxes and extras, is confirmed in writing before you accept.',
+    priceText: 'Flat rate for the entire house, per night, the same in every season. VAT included. There is no cleaning fee.',
     priceCta: 'Check dates and request to book',
     outdoorEyebrow: 'Outdoors',
     outdoor: { poolLoungers: 'Pool and hills', poolEvening: 'The pool, late afternoon' },
@@ -196,7 +213,7 @@ export default {
     noScript: 'The calendar and online sending need JavaScript. Message us on <a href="https://wa.me/351969696203">WhatsApp</a> or email <a href="mailto:quintabemboa1@gmail.com">quintabemboa1@gmail.com</a>.',
     f: {
       checkin: 'Arrival', checkout: 'Departure', name: 'Name', namePh: 'Full name', guests: 'Number of guests',
-      email: 'Email', emailPh: 'name@example.com', phone: 'Phone or WhatsApp', phonePh: '+44 …',
+      email: 'Email', emailPh: 'name@example.com', phone: 'Phone or WhatsApp', phonePh: '+1 …',
       country: 'Country', countryPh: 'Country of residence', message: 'Message (optional)',
       messagePh: 'Arrival time, requests, questions',
       source: 'How did you find us? (optional)',
@@ -207,12 +224,12 @@ export default {
       submit: 'Send request',
     },
     js: {
-      locale: 'en-GB', firstDay: 0,
+      locale: 'en-US', firstDay: 0,
       pickIn: 'Pick your arrival date on the calendar.',
       pickOut: 'Arriving {in}. Now pick your departure date.',
       stay: 'Arriving {in} · leaving {out}',
       night: 'night', nights: 'nights',
-      estimate: `{count} · {min}-night minimum. Estimate: €{total}* (€${PRICE_PER_NIGHT} per night, before taxes and extras).`,
+      estimate: `{count} · {min}-night minimum. Total: €{total} (VAT included).`,
       minWarn: 'The minimum stay for these dates is {min} nights.',
       booked: 'booked', arrival: 'arrival', departure: 'departure', selected: 'in your stay', unavailable: 'unavailable',
       money: { group: ',' },
@@ -303,7 +320,7 @@ ${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x
 <h2 id="complaints">Complaints book</h2>
 <p>You can submit a complaint in the <a href="https://www.livroreclamacoes.pt" rel="noopener">Online Complaints Book (Livro de Reclamações Eletrónico)</a>*. The physical complaints book is available at the house.</p>
 <h2>Consumer dispute resolution</h2>
-<p>For a consumer dispute you may contact CNIACC, the National Consumer Disputes Information and Arbitration Centre (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). More information at <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
+<p>For a consumer dispute you may contact CNIACC, the National Consumer Disputes Information and Arbitration Center (<a href="https://www.cniacc.pt" rel="noopener">www.cniacc.pt</a>). More information at <a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>.</p>
 <h2>Copyright and images</h2>
 <p>The content of this site and the Quinta BemBoa brand are protected by copyright and industrial property rights. Photographs and videos: rights holder and image authors: ${PH('RIGHTS HOLDER AND AUTHORS, TO CONFIRM')}. No reproduction without written permission.</p>
 <p>Personal data: see the <a href="/en/privacy">Privacy policy</a>.<!--full--> Booking conditions: see the <a href="/en/terms">Booking terms</a>.<!--/full--></p>
@@ -325,16 +342,16 @@ ${contact.phones.map((x) => `<li>Phone: <a href="tel:${x.replace(/ /g, '')}">${x
 <ol>
 <li><strong>Who we are:</strong> Maçã BemBoa, Lda (private limited company), tax ID (NIPC) 509983650, registered office ${CO('sede', 'OFFICE')}, Commercial Registry of ${CO('conservatoria', 'REGISTRY')}, no. ${CO('matricula', 'REG. NO.')}, share capital ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar, Portugal. RNET no. 7580.</li>
 <li><strong>Booking:</strong> the form is a request. The booking is made only when you accept our written confirmation ${PH('AND PAY THE DEPOSIT')}.</li>
-<li><strong>Price:</strong> the total price including taxes is stated in the confirmation before you accept. It includes ${PH('INCLUDED SERVICES')} and excludes ${PH('EXTRAS AND TAXES')}. Minimum stay 2 nights (3 in July and August).</li>
+<li><strong>Price:</strong> €${PRICE_PER_NIGHT} per night for the entire house, VAT included. There is no cleaning fee. Minimum stay 2 nights (3 in July and August).</li>
 <li><strong>Payment and deposit:</strong> ${PH('PERCENTAGE')} by ${PH('DEADLINE')}; balance ${PH('CONDITIONS')}.</li>
 <li><strong>Cancellation by you:</strong> ${PH('TIERS AND REFUNDS')}. As this is accommodation for specific dates, there is no statutory right of withdrawal (Decree-Law 24/2014, art. 17(1)(k)).</li>
 <li><strong>Cancellation by us:</strong> ${PH('REFUND AND CONDITIONS')}.</li>
 <li><strong>Arrival and departure:</strong> check-in from 4 PM to 8 PM; check-out by 12 noon. All guests show ID on arrival.</li>
-<li><strong>House rules:</strong> maximum 10 people; one travel cot available; no pets; smoking: ${PH('RULE')}; no parties, weddings or events; quiet hours: ${PH('HOURS')}.</li>
-<li><strong>Pool:</strong> no lifeguard; children must be supervised by an adult at all times; not heated; season: ${PH('SEASON')}.</li>
+<li><strong>House rules:</strong> ${RULES.join(' ')}</li>
+<li><strong>Pool:</strong> not heated; no lifeguard; season: ${PH('SEASON')}.</li>
 <li><strong>CCTV:</strong> parking area and entrance gate.</li>
 <li><strong>Operating period:</strong> ${PH('PERIOD')}.</li>
-<li><strong>Complaints and disputes:</strong> <a href="https://www.livroreclamacoes.pt">Online Complaints Book</a>; CNIACC, National Consumer Disputes Information and Arbitration Centre (<a href="https://www.cniacc.pt">www.cniacc.pt</a>). Portuguese law applies, without prejudice to mandatory consumer protection in your country of residence.</li>
+<li><strong>Complaints and disputes:</strong> <a href="https://www.livroreclamacoes.pt">Online Complaints Book</a>; CNIACC, National Consumer Disputes Information and Arbitration Center (<a href="https://www.cniacc.pt">www.cniacc.pt</a>). Portuguese law applies, without prejudice to mandatory consumer protection in your country of residence.</li>
 </ol>`,
     },
   },

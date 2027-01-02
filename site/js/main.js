@@ -161,5 +161,25 @@
     if (document.readyState === 'complete') startVideo();
     else window.addEventListener('load', startVideo, { once: true });
   }
+  // Rodapé: acordeões fechados só no telemóvel; no ecrã largo ficam abertos e o resumo não é focável.
+  const narrow = window.matchMedia('(max-width: 860px)');
+  const foot = document.querySelectorAll('footer .foot-acc');
+  const contactsAcc = document.querySelector('footer details[data-group="contactos"]');
+  const setFoot = () => foot.forEach((d) => {
+    const s = d.querySelector(':scope > summary');
+    d.open = !narrow.matches;
+    if (narrow.matches) s.removeAttribute('tabindex'); else s.setAttribute('tabindex', '-1');
+  });
+  // Ligação #contactos (hash ou menu): abre o grupo Contactos no telemóvel.
+  const openContacts = () => { if (narrow.matches && contactsAcc && location.hash === '#contactos') contactsAcc.open = true; };
+  if (foot.length) {
+    setFoot();
+    openContacts();
+    narrow.addEventListener('change', () => { setFoot(); openContacts(); });
+    window.addEventListener('hashchange', openContacts);
+    document.addEventListener('click', (e) => {
+      if (narrow.matches && contactsAcc && e.target.closest('a[href="#contactos"]')) contactsAcc.open = true;
+    });
+  }
   root.classList.add('ready');
 })();

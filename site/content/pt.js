@@ -4,6 +4,18 @@ import { PRICE_PER_NIGHT } from '../../src/shared/rules.js';
 const PH = (s) => `<mark class="marker">[${s}]</mark>`;
 const CO = (key, label) => company[key] ?? PH(label);
 
+const RULES = [
+  'Capacidade máxima de 10 pessoas. Se houver hóspedes não autorizados, é cobrada uma taxa de 150 € por noite por cada pessoa adicional.',
+  'Não são permitidos animais, exceto cães de assistência.',
+  'É proibido fumar dentro de casa.',
+  'Não são permitidas festas nem eventos.',
+  'No check-in é obrigatório apresentar o Cartão de Cidadão ou outro documento de identificação. O documento não fica retido nem é copiado.',
+  'Durante a estadia não é permitida a entrada de visitantes externos.',
+  'A piscina é de uso exclusivo dos hóspedes. As crianças só a podem usar sob supervisão dos responsáveis.',
+  'Podemos cobrar os custos de danos ou estragos causados por negligência.',
+  'Há câmaras de videovigilância na entrada e no estacionamento. Não há câmaras na zona da piscina.',
+];
+
 export default {
   lang: 'pt',
   htmlLang: 'pt-PT',
@@ -28,10 +40,11 @@ export default {
       'Casa inteira, só para o seu grupo', 'Até 10 pessoas', '5 quartos, cada um com cama de casal',
       'Casa de banho própria em cada quarto (6 no total)', 'Pavimento radiante', 'Ar condicionado em todos os quartos',
       'Cozinha', 'Internet', 'Estacionamento', 'Carregador para carro elétrico*', 'Um berço de viagem',
-      'Mínimo de 2 noites; 3 em julho e agosto', 'Não aceitamos animais, festas nem eventos',
+      'Mínimo de 2 noites; 3 em julho e agosto', 'Não aceitamos animais, exceto cães de assistência, nem festas ou eventos',
       'A 17 minutos de carro do rio Douro', 'RNET n.º 7580',
     ],
   },
+  rules: { title: 'Regras da casa', items: RULES },
   map: {
     eyebrow: 'Localização',
     title: 'Onde estamos',
@@ -76,7 +89,11 @@ export default {
   footer: {
     address: 'Lugar da Silveira, Arícera<br>5110-051 Armamar, Viseu',
     regime: 'RNET n.º 7580',
+    house: 'A casa',
     contacts: 'Contactos',
+    alsoBook: 'Reservar também em',
+    follow: 'Siga-nos',
+    instagram: 'Instagram da Quinta BemBoa',
     legal: 'Informação legal',
     legalNotice: 'Aviso legal',
     privacy: 'Política de privacidade',
@@ -87,6 +104,7 @@ export default {
     complaints: 'Livro de Reclamações Eletrónico*',
     complaintsPhysical: 'O livro de reclamações físico está disponível na casa.',
     registo: 'Sede, conservatória e capital social*',
+    top: 'Topo',
   },
   alt: {
     hero: 'Mesa à sombra junto a um muro de granito, com a piscina e as encostas em frente',
@@ -169,14 +187,13 @@ export default {
       ['Estadia mínima', '2 noites. 3 noites em julho e agosto.'],
       ['Chegada e saída', 'Entrada das 16h às 20h. Saída até às 12h.'],
       ['Estacionamento e internet', 'O estacionamento é gratuito e a internet é rápida.'],
-      ['Regras da casa', 'Não aceitamos animais, festas nem eventos. Temos um berço de viagem.'],
-      ['Vigilância', 'Há câmaras no estacionamento e no portão de entrada. Não há câmaras na zona da piscina.'],
+      ['Berço de viagem', 'Temos um berço de viagem.'],
       ['Livro de Reclamações', 'Disponível na quinta e em formato eletrónico*.'],
       ['Localização', 'Lugar da Silveira, Arícera, Armamar. Convém vir de carro. O rio Douro fica a cerca de 17 minutos e o aeroporto do Porto a cerca de 1h25*.'],
     ],
-    priceEyebrow: 'Por noite, preço fixo*',
-    price: `${PRICE_PER_NIGHT} €*`,
-    priceText: 'Valor indicativo para a casa inteira, por noite, igual em todas as épocas. O preço total, com impostos e extras, é confirmado por escrito, antes de aceitar.',
+    priceEyebrow: 'Por noite, preço fixo, IVA incluído',
+    price: `${PRICE_PER_NIGHT} €`,
+    priceText: 'Preço da casa inteira, por noite, igual em todas as épocas. IVA incluído. Não há taxa de limpeza.',
     priceMin: 'Estadia mínima de 2 noites; 3 noites em julho e agosto.',
     priceCta: 'Ver datas e pedir reserva',
     outdoorEyebrow: 'Exterior',
@@ -212,7 +229,7 @@ export default {
       pickOut: 'Chegada a {in}. Escolha agora o dia de saída.',
       stay: 'Chegada a {in} · saída a {out}',
       night: 'noite', nights: 'noites',
-      estimate: `{count} · mínimo de {min} noites. Estimativa: {total} €* (${PRICE_PER_NIGHT} € por noite, antes de impostos e extras).`,
+      estimate: `{count} · mínimo de {min} noites. Total: {total} € (IVA incluído).`,
       minWarn: 'A estadia mínima para estas datas é de {min} noites.',
       booked: 'ocupado', arrival: 'chegada', departure: 'saída', selected: 'na sua estadia', unavailable: 'indisponível',
       money: { group: '' },
@@ -325,14 +342,13 @@ ${contact.phones.map((x) => `<li>Telefone: <a href="tel:${x.replace(/ /g, '')}">
 <ol>
 <li><strong>Quem somos:</strong> Maçã BemBoa, Lda, NIPC 509983650, ${CO('sede', 'SEDE')}, matriculada na Conservatória do Registo Comercial de ${CO('conservatoria', 'CONSERVATÓRIA')} sob o n.º ${CO('matricula', 'MATRÍCULA')}, capital social ${CO('capital', 'CAPITAL')}. Quinta BemBoa, Lugar da Silveira, Arícera, 5110-051 Armamar. RNET n.º 7580.</li>
 <li><strong>Reserva:</strong> o formulário é um pedido. A reserva só fica feita quando aceitar a nossa confirmação escrita ${PH('E PAGAR O SINAL')}.</li>
-<li><strong>Preço:</strong> o preço total, com impostos, é indicado na confirmação antes de aceitar. Inclui ${PH('SERVIÇOS INCLUÍDOS')}; não inclui ${PH('EXTRAS E TAXAS')}. Estadia mínima de 2 noites (3 em julho e agosto).</li>
+<li><strong>Preço:</strong> ${PRICE_PER_NIGHT} € por noite para a casa inteira, com IVA incluído. Não há taxa de limpeza. Estadia mínima de 2 noites (3 em julho e agosto).</li>
 <li><strong>Pagamento e sinal:</strong> sinal de ${PH('PERCENTAGEM')} até ${PH('PRAZO')}; restante ${PH('CONDIÇÕES')}.</li>
 <li><strong>Cancelamento por si:</strong> ${PH('ESCALÕES E REEMBOLSO')}. Por se tratar de alojamento com datas marcadas, não há direito de livre resolução (art. 17.º, n.º 1, al. k) do DL 24/2014).</li>
 <li><strong>Cancelamento por nós:</strong> ${PH('REEMBOLSO E CONDIÇÕES')}.</li>
 <li><strong>Chegada e saída:</strong> entrada a partir das 16h até às 20h; saída até às 12h. Identificação de todos os hóspedes à chegada.</li>
-<li><strong>Regras da casa:</strong> máximo de 10 pessoas; há um berço de viagem; não são aceites animais; fumar: ${PH('REGRA')}; não são permitidas festas, casamentos nem eventos; silêncio: ${PH('HORÁRIO')}.</li>
-<li><strong>Piscina:</strong> sem nadador-salvador; crianças sempre vigiadas por um adulto; não é aquecida; época: ${PH('ÉPOCA')}.</li>
-<li><strong>Videovigilância:</strong> estacionamento e portão de entrada.</li>
+<li><strong>Regras da casa:</strong> ${RULES.join(' ')}</li>
+<li><strong>Piscina:</strong> não é aquecida; sem nadador-salvador; época: ${PH('ÉPOCA')}.</li>
 <li><strong>Período de funcionamento:</strong> ${PH('PERÍODO')}.</li>
 <li><strong>Reclamações e litígios:</strong> <a href="https://www.livroreclamacoes.pt">Livro de Reclamações Eletrónico</a>; CNIACC, Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (<a href="https://www.cniacc.pt">www.cniacc.pt</a>). Aplica-se a lei portuguesa, sem prejuízo da proteção imperativa do país de residência do consumidor.</li>
 </ol>`,

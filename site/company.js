@@ -11,11 +11,21 @@ export default {
   checkout: '12:00',
 };
 
-/** Perfis oficiais (JSON-LD sameAs). Faltam Facebook e Booking. */
+/** Reservas em plataformas e redes sociais (rodapé e JSON-LD). */
+export const platforms = {
+  airbnb: 'https://www.airbnb.com/rooms/23695711',
+  booking: 'https://www.booking.com/Share-TlaPIs',
+  vrbo: 'https://www.vrbo.com/8640349ha',
+  instagram: 'https://www.instagram.com/quinta.bemboa/',
+};
+
+/** Perfis oficiais (JSON-LD sameAs). Falta o Facebook. */
 export const profiles = [
   'https://www.google.com/maps/place/Quinta+BemBoa/@41.0970281,-7.6636377,17z',
-  'https://www.airbnb.com/rooms/23695711',
-  'https://www.vrbo.com/8640349ha',
+  platforms.airbnb,
+  platforms.booking,
+  platforms.vrbo,
+  platforms.instagram,
 ];
 
 export const place = { lat: 41.0970281, lng: -7.6636377 };

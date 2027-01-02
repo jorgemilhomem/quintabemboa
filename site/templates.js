@@ -1,6 +1,6 @@
 // Templates partilhados por todas as línguas. Sem estilos nem scripts inline (CSP estrita).
 import * as media from './media.js';
-import company, { contact, place, profiles } from './company.js';
+import company, { contact, place, platforms, profiles } from './company.js';
 
 const PHONES = contact.phones;
 const EMAIL = contact.email;
@@ -46,6 +46,14 @@ function header(ctx, page) {
 </header>`;
 }
 
+const INSTAGRAM_ICON = '<svg class="ig-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
+
+/** Grupo do rodapé: accordeon nativo no telemóvel; no ecrã largo fica aberto em colunas (ver styles.css). */
+const footGroup = (title, body, key = '') => `<details class="foot-acc"${key ? ` data-group="${key}"` : ''} open>
+   <summary><h2 class="foot-h">${title}</h2></summary>
+   <div class="foot-body">${body}</div>
+  </details>`;
+
 function footer(ctx, page) {
   const { t, other, provisional } = ctx;
   const p = t.paths;
@@ -54,6 +62,15 @@ function footer(ctx, page) {
   const otherLink = `<a href="${alt}" hreflang="${other.htmlLang}" lang="${other.htmlLang}">${t.other.name}</a>`;
   const langs = t.lang === 'pt' ? `Português · ${otherLink}` : `${otherLink} · English`;
   const phoneItems = PHONES.map((x) => `<li><a href="tel:${x.replace(/ /g, '')}">${x}</a> <span class="rate">${t.ui.mobileCall}</span></li>`).join('');
+  const house = [
+    `<a href="${p.home}">${t.crumbs.home}</a>`,
+    ...(provisional ? [] : [
+      `<a href="${p.stay}">${t.ui.nav.stay}</a>`,
+      `<a href="${p.winter}">${t.winter.link}</a>`,
+      `<a href="${p.book}">${t.ui.book}</a>`,
+    ]),
+  ];
+  const platformLinks = [['Airbnb', platforms.airbnb], ['Booking.com', platforms.booking], ['Vrbo', platforms.vrbo]];
   const legal = [
     `<a href="${p.legalNotice}">${f.legalNotice}</a>`,
     `<a href="${p.privacy}">${f.privacy}</a>`,
@@ -63,31 +80,33 @@ function footer(ctx, page) {
     `<a href="https://www.consumidor.gov.pt" rel="noopener">${f.consumer}</a>`,
   ];
   return `<footer id="contactos"><div class="wrap">
- <div class="cols">
-  <div class="fcol">
-   <strong class="foot-name">Quinta BemBoa</strong>
-   <p>${f.address}</p>
-   <p>${f.regime}</p>
-   ${provisional ? '' : `<p><a href="${p.winter}">${t.winter.link}</a></p>`}
-  </div>
-  <div class="fcol">
-   <p class="foot-h">${f.contacts}</p>
-   <ul class="foot-list">
+ <div class="foot-brand">
+  <strong class="foot-name">Quinta BemBoa</strong>
+  <p>${f.regime} · ${langs}</p>
+ </div>
+ <div class="foot-groups">
+  ${footGroup(f.house, `<ul class="foot-list">${house.map((x) => `<li>${x}</li>`).join('')}</ul>`)}
+  ${footGroup(f.contacts, `<ul class="foot-list">
     <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
     ${phoneItems}
-   </ul>
-   <p class="foot-langs">${langs}</p>
-  </div>
-  <div class="fcol">
-   <p class="foot-h">${f.legal}</p>
-   <ul class="foot-list">${legal.map((x) => `<li>${x}</li>`).join('\n    ')}</ul>
-  </div>
+    <li class="foot-addr">${f.address}</li>
+   </ul>`, 'contactos')}
+  ${footGroup(f.alsoBook, `<ul class="foot-list">${platformLinks.map(([label, url]) => `<li><a href="${url}" rel="noopener">${label}</a></li>`).join('')}</ul>`)}
  </div>
- <div class="complaints-box">
-  <a class="complaints" href="https://www.livroreclamacoes.pt" rel="noopener">${f.complaints}</a>
-  <span>${f.complaintsPhysical}</span>
+ <section class="foot-follow" aria-labelledby="foot-follow-h">
+  <h2 class="foot-h" id="foot-follow-h">${f.follow}</h2>
+  <a class="foot-social" href="${platforms.instagram}" rel="noopener" aria-label="${f.instagram}">${INSTAGRAM_ICON}</a>
+ </section>
+ <nav class="foot-legal" aria-label="${f.legal}">
+  <h2 class="sr">${f.legal}</h2>
+  <ul>${legal.map((x) => `<li>${x}</li>`).join('\n   ')}</ul>
+  <p class="foot-complaints"><a class="complaints" href="https://www.livroreclamacoes.pt" rel="noopener">${f.complaints}</a></p>
+  <p class="fine">${f.complaintsPhysical}</p>
+ </nav>
+ <div class="foot-end">
+  <p class="foot-bottom">© 2027 Maçã BemBoa, Lda · NIPC 509983650 · ${registoLine(ctx)}<br><span class="tbc">${t.ui.tbc}</span></p>
+  <a class="foot-top" href="#top">${f.top} <span aria-hidden="true">↑</span></a>
  </div>
- <p class="foot-bottom">© 2027 Maçã BemBoa, Lda · NIPC 509983650 · ${registoLine(ctx)}<br><span class="tbc">${t.ui.tbc}</span></p>
 </div></footer>`;
 }
 
@@ -96,6 +115,15 @@ function factsBlock(ctx) {
   return `<section class="house-facts"><div class="wrap">
  <h2 class="eyebrow">${t.facts.title}</h2>
  <ul>${t.facts.items.map((x) => `<li>${x}</li>`).join('')}</ul>
+</div></section>`;
+}
+
+/** Regras da casa (texto em content/*.js). Mesmo bloco na página do alojamento e na provisória. */
+function rulesBlock(ctx) {
+  const { t } = ctx;
+  return `<section class="house-facts"><div class="wrap">
+ <h2 class="eyebrow">${t.rules.title}</h2>
+ <ul>${t.rules.items.map((x) => `<li>${x}</li>`).join('')}</ul>
 </div></section>`;
 }
 
@@ -188,7 +216,7 @@ export function layout(ctx, { page, title, description, body, scripts = [], body
   const alternates = path
     ? `<link rel="canonical" href="${origin}${path}">
 <link rel="alternate" hreflang="pt-PT" href="${origin}${(t.lang === 'pt' ? t : other).paths[page]}">
-<link rel="alternate" hreflang="en" href="${origin}${(t.lang === 'en' ? t : other).paths[page]}">
+<link rel="alternate" hreflang="en-US" href="${origin}${(t.lang === 'en' ? t : other).paths[page]}">
 <link rel="alternate" hreflang="x-default" href="${origin}${(t.lang === 'en' ? t : other).paths[page]}">
 <meta property="og:url" content="${origin}${path}">` : '';
   return `<!DOCTYPE html>
@@ -215,7 +243,7 @@ ${structuredData(ctx, page)}
 <script src="${assets.main}" defer></script>
 ${scripts.map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </head>
-<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<body id="top"${bodyClass ? ` class="${bodyClass}"` : ''}>
 ${header(ctx, page)}
 <main id="conteudo">
 ${body}
@@ -325,6 +353,7 @@ ${factsBlock(ctx)}
   <div class="price-txt"><p class="small-lead">${s.priceText}</p><a class="btn" href="${t.paths.book}">${s.priceCta}</a></div>
  </div>
 </section>
+${rulesBlock(ctx)}
 <section class="wrap pad-top pad-bottom">
  <h2 class="eyebrow reveal">${s.outdoorEyebrow}</h2>
  <div class="pair reveal">
@@ -461,6 +490,7 @@ export function soonPage(ctx) {
  </div>
 </section>
 ${factsBlock(ctx)}
+${rulesBlock(ctx)}
 <section class="cta" id="contacto"><div class="wrap">
  <h2>${s.contactTitle}</h2>
  <p>${s.contact}</p>
