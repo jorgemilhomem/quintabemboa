@@ -1,0 +1,66 @@
+name: webkit-scroll
+
+# Só disparo manual (regra dos minutos, ver docs/agents/workflow.md).
+# A etiqueta serve enquanto o workflow não estiver na main.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Página a testar
+        default: https://staging.quintabemboa.com/home-b-chegada
+        type: string
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  webkit:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'webkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # No job e não no workflow: outra etiqueta não pode cancelar uma execução em curso.
+    concurrency:
+      group: webkit-scroll-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      TARGET_URL: ${{ inputs.url || 'https://staging.quintabemboa.com/home-b-chegada' }}
+      PW_DIR: /tmp/pw
+      OUT_DIR: /tmp/wk-out
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Instalar Playwright e WebKit
+        run: |
+          npm install --prefix "$PW_DIR" --no-audit --no-fund playwright@1.63.0
+          "$PW_DIR/node_modules/.bin/playwright" install --with-deps webkit
+      - name: Testar o scroll
+        run: node scripts/certify/webkit-scroll.js
+      # Cada passo aceita 10 anotações e cada job 50.
+      - name: Resultados 1
+        if: always()
+        run: |
+          [ -f "$OUT_DIR/notices.txt" ] || exit 0
+          sed -n '1,10p' "$OUT_DIR/notices.txt" | while IFS= read -r line; do printf '::notice::%s\n' "$line"; done
+      - name: Resultados 2
+        if: always()
+        run: |
+          [ -f "$OUT_DIR/notices.txt" ] || exit 0
+          sed -n '11,20p' "$OUT_DIR/notices.txt" | while IFS= read -r line; do printf '::notice::%s\n' "$line"; done
+      - name: Resultados 3
+        if: always()
+        run: |
+          [ -f "$OUT_DIR/notices.txt" ] || exit 0
+          sed -n '21,30p' "$OUT_DIR/notices.txt" | while IFS= read -r line; do printf '::notice::%s\n' "$line"; done
+      - name: Resultados 4
+        if: always()
+        run: |
+          [ -f "$OUT_DIR/notices.txt" ] || exit 0
+          sed -n '31,40p' "$OUT_DIR/notices.txt" | while IFS= read -r line; do printf '::notice::%s\n' "$line"; done
+      - name: Resultados 5
+        if: always()
+        run: |
+          [ -f "$OUT_DIR/notices.txt" ] || exit 0
+          sed -n '41,50p' "$OUT_DIR/notices.txt" | while IFS= read -r line; do printf '::notice::%s\n' "$line"; done

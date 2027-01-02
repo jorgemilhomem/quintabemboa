@@ -17,6 +17,7 @@ Claude Code: **Haiku 5.5** (`claude-haiku-5-5`) implementa e desenvolve; **Sonne
 - Prova de funcionamento: execução real e artefactos, não checks de proxy ("deve funcionar" ou só lint não contam.)
 - Português europeu (PT-PT) no conteúdo do site, com EN quando houver versão inglesa.
 - Nunca commitar segredos (chaves, tokens, .env).
+- GitHub Actions gasta minutos: só disparo manual, ver [regra dos minutos](docs/agents/workflow.md#minutos-do-github-actions).
 
 ## Stack
 

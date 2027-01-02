@@ -24,6 +24,13 @@ O tier L sem revisor não se aplica ao que o Jorge vai ver (site, mockups, stagi
 - Execução real e artefactos: `npm run dev` a correr e a página verificada, ou `npm run check` a passar.
 - Não contam como prova: "deve funcionar" ou só lint.
 
+## Minutos do GitHub Actions
+
+- Só runner `ubuntu-latest` e só disparo manual: `workflow_dispatch`, ou a etiqueta do próprio workflow num PR. Sem `schedule` nem `on: push`.
+- `timeout-minutes: 10`, `concurrency` com `cancel-in-progress: true` e `permissions: contents: read`.
+- No máximo 2 execuções por tarefa; registar no PR os minutos faturados.
+- Teste WebKit do scroll: `.github/workflows/webkit.yml` (etiqueta `webkit`).
+
 ## Idioma
 
 - Conteúdo do site em português europeu (PT-PT), com inglês quando houver versão EN.
