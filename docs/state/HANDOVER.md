@@ -8,6 +8,10 @@
 - Estrutura agentic copiada de Originals e Numbelievable: AGENTS.md, CLAUDE.md, handover.
 - Regra de modelos: Haiku 5.5 implementa, Sonnet 5.6 revê.
 
+## Certificação (2027-01-02)
+
+- Certificação independente obrigatória de todo o entregável ao Jorge, com ou sem PR (skill `quinta-certificar-entregaveis`; scripts `scripts/certify/`). Os mockups em staging foram publicados antes disto, sem revisão, e o título não se lia no iPhone.
+
 ## Decisões
 
 - **Alojamento (2027-01-01, decisão do Jorge):** só Cloudflare. Site rápido e de baixo custo. Sem Supabase nem Vercel por agora. A base de dados fica para quando for precisa.
